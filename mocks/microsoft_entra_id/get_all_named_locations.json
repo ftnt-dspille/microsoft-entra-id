@@ -1,0 +1,25 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/namedLocations",
+  "@odata.count": 1,
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.ipNamedLocation",
+      "id": "0628db86-a32e-461e-9f4b-4be9523bf8c7",
+      "displayName": "Sample value",
+      "modifiedDateTime": "2026-01-15T13:34:11.0115035Z",
+      "createdDateTime": "2026-01-15T22:42:00.7256399Z",
+      "deletedDateTime": null,
+      "isTrusted": false,
+      "ipRanges": [
+        {
+          "@odata.type": "#microsoft.graph.iPv4CidrRange",
+          "cidrAddress": "192.0.2.10/24"
+        },
+        {
+          "@odata.type": "#microsoft.graph.iPv4CidrRange",
+          "cidrAddress": "192.0.2.10/32"
+        }
+      ]
+    }
+  ]
+}

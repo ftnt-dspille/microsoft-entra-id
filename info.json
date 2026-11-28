@@ -1,0 +1,1077 @@
+{
+  "name": "microsoft-entra-id-v2",
+  "version": "1.0.1",
+  "label": "Microsoft Entra ID v2",
+  "description": "Microsoft Graph API security connector for managing MS XDR security incidents and alerts via MS Graph API.",
+  "publisher": "Nikitha Nagwan",
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "category": [
+    "Endpoint Protection"
+  ],
+  "configuration": {
+    "fields": [
+      {
+        "title": "Get Access Token",
+        "type": "select",
+        "name": "auth_type",
+        "required": true,
+        "visible": true,
+        "editable": true,
+        "value": "Without a User - Application Permission",
+        "options": [
+          "On behalf of User - Delegated Permission",
+          "Without a User - Application Permission"
+        ],
+        "onchange": {
+          "Without a User - Application Permission": [
+            {
+              "title": "Server URL",
+              "name": "resource",
+              "type": "text",
+              "description": "The service-based URL to which you will connect and perform the automated operations.",
+              "tooltip": "The service-based URL to which you will connect and perform the automated operations.",
+              "placeholder": "https://graph.microsoft.com",
+              "required": true,
+              "editable": true,
+              "visible": true,
+              "value": "https://graph.microsoft.com"
+            },
+            {
+              "title": "Directory (tenant) ID",
+              "name": "tenant_id",
+              "type": "text",
+              "description": "The ID of the tenant that you have been provided for your Azure Network Security Group instance.",
+              "tooltip": "The ID of the tenant that you have been provided for your Azure Network Security Group instance.",
+              "required": true,
+              "editable": true,
+              "visible": true
+            },
+            {
+              "title": "Application (client) ID",
+              "name": "client_id",
+              "type": "text",
+              "description": "Unique ID of the Azure Network Security Group application that is used to create an authentication token required to access the API.",
+              "tooltip": "Unique ID of the Azure Network Security Group application that is used to create an authentication token required to access the API.",
+              "required": true,
+              "editable": true,
+              "visible": true
+            },
+            {
+              "title": "Application (Client) Secret",
+              "name": "client_secret",
+              "type": "password",
+              "description": "Unique Client Secret of the Azure Network Security Group application that is used to create an authentication token required to access the API. For information on how to get the secret key, see https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/exposed-apis-create-app-webapp.",
+              "tooltip": "Unique Client Secret of the Azure Network Security Group application that is used to create an authentication token required to access the API. For information on how to get the secret key, see https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/exposed-apis-create-app-webapp.",
+              "required": true,
+              "editable": true,
+              "visible": true
+            }
+          ],
+          "On behalf of User - Delegated Permission": [
+            {
+              "title": "Server URL",
+              "name": "resource",
+              "type": "text",
+              "description": "The service-based URL to which you will connect and perform the automated operations.",
+              "tooltip": "The service-based URL to which you will connect and perform the automated operations.",
+              "placeholder": "https://graph.microsoft.com",
+              "value": "https://graph.microsoft.com",
+              "required": true,
+              "editable": true,
+              "visible": true
+            },
+            {
+              "title": "Directory (tenant) ID",
+              "name": "tenant_id",
+              "type": "text",
+              "description": "The ID of the tenant that you have been provided for your Azure Network Security Group instance.",
+              "tooltip": "The ID of the tenant that you have been provided for your Azure Network Security Group instance.",
+              "required": true,
+              "editable": true,
+              "visible": true
+            },
+            {
+              "title": "Application (client) ID",
+              "name": "client_id",
+              "type": "text",
+              "description": "Unique ID of the Azure Network Security Group application that is used to create an authentication token required to access the API.",
+              "tooltip": "Unique ID of the Azure Network Security Group application that is used to create an authentication token required to access the API.",
+              "required": true,
+              "editable": true,
+              "visible": true
+            },
+            {
+              "title": "Application (Client) Secret",
+              "name": "client_secret",
+              "type": "password",
+              "description": "Unique Client Secret of the Azure Network Security Group application that is used to create an authentication token required to access the API. For information on how to get the secret key, see https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/exposed-apis-create-app-webapp.",
+              "tooltip": "Unique Client Secret of the Azure Network Security Group application that is used to create an authentication token required to access the API. For information on how to get the secret key, see https://docs.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-atp/exposed-apis-create-app-webapp.",
+              "required": true,
+              "editable": true,
+              "visible": true
+            },
+            {
+              "title": "Authorization Code",
+              "name": "code",
+              "type": "password",
+              "tooltip": "The authorization code that you acquired in the authorization step.",
+              "description": "(Only Applicable to On behalf of User - Delegate Permission) The authorization code that you acquired during the authorization step. For more information, see the Getting Access Tokens using the On behalf of the user - Delegate Permission method section. ",
+              "required": true,
+              "editable": true,
+              "visible": true
+            },
+            {
+              "title": "Redirect URI",
+              "name": "redirect_url",
+              "type": "text",
+              "tooltip": "The redirect_uri of your app, where authentication responses can be sent and received by your app. It must exactly match one of the redirect_uri's you registered in the app registration portal.",
+              "description": "(Only Applicable to On behalf of User - Delegate Permission) The redirect_uri of your app, where authentication responses can be sent and received by your app. The redirect URL that you specify here must exactly match one of the redirect_uri's you have registered in your app registration portal.",
+              "placeholder": "E.g. https://localhost/myapp",
+              "required": false,
+              "editable": true,
+              "visible": true
+            }
+          ]
+        }
+      },
+      {
+        "title": "Verify SSL",
+        "type": "checkbox",
+        "name": "verify_ssl",
+        "required": false,
+        "visible": true,
+        "editable": true,
+        "value": false
+      }
+    ]
+  },
+  "operations": [
+    {
+      "title": "Get User",
+      "description": "Retrieves one user from Microsoft Entra ID by object ID or user principal name, with optional field selection.",
+      "operation": "get_user",
+      "category": "identity",
+      "annotation": "get_user",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "User",
+          "name": "user",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "user",
+          "type": "select",
+          "apiOperation": "list_user_choices"
+        },
+        {
+          "title": "Select",
+          "name": "select",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "select",
+          "type": "text"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "List Users",
+      "description": "Lists users in the tenant, with optional OData filter, field selection, paging and count.",
+      "operation": "list_users",
+      "category": "identity",
+      "annotation": "list_users",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Top",
+          "name": "top",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "top",
+          "type": "number"
+        },
+        {
+          "title": "Filter",
+          "name": "filter",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "filter",
+          "type": "text"
+        },
+        {
+          "title": "Select",
+          "name": "select",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "select",
+          "type": "text"
+        },
+        {
+          "title": "Get All Records",
+          "name": "getAllRecords",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "getAllRecords",
+          "type": "checkbox"
+        },
+        {
+          "title": "Include Count",
+          "name": "includeCount",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "includeCount",
+          "type": "checkbox"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Disable User",
+      "description": "Blocks sign-in for a user by setting accountEnabled to false. Existing sessions are not revoked; run Revoke User Sessions too if needed.",
+      "operation": "disable_user",
+      "category": "identity",
+      "annotation": "disable_user",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "User",
+          "name": "user",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "user",
+          "type": "select",
+          "apiOperation": "list_user_choices"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Enable User",
+      "description": "Allows sign-in again for a user by setting accountEnabled to true.",
+      "operation": "enable_user",
+      "category": "identity",
+      "annotation": "enable_user",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "User",
+          "name": "user",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "user",
+          "type": "select",
+          "apiOperation": "list_user_choices"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Reset User Password",
+      "description": "Forces a password change at the user's next sign-in and, by default, revokes their sign-in sessions. No password is generated, sent or returned.",
+      "operation": "reset_user_password",
+      "category": "identity",
+      "annotation": "reset_user_password",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "User",
+          "name": "user",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "user",
+          "type": "select",
+          "apiOperation": "list_user_choices"
+        },
+        {
+          "title": "Revoke Sessions",
+          "name": "revokeSessions",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "revokeSessions",
+          "type": "checkbox"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Revoke User Sessions",
+      "description": "Invalidates all refresh tokens issued to applications for a user.",
+      "operation": "revoke_user_sessions",
+      "category": "identity",
+      "annotation": "revoke_user_sessions",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "User",
+          "name": "user",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "user",
+          "type": "select",
+          "apiOperation": "list_user_choices"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "List User Sign-ins",
+      "description": "Lists sign-in events for one user from the Entra sign-in logs. Requires AuditLog.Read.All.",
+      "operation": "list_user_sign_ins",
+      "category": "identity",
+      "annotation": "list_user_sign_ins",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "User",
+          "name": "user",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "user",
+          "type": "select",
+          "apiOperation": "list_user_choices"
+        },
+        {
+          "title": "Since",
+          "name": "since",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "since",
+          "type": "text"
+        },
+        {
+          "title": "Top",
+          "name": "top",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "top",
+          "type": "number"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "List Directory Audit Logs",
+      "description": "Lists Entra directory audit events, with an optional start time and OData filter. Requires AuditLog.Read.All.",
+      "operation": "list_directory_audits",
+      "category": "identity",
+      "annotation": "list_directory_audits",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Since",
+          "name": "since",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "since",
+          "type": "text"
+        },
+        {
+          "title": "Filter",
+          "name": "filter",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "filter",
+          "type": "text"
+        },
+        {
+          "title": "Top",
+          "name": "top",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "top",
+          "type": "number"
+        },
+        {
+          "title": "Get All Records",
+          "name": "getAllRecords",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "getAllRecords",
+          "type": "checkbox"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Get Risky Users List",
+      "description": "Lists users flagged by Entra ID Protection, with optional OData filter and paging. Requires IdentityRiskyUser.Read.All and an Entra ID P2 licence.",
+      "operation": "get_risky_users_list",
+      "category": "identity",
+      "annotation": "get_risky_users_list",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Top",
+          "name": "top",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "top",
+          "type": "number"
+        },
+        {
+          "title": "Filter",
+          "name": "filter",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "filter",
+          "type": "text"
+        },
+        {
+          "title": "Get All Records",
+          "name": "getAllRecords",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "getAllRecords",
+          "type": "checkbox"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Get Risky User Details",
+      "description": "Fetches one risky user from Entra ID Protection by its ID.",
+      "operation": "get_risky_user_details",
+      "category": "identity",
+      "annotation": "get_risky_user_details",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Risky User ID",
+          "name": "riskyUserID",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "riskyUserID",
+          "type": "select",
+          "apiOperation": "list_risky_user_choices"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "List Risk Detections",
+      "description": "Lists Entra ID Protection risk detections, with optional OData filter and paging. Requires IdentityRiskEvent.Read.All.",
+      "operation": "list_risk_detections",
+      "category": "identity",
+      "annotation": "list_risk_detections",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Top",
+          "name": "top",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "top",
+          "type": "number"
+        },
+        {
+          "title": "Filter",
+          "name": "filter",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "filter",
+          "type": "text"
+        },
+        {
+          "title": "Get All Records",
+          "name": "getAllRecords",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "getAllRecords",
+          "type": "checkbox"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Confirm Risky User Compromised",
+      "description": "Marks one or more risky users as confirmed compromised (riskyUsers confirmCompromised). Requires IdentityRiskyUser.ReadWrite.All.",
+      "operation": "confirm_risky_user_compromised",
+      "category": "identity",
+      "annotation": "confirm_risky_user_compromised",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "User IDs",
+          "name": "userIds",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "userIds",
+          "type": "multiselect",
+          "apiOperation": "list_risky_user_choices"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Confirm Risky User Safe",
+      "description": "Marks one or more risky users as confirmed safe (riskyUsers confirmSafe). Requires IdentityRiskyUser.ReadWrite.All.",
+      "operation": "confirm_risky_user_safe",
+      "category": "identity",
+      "annotation": "confirm_risky_user_safe",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "User IDs",
+          "name": "userIds",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "userIds",
+          "type": "multiselect",
+          "apiOperation": "list_risky_user_choices"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Dismiss Risky User",
+      "description": "Dismisses the risk on one or more users (riskyUsers dismiss). Requires IdentityRiskyUser.ReadWrite.All.",
+      "operation": "dismiss_risky_user",
+      "category": "identity",
+      "annotation": "dismiss_risky_user",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "User IDs",
+          "name": "userIds",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "userIds",
+          "type": "multiselect",
+          "apiOperation": "list_risky_user_choices"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Get Groups",
+      "description": "Lists groups in the tenant, with optional OData filter and paging.",
+      "operation": "get_groups",
+      "category": "identity",
+      "annotation": "get_groups",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Top",
+          "name": "top",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "top",
+          "type": "number"
+        },
+        {
+          "title": "Filter",
+          "name": "filter",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "filter",
+          "type": "text"
+        },
+        {
+          "title": "Get All Records",
+          "name": "getAllRecords",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "getAllRecords",
+          "type": "checkbox"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Get Group Members",
+      "description": "Lists the members of one group.",
+      "operation": "get_group_users",
+      "category": "identity",
+      "annotation": "get_group_users",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Group ID",
+          "name": "groupID",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "groupID",
+          "type": "select",
+          "apiOperation": "list_group_choices"
+        },
+        {
+          "title": "Top",
+          "name": "top",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "top",
+          "type": "number"
+        },
+        {
+          "title": "Get All Records",
+          "name": "getAllRecords",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "getAllRecords",
+          "type": "checkbox"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Get All Named Locations",
+      "description": "Lists conditional access named locations, optionally filtered by display name.",
+      "operation": "get_all_named_locations",
+      "category": "identity",
+      "annotation": "get_all_named_locations",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Name",
+          "name": "name",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "name",
+          "type": "select",
+          "apiOperation": "list_named_location_choices"
+        },
+        {
+          "title": "Top",
+          "name": "top",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "top",
+          "type": "number"
+        },
+        {
+          "title": "Include Count",
+          "name": "includeCount",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "includeCount",
+          "type": "checkbox"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Create IP Named Location",
+      "description": "Creates a conditional access IP named location from IPv4 and IPv6 CIDR ranges.",
+      "operation": "create_ip_range_location",
+      "category": "identity",
+      "annotation": "create_ip_range_location",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Name",
+          "name": "name",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "name",
+          "type": "text"
+        },
+        {
+          "title": "Is Trusted",
+          "name": "isTrusted",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "isTrusted",
+          "type": "checkbox"
+        },
+        {
+          "title": "IPv4 Ranges",
+          "name": "ipv4Ranges",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "ipv4Ranges",
+          "type": "textarea"
+        },
+        {
+          "title": "IPv6 Ranges",
+          "name": "ipv6Ranges",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "ipv6Ranges",
+          "type": "textarea"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Block New IP Ranges",
+      "description": "Adds IPv4 and IPv6 CIDR ranges to an untrusted IP named location, so conditional access can block them.",
+      "operation": "block_new_ips",
+      "category": "identity",
+      "annotation": "block_new_ips",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Named Location ID",
+          "name": "namedLocationID",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "namedLocationID",
+          "type": "select",
+          "apiOperation": "list_named_location_id_choices"
+        },
+        {
+          "title": "IPv4 Ranges",
+          "name": "ipv4Ranges",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "ipv4Ranges",
+          "type": "textarea"
+        },
+        {
+          "title": "IPv6 Ranges",
+          "name": "ipv6Ranges",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "ipv6Ranges",
+          "type": "textarea"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Unblock IP Ranges",
+      "description": "Removes IPv4 and IPv6 CIDR ranges from an untrusted IP named location.",
+      "operation": "unblock_new_ips",
+      "category": "identity",
+      "annotation": "unblock_new_ips",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Named Location ID",
+          "name": "namedLocationID",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "namedLocationID",
+          "type": "select",
+          "apiOperation": "list_named_location_id_choices"
+        },
+        {
+          "title": "IPv4 Ranges",
+          "name": "ipv4Ranges",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "ipv4Ranges",
+          "type": "textarea"
+        },
+        {
+          "title": "IPv6 Ranges",
+          "name": "ipv6Ranges",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "ipv6Ranges",
+          "type": "textarea"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "List Conditional Access Policies",
+      "description": "Lists conditional access policies, with optional OData filter and paging. Requires Policy.Read.All.",
+      "operation": "list_conditional_access_policies",
+      "category": "identity",
+      "annotation": "list_conditional_access_policies",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Top",
+          "name": "top",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "top",
+          "type": "number"
+        },
+        {
+          "title": "Filter",
+          "name": "filter",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "filter",
+          "type": "text"
+        },
+        {
+          "title": "Get All Records",
+          "name": "getAllRecords",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "getAllRecords",
+          "type": "checkbox"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Get Conditional Access Policy",
+      "description": "Fetches one conditional access policy by ID.",
+      "operation": "get_conditional_access_policy",
+      "category": "identity",
+      "annotation": "get_conditional_access_policy",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Policy ID",
+          "name": "policyID",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "policyID",
+          "type": "select",
+          "apiOperation": "list_conditional_access_policy_choices"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Execute Graph API Request",
+      "description": "Calls any Microsoft Graph v1.0 or beta path with the connector's own authentication. Use for endpoints that have no dedicated operation.",
+      "operation": "execute_api_request",
+      "category": "identity",
+      "annotation": "execute_api_request",
+      "visible": true,
+      "parameters": [
+        {
+          "title": "Method",
+          "name": "method",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "method",
+          "type": "select",
+          "options": [
+            "GET",
+            "POST",
+            "PATCH",
+            "PUT",
+            "DELETE"
+          ],
+          "onchange": {
+            "POST": [
+              {
+                "title": "Body",
+                "name": "body",
+                "required": false,
+                "visible": true,
+                "editable": true,
+                "value": null,
+                "tooltip": "body",
+                "type": "textarea"
+              }
+            ],
+            "PATCH": [
+              {
+                "title": "Body",
+                "name": "body",
+                "required": false,
+                "visible": true,
+                "editable": true,
+                "value": null,
+                "tooltip": "body",
+                "type": "textarea"
+              }
+            ],
+            "PUT": [
+              {
+                "title": "Body",
+                "name": "body",
+                "required": false,
+                "visible": true,
+                "editable": true,
+                "value": null,
+                "tooltip": "body",
+                "type": "textarea"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Endpoint",
+          "name": "endpoint",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "endpoint",
+          "type": "text"
+        },
+        {
+          "title": "Query Parameters",
+          "name": "params",
+          "required": false,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "params",
+          "type": "textarea"
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Dropdown: user principal names",
+      "description": "Returns the choices for a dropdown in the playbook editor. Not a playbook action.",
+      "operation": "list_user_choices",
+      "category": "identity",
+      "annotation": "list_user_choices",
+      "visible": false,
+      "parameters": [],
+      "open": false
+    },
+    {
+      "title": "Dropdown: groups",
+      "description": "Returns the choices for a dropdown in the playbook editor. Not a playbook action.",
+      "operation": "list_group_choices",
+      "category": "identity",
+      "annotation": "list_group_choices",
+      "visible": false,
+      "parameters": [],
+      "open": false
+    },
+    {
+      "title": "Dropdown: named location names",
+      "description": "Returns the choices for a dropdown in the playbook editor. Not a playbook action.",
+      "operation": "list_named_location_choices",
+      "category": "identity",
+      "annotation": "list_named_location_choices",
+      "visible": false,
+      "parameters": [],
+      "open": false
+    },
+    {
+      "title": "Dropdown: named locations (with ids)",
+      "description": "Returns the choices for a dropdown in the playbook editor. Not a playbook action.",
+      "operation": "list_named_location_id_choices",
+      "category": "identity",
+      "annotation": "list_named_location_id_choices",
+      "visible": false,
+      "parameters": [],
+      "open": false
+    },
+    {
+      "title": "Dropdown: conditional access policies",
+      "description": "Returns the choices for a dropdown in the playbook editor. Not a playbook action.",
+      "operation": "list_conditional_access_policy_choices",
+      "category": "identity",
+      "annotation": "list_conditional_access_policy_choices",
+      "visible": false,
+      "parameters": [],
+      "open": false
+    },
+    {
+      "title": "Dropdown: risky users",
+      "description": "Returns the choices for a dropdown in the playbook editor. Not a playbook action.",
+      "operation": "list_risky_user_choices",
+      "category": "identity",
+      "annotation": "list_risky_user_choices",
+      "visible": false,
+      "parameters": [],
+      "open": false
+    }
+  ],
+  "ingestion_modes": [
+    "scheduled"
+  ]
+}

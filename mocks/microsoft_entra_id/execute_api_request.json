@@ -1,0 +1,19 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users",
+  "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$skiptoken=RFNwdAIAAQAAACc6YWxpY2lhQENTRUZvcnRpU09BUjE4Ny5vbm1pY3Jvc29mdC5jb20pVXNlcl9kM2NkODA1NS1jMTU3LTQ3YzYtYTY2ZS0yNTQ0MGQ4ZWJhNDi5AAAAAAAAAAAAAA",
+  "value": [
+    {
+      "businessPhones": [],
+      "displayName": "Sample value",
+      "givenName": null,
+      "jobTitle": null,
+      "mail": "user@contoso.example",
+      "mobilePhone": null,
+      "officeLocation": null,
+      "preferredLanguage": null,
+      "surname": null,
+      "userPrincipalName": "user@contoso.example",
+      "id": "d3cd8055-c157-47c6-a66e-25440d8eba48"
+    }
+  ]
+}

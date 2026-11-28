@@ -1,0 +1,13 @@
+{
+  "_provenance": "synthetic (no live trigger available): shape from the Graph error envelope",
+  "_status": 401,
+  "error": "invalid_client",
+  "error_description": "AADSTS700016: Application with identifier '00000000-0000-0000-0000-000000000099' was not found in the directory. This can happen if the application was not installed by the administrator of the tenant.",
+  "error_codes": [
+    700016
+  ],
+  "timestamp": "2026-01-15 10:00:00Z",
+  "trace_id": "00000000-0000-0000-0000-000000000045",
+  "correlation_id": "00000000-0000-0000-0000-000000000046",
+  "error_uri": "https://login.microsoftonline.com/error?code=700016"
+}

@@ -1,0 +1,8 @@
+{
+  "_provenance": "live-captured (sanitised)",
+  "_status": 403,
+  "error": {
+    "code": "UnknownError",
+    "message": "Auth token does not contain valid permissions or user does not have valid roles."
+  }
+}

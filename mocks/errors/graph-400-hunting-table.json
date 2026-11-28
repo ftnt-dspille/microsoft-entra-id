@@ -1,0 +1,8 @@
+{
+  "_provenance": "live-captured (sanitised) on the 2.0.0 tenant",
+  "_status": 400,
+  "error": {
+    "code": "BadRequest",
+    "message": "'take' operator: Failed to resolve table or column expression named 'DeviceInfo'. Fix semantic errors in your query."
+  }
+}

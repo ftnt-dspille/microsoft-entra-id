@@ -1,0 +1,131 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#auditLogs/directoryAudits",
+  "@odata.nextLink": "https://graph.microsoft.com/v1.0/auditLogs/directoryAudits?$top=3&$skiptoken=9d4c548834b58dd6229bd97038aa520ac639628eb7779f41539fd855266877db_3",
+  "value": [
+    {
+      "id": "IPCGraph_c4469aed-5b6d-4846-b928-78cfb9deb11a_R685Y_4412100",
+      "category": "Policy",
+      "correlationId": "c4469aed-5b6d-4846-b928-78cfb9deb11a",
+      "result": "success",
+      "resultReason": "Soft deleted named location",
+      "activityDisplayName": "Delete named location",
+      "activityDateTime": "2026-01-15T16:54:36.0650994Z",
+      "loggedByService": "Conditional Access",
+      "operationType": "Delete",
+      "initiatedBy": {
+        "user": null,
+        "app": {
+          "appId": "00000000-0000-0000-0000-000000000000",
+          "displayName": "Sample value",
+          "servicePrincipalId": null,
+          "servicePrincipalName": null
+        }
+      },
+      "targetResources": [
+        {
+          "id": "0ae63719-cc73-4fcd-aabb-706d41b16c7c",
+          "displayName": "Sample value",
+          "type": "Policy",
+          "userPrincipalName": null,
+          "groupType": null,
+          "modifiedProperties": [
+            {
+              "displayName": "Sample value",
+              "oldValue": "{\"ipRanges\":[{\"@odata.type\":\"#microsoft.graph.iPv4CidrRange\",\"cidrAddress\":\"192.0.2.10/24\"}],\"isTrusted\":false,\"id\":\"0ae63719-cc73-4fcd-aabb-706d41b16c7c\",\"displayName\":\"sample-object\",\"modifiedDateTime\":\"2026-01-15T16:54:33.85105+00:00\",\"createdDateTime\":\"2026-01-15T16:54:25.7009465+00:00\",\"policyInfo\":null}",
+              "newValue": null
+            },
+            {
+              "displayName": "Sample value",
+              "oldValue": null,
+              "newValue": "\"SoftDelete\""
+            }
+          ]
+        }
+      ],
+      "additionalDetails": [
+        {
+          "key": "Category",
+          "value": "Conditional Access"
+        }
+      ]
+    },
+    {
+      "id": "Directory_57378ce3-8acb-4431-a7ec-e0641316f985_PZ3X2_10006513",
+      "category": "Policy",
+      "correlationId": "57378ce3-8acb-4431-a7ec-e0641316f985",
+      "result": "success",
+      "resultReason": "",
+      "activityDisplayName": "Update policy",
+      "activityDateTime": "2026-01-15T16:54:36.0360588Z",
+      "loggedByService": "Core Directory",
+      "operationType": "Update",
+      "initiatedBy": {
+        "user": null,
+        "app": {
+          "appId": null,
+          "displayName": "Sample value",
+          "servicePrincipalId": "ec30014a-3155-4f61-90df-45f8c6e3db3d",
+          "servicePrincipalName": null
+        }
+      },
+      "targetResources": [
+        {
+          "id": "40688e1d-b3a4-4595-b307-01a14b9858ca",
+          "displayName": "Sample value",
+          "type": "Policy",
+          "userPrincipalName": null,
+          "groupType": null,
+          "modifiedProperties": [
+            {
+              "displayName": "Sample value",
+              "oldValue": null,
+              "newValue": "\"\""
+            },
+            {
+              "displayName": "Sample value",
+              "oldValue": null,
+              "newValue": "\"a3dfc3c6-2c7d-4f42-aeec-b2877f9bce97;https://ipcapi-eu.azure.com;https://ipcapi-us.azure.com/;https://na.prod.graph.ipc.msidentity.com/;https://eu.prod.graph.ipc.msidentity.com/;https://jp.prod.graph.ipc.msidentity.com/;https://ipcapi-jp.azure.com/\""
+            },
+            {
+              "displayName": "Sample value",
+              "oldValue": null,
+              "newValue": "\"a3dfc3c6-2c7d-4f42-aeec-b2877f9bce97;https://ipcapi-eu.azure.com;https://ipcapi-us.azure.com/;https://na.prod.graph.ipc.msidentity.com/;https://eu.prod.graph.ipc.msidentity.com/;https://jp.prod.graph.ipc.msidentity.com/;https://ipcapi-jp.azure.com/\""
+            }
+          ]
+        }
+      ],
+      "additionalDetails": []
+    },
+    {
+      "id": "Directory_4da1cd3b-db65-4cfc-b767-6609fcffe2a9_O4J5H_91232487",
+      "category": "Policy",
+      "correlationId": "4da1cd3b-db65-4cfc-b767-6609fcffe2a9",
+      "result": "success",
+      "resultReason": "",
+      "activityDisplayName": "Delete policy",
+      "activityDateTime": "2026-01-15T16:54:35.3979664Z",
+      "loggedByService": "Core Directory",
+      "operationType": "Delete",
+      "initiatedBy": {
+        "user": null,
+        "app": {
+          "appId": null,
+          "displayName": "Sample value",
+          "servicePrincipalId": "ec30014a-3155-4f61-90df-45f8c6e3db3d",
+          "servicePrincipalName": null
+        }
+      },
+      "targetResources": [
+        {
+          "id": "618e7cb7-42f9-4b2d-8f13-f7bdc67f6217",
+          "displayName": "Sample value",
+          "type": "Policy",
+          "userPrincipalName": null,
+          "groupType": null,
+          "modifiedProperties": []
+        }
+      ],
+      "additionalDetails": []
+    }
+  ]
+}

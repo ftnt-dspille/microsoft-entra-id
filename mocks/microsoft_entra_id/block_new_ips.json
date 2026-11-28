@@ -1,0 +1,15 @@
+{
+  "id": "0ee2f2d3-a2ae-4358-a0f6-d8ddae17ecf4",
+  "displayName": "Sample value",
+  "isTrusted": false,
+  "ipRanges": [
+    {
+      "@odata.type": "#microsoft.graph.iPv4CidrRange",
+      "cidrAddress": "192.0.2.10/24"
+    },
+    {
+      "@odata.type": "#microsoft.graph.iPv4CidrRange",
+      "cidrAddress": "192.0.2.10/32"
+    }
+  ]
+}

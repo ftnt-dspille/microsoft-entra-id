@@ -1,0 +1,8 @@
+{
+  "_provenance": "live-captured (sanitised)",
+  "_status": 404,
+  "error": {
+    "code": "Request_ResourceNotFound",
+    "message": "Resource '00000000-0000-0000-0000-000000000000' does not exist or one of its queried reference-property objects are not present."
+  }
+}

@@ -1,0 +1,378 @@
+# Sample playbooks for the microsoft-entra-id-v2 connector (1.0.0): the
+# Respond to Compromised User Report use case, moved from microsoft-graph-v2
+# (5.0.0). The identity steps run on this connector; the close-out comments
+# run on microsoft-graph-api-security-v2 (add_alert_comment).
+#
+# Every connector step carries a mock_result: a sanitised live capture from the
+# tenant (mocks/), so the playbook also runs offline (fsrpb run-playbook --mock).
+# Names in the captures are replaced with placeholders.
+
+collection: Sample - Microsoft Entra ID v2 - 1.0.1
+description: >-
+  Sample playbook for the "Microsoft Entra ID v2" connector. Clone it and move the
+  clone to your own collection before you change it, since the sample collection
+  is replaced on connector upgrade and delete.
+visible: true
+tags:
+  - microsoft-entra-id-v2
+  - Microsoft
+  - security
+
+playbooks:
+
+  - name: Respond to Compromised User Report
+    description: >-
+      One playbook for the "a user may be compromised" report: it checks Entra
+      ID Protection for the reported account, asks a human to approve the
+      response through a Microsoft Teams approval card, and on approval revokes
+      the user's active sessions and blocks the reported source IP by appending
+      it to an IP named location in Conditional Access. Both outcomes write a
+      close-out comment on the security alert that carries the report, so the
+      trail ends in the alert, not in someone's inbox.
+
+      Why best-effort on the risky-user lookup: this connector ships for tenants
+      down to M365 Business Premium, where Identity Protection is P1 - the
+      riskyUsers surface can be empty or refused while the rest of the response
+      still makes sense. The lookup therefore runs with errors ignored and the
+      playbook ends cleanly when it returns nothing actionable.
+
+      Inputs: approver (Teams recipient for the approval card; a conversation id
+      or a user UPN the microsoft-teams connector can resolve - default
+      soc-oncall@contoso.example), reported_ip (the source IP to block; default
+      198.51.100.7), named_location_name (the existing IP named location the IP
+      is appended to - default "Lab blocked ranges"; the op appends to an
+      EXISTING location, it does not create one), alert_id (the Graph security
+      alerts_v2 id to comment on - default is the sample alert id). Outputs:
+      outcome (contained, contained_no_block, not_approved or no_action_taken),
+      risk_user, revoked, blocked_ip, named_location.
+
+      Live prerequisites: the connector's app registration needs
+      User.RevokeSessions.All, IdentityRiskyUser.Read.All (P1), Policy.Read.All
+      (read the named locations) and Policy.ReadWrite.ConditionalAccess (the
+      ipNamedLocation PATCH that block_new_ips sends). The IP named location
+      must already exist. Run it from a schedule for the sweep variant, or from the Execute
+      menu with the report details.
+    is_active: true
+    debug: true
+    parameters: [approver, reported_ip, named_location_name, alert_id]
+    steps:
+
+      - name: Start
+        type: start
+        next: Resolve Inputs
+
+      # Scheduled runs bind no playbook parameters, so every input resolves
+      # through a default chain: manual/API-run parameter -> top-level trigger
+      # variable -> the sanitized default.
+      - name: Resolve Inputs
+        type: set_variable
+        next: List Risky Users
+        vars:
+          approver: "{{ vars.input.params.approver | default(vars.approver, true) | default('soc-oncall@contoso.example', true) }}"
+          reported_ip: "{{ vars.input.params.reported_ip | default(vars.reported_ip, true) | default('198.51.100.7', true) }}"
+          named_location_name: "{{ vars.input.params.named_location_name | default(vars.named_location_name, true) | default('Lab blocked ranges', true) }}"
+          alert_id: "{{ vars.input.params.alert_id | default(vars.alert_id, true) | default('00000000-0000-0000-0000-000000000b01', true) }}"
+
+      # Best-effort on a P1 tenant: Identity Protection may have nothing or the
+      # app may lack the scope - neither should stop the response.
+      - name: List Risky Users
+        type: connector
+        next: Risky Users Found
+        comment: >-
+          Best-effort by design: ignore_errors keeps the run alive when the
+          tenant answers 403/404 for identityProtection (no P1 license, missing
+          scope) - the decision below treats that as "nothing actionable".
+        connector: microsoft-entra-id-v2
+        operation: get_risky_users_list
+        config: ''
+        params: {}
+        ignore_errors: true
+        mock_result:
+          operation: get_risky_users_list
+          data:
+            '@odata.context': https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskyUsers
+            value:
+            - id: d3cd8055-c157-47c6-a66e-25440d8eba48
+              isDeleted: false
+              isProcessing: false
+              riskLevel: none
+              riskState: confirmedSafe
+              riskDetail: adminConfirmedAccountSafe
+              riskLastUpdatedDateTime: '2026-01-15T13:34:17.7850372Z'
+              userDisplayName: Sample value
+              userPrincipalName: user@contoso.example
+            - id: a1a39302-412f-4e89-a7a5-afb3063298e2
+              isDeleted: false
+              isProcessing: false
+              riskLevel: none
+              riskState: confirmedSafe
+              riskDetail: adminConfirmedAccountSafe
+              riskLastUpdatedDateTime: '2026-01-15T21:38:02.7913977Z'
+              userDisplayName: Sample value
+              userPrincipalName: user@contoso.example
+      - name: Risky Users Found
+        type: decision
+        conditions:
+          # confirmedCompromised is an admin's own verdict, so it is as actionable
+          # as Identity Protection's atRisk (the live tenant produced it).
+          - display: At-risk users found
+            when: "{{ (vars.steps.List_Risky_Users.data.value | default([], true)) | selectattr('riskState', 'in', ['atRisk', 'confirmedCompromised']) | list | length > 0 }}"
+            next: Pick Risky User
+          - display: Nothing actionable
+            default: true
+            next: No Action
+      - name: Pick Risky User
+        type: set_variable
+        next: Approval
+        comment: >-
+          The sweep can return several at-risk users; the approval card names
+          the first one and the response targets exactly that account. A report
+          about a specific user passes that user in the report and the sweep
+          confirms it is flagged.
+        vars:
+          risk_user: "{{ ((vars.steps.List_Risky_Users.data.value | default([], true)) | selectattr('riskState', 'in', ['atRisk', 'confirmedCompromised']) | list | first | default(none, true)).userPrincipalName | default('unknown@contoso.example', true) }}"
+          risk_level: "{{ ((vars.steps.List_Risky_Users.data.value | default([], true)) | selectattr('riskState', 'in', ['atRisk', 'confirmedCompromised']) | list | first | default(none, true)).riskLevel | default('unknown', true) }}"
+          risk_summary: >-
+            {{ ((vars.steps.List_Risky_Users.data.value | default([], true)) | selectattr('riskState', 'in', ['atRisk', 'confirmedCompromised']) | list | first | default(none, true)).userPrincipalName | default('the reported user', true) }}
+            is flagged at risk or confirmed compromised (risk level
+            {{ ((vars.steps.List_Risky_Users.data.value | default([], true)) | selectattr('riskState', 'in', ['atRisk', 'confirmedCompromised']) | list | first | default(none, true)).riskLevel | default('unknown', true) }})
+            in Entra ID Protection.
+
+      # The approval is the tier gate: session revocation and Conditional
+      # Access changes are destructive enough to want a person. The card is
+      # delivered through the "Microsoft Teams" external channel; the
+      # conversation is resolved from the approver parameter (the same wiring
+      # the FortiSOAR-for-Microsoft-Teams solution pack uses, where
+      # owner_detail.externalRecipients carries the conversation). The channel
+      # picklist IRI is tenant-local, so it is selected on the prompt after
+      # cloning - the approve/reject routing itself is channel-agnostic (the
+      # button's step_iri carries the decision).
+      - name: Approval
+        type: manual_input
+        options:
+          - display: approve
+            primary: true
+            next: Revoke Sessions
+          - display: reject
+            next: Close Out Rejected
+        title: "Approve compromised-user response for {{ vars.risk_user }}?"
+        description: >-
+          {{ vars.risk_summary }}<br><br>On <b>approve</b>: revoke all active
+          sessions for {{ vars.risk_user }} and block {{ vars.reported_ip }} by
+          appending it to the Conditional Access IP named location
+          "{{ vars.named_location_name }}". On <b>reject</b>: nothing is
+          changed and the alert is closed out with a note that the response was
+          not approved.
+        owner_detail:
+          isAssigned: false
+          externalRecipients: "{{ vars.approver }}"
+        inputInternalUsers: true
+        inline_channel_list:
+          # External Channel picklist item "Microsoft Teams" - the platform-
+          # seeded UUID the Teams connector's own playbooks and solution pack
+          # ship, kept here so a clone delivers to Teams out of the box.
+          - /api/3/picklists/c7c35e25-9c26-4a43-a984-4f57d2027111
+        unauthenticated_input: true
+      - name: Revoke Sessions
+        type: connector
+        next: Find Named Location
+        comment: >-
+          revokeSignInSessions kills every refresh/access token issued so far;
+          the user must re-authenticate, which evicts an attacker holding a
+          stolen session cookie.
+        connector: microsoft-entra-id-v2
+        operation: revoke_user_sessions
+        config: ''
+        params:
+          user: '{{ vars.risk_user }}'
+        mock_result:
+          operation: revoke_user_sessions
+          data:
+            '@odata.context': https://graph.microsoft.com/v1.0/$metadata#Edm.Boolean
+            value: true
+
+      # block_new_ips appends to an EXISTING IP named location, so resolve it
+      # by name first. The @odata.type filter matters live: a country named
+      # location with the same display name would fail the PATCH with "not of
+      # type IP ranges" - refuse it here instead, with a readable outcome.
+      - name: Find Named Location
+        type: connector
+        next: Named Location Found
+        connector: microsoft-entra-id-v2
+        operation: get_all_named_locations
+        config: ''
+        params:
+          name: '{{ vars.named_location_name }}'
+        mock_result:
+          operation: get_all_named_locations
+          data:
+            '@odata.context': https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/namedLocations
+            '@odata.count': 1
+            value:
+            - '@odata.type': '#microsoft.graph.ipNamedLocation'
+              id: 0628db86-a32e-461e-9f4b-4be9523bf8c7
+              displayName: Sample value
+              modifiedDateTime: '2026-01-15T13:34:11.0115035Z'
+              createdDateTime: '2026-01-15T22:42:00.7256399Z'
+              deletedDateTime: null
+              isTrusted: false
+              ipRanges:
+              - '@odata.type': '#microsoft.graph.iPv4CidrRange'
+                cidrAddress: 192.0.2.10/24
+              - '@odata.type': '#microsoft.graph.iPv4CidrRange'
+                cidrAddress: 192.0.2.10/32
+      - name: Named Location Found
+        type: decision
+        conditions:
+          - display: IP named location found
+            when: "{{ (vars.steps.Find_Named_Location.data.value | default([], true)) | selectattr('ipRanges', 'defined') | list | length > 0 }}"
+            next: Block IPs
+          - display: Named location missing or not an IP location
+            default: true
+            next: Close Out No Block
+      - name: Block IPs
+        type: connector
+        next: Close Out Blocked
+        comment: >-
+          Appends the reported IP to the named location's ipRanges - existing
+          ranges are preserved, so repeated reports accumulate in one location.
+        connector: microsoft-entra-id-v2
+        operation: block_new_ips
+        config: ''
+        params:
+          namedLocationID: "{{ ((vars.steps.Find_Named_Location.data.value | default([], true)) | selectattr('ipRanges', 'defined') | list | first | default(none, true)).id | default('', true) }}"
+          ipv4Ranges: "{{ vars.reported_ip if '/' in vars.reported_ip else vars.reported_ip ~ '/32' }}"
+          ipv6Ranges: ''
+        mock_result:
+          operation: block_new_ips
+          data:
+            id: 0ee2f2d3-a2ae-4358-a0f6-d8ddae17ecf4
+            displayName: Sample value
+            isTrusted: false
+            ipRanges:
+            - '@odata.type': '#microsoft.graph.iPv4CidrRange'
+              cidrAddress: 192.0.2.10/24
+            - '@odata.type': '#microsoft.graph.iPv4CidrRange'
+              cidrAddress: 192.0.2.10/32
+
+      # Close-out comments go on the Graph security alert that carries the
+      # report; both approval outcomes comment, so the alert trail never ends
+      # in silence.
+      - name: Close Out Blocked
+        type: connector
+        next: Contained
+        connector: microsoft-graph-api-security-v2
+        operation: add_alert_comment
+        config: ''
+        params:
+          alertID: '{{ vars.alert_id }}'
+          comment: >-
+            Compromised-user response (approved): revoked all active sessions
+            for {{ vars.risk_user }} (risk level {{ vars.risk_level }}) and
+            blocked {{ vars.reported_ip }} by appending it to the Conditional
+            Access IP named location "{{ vars.named_location_name }}".
+        mock_result:
+          operation: add_alert_comment
+          data:
+            '@odata.context': https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('alert-id')/comments
+            value:
+            - comment: Phishing report triaged by the lab playbook.
+              createdByDisplayName: Analyst One
+              createdDateTime: '2026-01-15T00:00:00.0000000Z'
+            - comment: Lab verification comment.
+              createdByDisplayName: Analyst One
+              createdDateTime: '2026-01-15T00:00:00.0000000Z'
+      - name: Close Out No Block
+        type: connector
+        next: Contained No Block
+        comment: >-
+          The no-block branch still comments: sessions were revoked (the
+          containment that matters most), but the IP could not be blocked and a
+          human should create or fix the named location.
+        connector: microsoft-graph-api-security-v2
+        operation: add_alert_comment
+        config: ''
+        params:
+          alertID: '{{ vars.alert_id }}'
+          comment: >-
+            Compromised-user response (approved, block skipped): revoked all
+            active sessions for {{ vars.risk_user }} (risk level
+            {{ vars.risk_level }}). {{ vars.reported_ip }} was NOT blocked -
+            no IP named location named "{{ vars.named_location_name }}" exists
+            (or the match is not an IP location); create it and re-run to
+            block the IP.
+        mock_result:
+          operation: add_alert_comment
+          data:
+            '@odata.context': https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('alert-id')/comments
+            value:
+            - comment: Phishing report triaged by the lab playbook.
+              createdByDisplayName: Analyst One
+              createdDateTime: '2026-01-15T00:00:00.0000000Z'
+            - comment: Lab verification comment.
+              createdByDisplayName: Analyst One
+              createdDateTime: '2026-01-15T00:00:00.0000000Z'
+      - name: Close Out Rejected
+        type: connector
+        next: Not Approved
+        connector: microsoft-graph-api-security-v2
+        operation: add_alert_comment
+        config: ''
+        params:
+          alertID: '{{ vars.alert_id }}'
+          comment: >-
+            Compromised-user response REJECTED at approval: sessions for
+            {{ vars.risk_user }} were NOT revoked and {{ vars.reported_ip }}
+            was NOT blocked. The report stays with the analyst for follow-up.
+        mock_result:
+          operation: add_alert_comment
+          data:
+            '@odata.context': https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('alert-id')/comments
+            value:
+            - comment: Phishing report triaged by the lab playbook.
+              createdByDisplayName: Analyst One
+              createdDateTime: '2026-01-15T00:00:00.0000000Z'
+            - comment: Lab verification comment.
+              createdByDisplayName: Analyst One
+              createdDateTime: '2026-01-15T00:00:00.0000000Z'
+      - name: Contained
+        type: set_variable
+        vars:
+          outcome: contained
+          risk_user: '{{ vars.risk_user }}'
+          revoked: '{{ vars.steps.Revoke_Sessions.data.value }}'
+          blocked_ip: '{{ vars.reported_ip }}'
+          named_location: "{{ vars.steps.Block_IPs.data.displayName | default(vars.named_location_name, true) }}"
+      - name: Contained No Block
+        type: set_variable
+        comment: >-
+          Same containment minus the IP block: the close-out comment carries
+          the "why" for the auditor.
+        vars:
+          outcome: contained_no_block
+          risk_user: '{{ vars.risk_user }}'
+          revoked: '{{ vars.steps.Revoke_Sessions.data.value }}'
+          blocked_ip: ''
+          named_location: ''
+      - name: Not Approved
+        type: set_variable
+        vars:
+          outcome: not_approved
+          risk_user: '{{ vars.risk_user }}'
+          revoked: false
+          blocked_ip: ''
+      - name: No Action
+        type: set_variable
+        comment: >-
+          Reached when the risky-user sweep returned nothing at risk (or the
+          lookup itself was refused on this tenant) - a clean no-op, not a
+          failure.
+        vars:
+          outcome: no_action_taken
+          risk_user: ''
+          revoked: false
+          blocked_ip: ''
+
+  # - Scenario C - Phishing mail purge: one reported subject, every mailbox
+  #   that still holds it, one approval, one threaded delete per user, one
+  #   close-out comment. ------------------------------------------------------

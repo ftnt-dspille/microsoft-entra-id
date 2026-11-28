@@ -1,0 +1,27 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskyUsers",
+  "value": [
+    {
+      "id": "d3cd8055-c157-47c6-a66e-25440d8eba48",
+      "isDeleted": false,
+      "isProcessing": false,
+      "riskLevel": "none",
+      "riskState": "confirmedSafe",
+      "riskDetail": "adminConfirmedAccountSafe",
+      "riskLastUpdatedDateTime": "2026-01-15T13:34:17.7850372Z",
+      "userDisplayName": "Sample value",
+      "userPrincipalName": "user@contoso.example"
+    },
+    {
+      "id": "a1a39302-412f-4e89-a7a5-afb3063298e2",
+      "isDeleted": false,
+      "isProcessing": false,
+      "riskLevel": "none",
+      "riskState": "confirmedSafe",
+      "riskDetail": "adminConfirmedAccountSafe",
+      "riskLastUpdatedDateTime": "2026-01-15T21:38:02.7913977Z",
+      "userDisplayName": "Sample value",
+      "userPrincipalName": "user@contoso.example"
+    }
+  ]
+}
