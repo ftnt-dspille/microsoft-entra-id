@@ -5,6 +5,7 @@
 - Dynamic dropdowns: user, risky user, group, named location and conditional access policy pickers are filled from the tenant (apiOperation). Picker values read "label [id]"; the id is taken from the brackets, and a bare id or UPN still works, so existing playbooks keep binding.
 - Six hidden dropdown operations back the pickers. They take no parameters and return plain strings.
 - Execute Graph API Request shows the Body field only for POST, PATCH and PUT.
+- Respond to Compromised User Report: the contained, not_approved and contained_no_block branches are live-proven on the lab box (approve with IP block, reject, and approve with a missing named location).
 
 ## 1.0.0
 
