@@ -20,3 +20,40 @@ Regenerate and test:
     python scripts/gen_info.py          # after changing the models
     python -m pytest                    # offline; no network
     python playbooks/build.py --instance <box-alias>
+
+## Setting up a test environment
+
+1. Tenant and licences. Entra ID P1 covers sign-in and directory audit logs and conditional access. Risky
+   users and risk detections need Entra ID P2 (or the Identity Protection add-on). The lab used a Microsoft
+   365 E5 trial, and the Identity Protection licence was assigned to each test user. The risky-user API
+   answered only after that per-user assignment.
+2. Create two or three test users (`user@example.com` style UPNs in your env file) with a usage location set.
+3. Entra ID > App registrations > New registration (single tenant). Use an app for this connector alone if you
+   want a narrow audit trail. Certificates & secrets > New client secret.
+4. API permissions > Microsoft Graph > Application permissions, then Grant admin consent:
+   - `User.Read.All` to read users; `User.ReadWrite.All` for enable, disable and password reset.
+   - `User.RevokeSessions.All` for revoke sign-in sessions.
+   - `AuditLog.Read.All` for sign-in logs and directory audits.
+   - `IdentityRiskyUser.Read.All`, `IdentityRiskyUser.ReadWrite.All` (confirm and dismiss) and
+     `IdentityRiskEvent.Read.All` (risk detections).
+   - `Policy.Read.All` for conditional access policies; `Policy.ReadWrite.ConditionalAccess` for named
+     locations (IP ranges, block and unblock).
+   - Group operations need `Group.Read.All`, or `Group.ReadWrite.All` for membership changes. This was not
+     separately checked against the group operations, so confirm it with a 403 test.
+5. Configure the connector with Tenant ID, Client ID, Client Secret, Verify SSL on, and run Health Check.
+6. Seed risk state. Confirm a test user compromised with the connector's Confirm Risky User Compromised
+   operation (Graph returns 204 and sets the risk level to high), then confirm safe or dismiss it to reset.
+   Risk detections come from real risky sign-ins, which a lab cannot script, so those operations have only
+   the captured responses. The first risky state can take hours to appear after the assignment.
+7. Revoke sessions uses `POST /users/{id}/revokeSignInSessions` with a JSON body. In the lab Graph answered
+   405 to the older `revokeSessions` name, so do not use that name.
+8. Offline tests: `python3 -m venv .venv`, `uv pip install --python .venv/bin/python -r requirements-dev.txt`,
+   then `.venv/bin/python -m pytest -q`. The suite uses a loopback Graph fake.
+9. Live runs: `tools/capture_entra_id.py` captures fixtures through the installed connector, and
+   `tools/live_sweep.py` runs every operation and branch. `docs/live-record.json` records the sanitised
+   results: 29 of 29 operations on 1.0.1. The Respond playbook (approval through Teams, then block the user or
+   not) has four branches recorded; the contained, not-approved and contained-without-block branches have no run.
+10. Known limits. Risk detections are not controllable in a lab. The risky state reverts before a sweep in
+   some runs, which is why the contained branches did not record.
+
+If the framework pin in `requirements-dev.txt` cannot be fetched from git (the pinned `fsrpb` line failed in our check), install the other requirements, then the framework package from a local checkout: `uv pip install --python .venv/bin/python <framework-checkout>/packaging/fsr_playbooks`.
