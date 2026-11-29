@@ -1,0 +1,116 @@
+# Live test for microsoft-entra-id-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). Credentials come from the app
+# registration on the box configuration; the scratch user and the alert come
+# from scratch/seed.json, written by `make seed`. No tenant value is in this file.
+connector: microsoft-entra-id-v2
+config: "M365 Lab"
+ops:
+  - op: list_users
+    params: {top: 3, select: "id,displayName,userPrincipalName,accountEnabled"}
+  - op: get_user
+    params: {user: "${seed:scratch_b_id}", select: "id,displayName,userPrincipalName,accountEnabled"}
+  - op: list_user_sign_ins
+    params: {user: "${seed:scratch_b_upn}", top: 3}
+  - op: list_directory_audits
+    params: {top: 3}
+  - op: get_risky_users_list
+    params: {top: 10}
+  - op: list_risk_detections
+    params: {top: 3}
+  - op: get_groups
+    params: {top: 3}
+  - op: get_all_named_locations
+    params: {top: 5, includeCount: true}
+  - op: list_conditional_access_policies
+    params: {top: 5}
+  - op: execute_api_request
+    params: {method: GET, endpoint: /v1.0/users, params: {"$top": "1"}}
+  - op: list_user_choices
+    params: {}
+    note: "dropdown"
+  - op: list_group_choices
+    params: {}
+    note: "dropdown"
+  - op: list_named_location_choices
+    params: {}
+    note: "dropdown"
+  - op: list_named_location_id_choices
+    params: {}
+    note: "dropdown"
+  - op: list_conditional_access_policy_choices
+    params: {}
+    note: "dropdown"
+  - op: list_risky_user_choices
+    params: {}
+    note: "dropdown"
+  - op: get_user
+    id: get_user_missing
+    params: {user: "00000000-0000-0000-0000-000000000000"}
+    expect: error
+    note: "404 is an expected refusal"
+  - op: execute_api_request
+    id: execute_api_request_secure_scores
+    params: {method: GET, endpoint: /v1.0/security/secureScores}
+    expect: error
+    note: "403 without the scope is an expected refusal"
+  - op: list_users
+    id: list_users_bad_filter
+    params: {filter: "notAProperty eq 'x'", top: 1}
+    expect: error
+    note: "400 is an expected refusal"
+  # Risky-user operations on the designated scratch user only (seed.json); restored at the end.
+  - op: confirm_risky_user_compromised
+    params: {userIds: "${seed:scratch_b_id}"}
+    note: "scratch user"
+  - op: confirm_risky_user_safe
+    id: confirm_risky_user_safe_1
+    params: {userIds: "${seed:scratch_b_id}"}
+    delay_seconds: 30
+    note: "scratch user, Graph lag before the state shows"
+  - op: dismiss_risky_user
+    params: {userIds: "${seed:scratch_b_id}"}
+    note: "scratch user"
+  - op: confirm_risky_user_safe
+    id: confirm_risky_user_safe_restore
+    params: {userIds: "${seed:scratch_b_id}"}
+    note: "restore"
+branches:
+  - name: no_action
+    playbook: "Respond to Compromised User Report"
+    collection: "Sample - Microsoft Entra ID v2 - 1.0.1"
+    before:
+      - {op: confirm_risky_user_safe, id: no_action_clear_flag, params: {userIds: "${seed:scratch_b_id}"}, delay_seconds: 30}
+    env: {alert_id: "${seed:alert_id}", reported_ip: "198.51.100.7"}
+    expect_outcome: no_action_taken
+  - name: contained
+    playbook: "Respond to Compromised User Report"
+    collection: "Sample - Microsoft Entra ID v2 - 1.0.1"
+    before:
+      - {op: confirm_risky_user_compromised, id: contained_flag_user, params: {userIds: "${seed:scratch_b_id}"}, delay_seconds: 60}
+    env: {alert_id: "${seed:alert_id}", named_location_name: "${seed:named_location_name}", reported_ip: "198.51.100.7"}
+    answers: {"Approve compromised-user response for ${seed:scratch_b_upn}?": approve}
+    expect_outcome: contained
+    timeout: 600
+    after:
+      - {op: confirm_risky_user_safe, id: contained_restore_user, params: {userIds: "${seed:scratch_b_id}"}}
+  - name: reject
+    playbook: "Respond to Compromised User Report"
+    collection: "Sample - Microsoft Entra ID v2 - 1.0.1"
+    before:
+      - {op: confirm_risky_user_compromised, id: reject_flag_user, params: {userIds: "${seed:scratch_b_id}"}, delay_seconds: 60}
+    env: {alert_id: "${seed:alert_id}", named_location_name: "${seed:named_location_name}", reported_ip: "198.51.100.8"}
+    answers: {"Approve compromised-user response for ${seed:scratch_b_upn}?": reject}
+    expect_step: "Not Approved"
+    expect_outcome: not_approved
+    timeout: 600
+    after:
+      - {op: confirm_risky_user_safe, id: reject_restore_user, params: {userIds: "${seed:scratch_b_id}"}}
+not_live_testable:
+  - item: "probe user disable, enable, revoke sessions and reset password on a created user"
+    reason: "the probe user is created per run and its id is chained into later calls; tools/live_sweep.py probe_user_ops covers it"
+  - item: "conditional access policy create, get and delete, and named location create, block, unblock and delete"
+    reason: "objects are created per run and their ids are chained; tools/live_sweep.py covers them. The contained branches use the seeded named location instead"
+  - item: "get_risky_user_details"
+    reason: "needs the risky-user id from a previous list result; the harness has no value chaining yet"
+  - item: "401 and 403 from a token without the scope, under a second configuration"
+    reason: "needs a configuration with a wrong client secret; not part of this box's lab configuration"

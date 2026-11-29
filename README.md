@@ -57,3 +57,13 @@ Regenerate and test:
    some runs, which is why the contained branches did not record.
 
 If the framework pin in `requirements-dev.txt` cannot be fetched from git (the pinned `fsrpb` line failed in our check), install the other requirements, then the framework package from a local checkout: `uv pip install --python .venv/bin/python <framework-checkout>/packaging/fsr_playbooks`.
+### Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No tenant call.
+- `make seed INSTANCE=<alias> ENTRA_SCRATCH_PREFIX_B=<first name> ENTRA_PROTECTED_PREFIXES=<prefixes>`
+  (with `LIVE_ENV=<envrun file>` for the app credentials): resolves the scratch user, one alert and a named
+  location into `scratch/seed.json` (gitignored). It refuses a protected prefix.
+- `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: runs `live.yaml` (read ops, expected refusals, risky-user
+  operations on the scratch user, and the approval branches). Probe objects that are created and deleted per run
+  stay in `tools/live_sweep.py`, which `live.yaml` lists as not live-testable.
+
