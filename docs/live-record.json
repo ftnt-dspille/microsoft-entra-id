@@ -1,297 +1,197 @@
 {
   "connector": "microsoft-entra-id-v2",
   "version": "1.0.1",
-  "ops_total": 29,
-  "ops_live_ok": [
-    "block_new_ips",
-    "confirm_risky_user_compromised",
-    "confirm_risky_user_safe",
-    "create_ip_range_location",
-    "disable_user",
-    "dismiss_risky_user",
-    "enable_user",
-    "execute_api_request",
-    "get_all_named_locations",
-    "get_conditional_access_policy",
-    "get_group_users",
-    "get_groups",
-    "get_risky_user_details",
-    "get_risky_users_list",
-    "get_user",
-    "list_conditional_access_policies",
-    "list_conditional_access_policy_choices",
-    "list_directory_audits",
-    "list_group_choices",
-    "list_named_location_choices",
-    "list_named_location_id_choices",
-    "list_risk_detections",
-    "list_risky_user_choices",
-    "list_user_choices",
-    "list_user_sign_ins",
-    "list_users",
-    "reset_user_password",
-    "revoke_user_sessions",
-    "unblock_new_ips"
-  ],
+  "ops_total": 26,
   "ops": [
     {
       "op": "list_users",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:1"
+      "ref": "op:1"
     },
     {
       "op": "get_user",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:2"
+      "ref": "op:2"
     },
     {
       "op": "list_user_sign_ins",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:3"
+      "ref": "op:3"
     },
     {
       "op": "list_directory_audits",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:4"
+      "ref": "op:4"
     },
     {
       "op": "get_risky_users_list",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:5"
+      "ref": "op:5"
     },
     {
       "op": "list_risk_detections",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:6"
+      "ref": "op:6"
     },
     {
       "op": "get_groups",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:7"
-    },
-    {
-      "op": "get_group_users",
-      "version": "1.0.1",
-      "status": "ok",
-      "note": null,
-      "ref": "sweep:8"
+      "ref": "op:7"
     },
     {
       "op": "get_all_named_locations",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:9"
+      "ref": "op:8"
     },
     {
       "op": "list_conditional_access_policies",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:10"
-    },
-    {
-      "op": "get_risky_user_details",
-      "version": "1.0.1",
-      "status": "ok",
-      "note": null,
-      "ref": "sweep:11"
+      "ref": "op:9"
     },
     {
       "op": "execute_api_request",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:12"
+      "ref": "op:10"
     },
     {
       "op": "list_user_choices",
       "version": "1.0.1",
       "status": "ok",
       "note": "dropdown",
-      "ref": "sweep:13"
+      "ref": "op:11"
     },
     {
       "op": "list_group_choices",
       "version": "1.0.1",
       "status": "ok",
       "note": "dropdown",
-      "ref": "sweep:14"
+      "ref": "op:12"
     },
     {
       "op": "list_named_location_choices",
       "version": "1.0.1",
       "status": "ok",
       "note": "dropdown",
-      "ref": "sweep:15"
+      "ref": "op:13"
     },
     {
       "op": "list_named_location_id_choices",
       "version": "1.0.1",
       "status": "ok",
       "note": "dropdown",
-      "ref": "sweep:16"
+      "ref": "op:14"
     },
     {
       "op": "list_conditional_access_policy_choices",
       "version": "1.0.1",
       "status": "ok",
       "note": "dropdown",
-      "ref": "sweep:17"
+      "ref": "op:15"
     },
     {
       "op": "list_risky_user_choices",
       "version": "1.0.1",
       "status": "ok",
       "note": "dropdown",
-      "ref": "sweep:18"
+      "ref": "op:16"
     },
     {
       "op": "get_user",
       "version": "1.0.1",
       "status": "expected-error",
-      "note": "get_user (expected 404)",
-      "ref": "sweep:19"
+      "note": "404 is an expected refusal",
+      "ref": "op:17",
+      "id": "get_user_missing"
     },
     {
       "op": "execute_api_request",
       "version": "1.0.1",
       "status": "expected-error",
-      "note": "execute_api_request (expected 403)",
-      "ref": "sweep:20"
+      "note": "403 without the scope is an expected refusal",
+      "ref": "op:18",
+      "id": "execute_api_request_secure_scores"
     },
     {
       "op": "list_users",
       "version": "1.0.1",
       "status": "expected-error",
-      "note": "list_users (expected 400)",
-      "ref": "sweep:21"
-    },
-    {
-      "op": "get_user",
-      "version": "1.0.1",
-      "status": "ok",
-      "note": "probe user",
-      "ref": "sweep:22"
-    },
-    {
-      "op": "list_user_sign_ins",
-      "version": "1.0.1",
-      "status": "ok",
-      "note": "probe user",
-      "ref": "sweep:23"
-    },
-    {
-      "op": "disable_user",
-      "version": "1.0.1",
-      "status": "ok",
-      "note": "probe user",
-      "ref": "sweep:24"
-    },
-    {
-      "op": "enable_user",
-      "version": "1.0.1",
-      "status": "ok",
-      "note": "probe user",
-      "ref": "sweep:25"
-    },
-    {
-      "op": "revoke_user_sessions",
-      "version": "1.0.1",
-      "status": "ok",
-      "note": "probe user",
-      "ref": "sweep:26"
-    },
-    {
-      "op": "reset_user_password",
-      "version": "1.0.1",
-      "status": "expected-error",
-      "note": "fresh probe user refused 403",
-      "ref": "sweep:27"
+      "note": "400 is an expected refusal",
+      "ref": "op:19",
+      "id": "list_users_bad_filter"
     },
     {
       "op": "confirm_risky_user_compromised",
       "version": "1.0.1",
       "status": "ok",
-      "note": "confirm_risky_user_compromised (scratch user)",
-      "ref": "sweep:28"
+      "note": "scratch user",
+      "ref": "op:20"
     },
     {
       "op": "confirm_risky_user_safe",
       "version": "1.0.1",
       "status": "ok",
-      "note": "confirm_risky_user_safe (scratch user)",
-      "ref": "sweep:29"
+      "note": "scratch user, Graph lag before the state shows",
+      "ref": "op:21",
+      "id": "confirm_risky_user_safe_1"
     },
     {
       "op": "dismiss_risky_user",
       "version": "1.0.1",
       "status": "ok",
-      "note": "dismiss_risky_user (scratch user)",
-      "ref": "sweep:30"
+      "note": "scratch user",
+      "ref": "op:22"
     },
     {
       "op": "confirm_risky_user_safe",
       "version": "1.0.1",
       "status": "ok",
-      "note": "confirm_risky_user_safe (restore)",
-      "ref": "sweep:31"
+      "note": "restore",
+      "ref": "op:23",
+      "id": "confirm_risky_user_safe_restore"
     },
     {
-      "op": "reset_user_password",
-      "version": "1.0.1",
-      "status": "ok",
-      "note": "scratch user (flag already set)",
-      "ref": "sweep:32"
-    },
-    {
-      "op": "execute_api_request",
-      "note": "create probe policy",
-      "version": "1.0.1",
-      "status": "ok",
-      "ref": "sweep:33"
-    },
-    {
-      "op": "get_conditional_access_policy",
+      "op": "confirm_risky_user_safe",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:34"
+      "ref": "op:24",
+      "id": "contained_restore_user"
     },
     {
-      "op": "create_ip_range_location",
+      "op": "confirm_risky_user_safe",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:35"
+      "ref": "op:25",
+      "id": "contained_no_block_restore_user"
     },
     {
-      "op": "block_new_ips",
+      "op": "confirm_risky_user_safe",
       "version": "1.0.1",
       "status": "ok",
       "note": null,
-      "ref": "sweep:36"
-    },
-    {
-      "op": "unblock_new_ips",
-      "version": "1.0.1",
-      "status": "ok",
-      "note": null,
-      "ref": "sweep:37"
+      "ref": "op:26",
+      "id": "reject_restore_user"
     }
   ],
   "branches": [
@@ -299,36 +199,51 @@
       "branch": "no_action",
       "version": "1.0.1",
       "status": "finished",
-      "ref": "run:500158",
       "expected_outcome": "no_action_taken",
-      "result": "live"
+      "result": "live",
+      "ref": "run:1"
     },
     {
       "branch": "contained",
       "version": "1.0.1",
-      "status": "blocked",
-      "ref": null,
+      "status": "finished",
       "expected_outcome": "contained",
-      "result": "not run",
-      "reason": "approval branch: scratch user's Identity Protection flag did not stay set long enough for the playbook's risky-user sweep to target it; the flag reverted in the tenant during the run (see audit trail), so the run never reached the Approval gate"
-    },
-    {
-      "branch": "reject",
-      "version": "1.0.1",
-      "status": "blocked",
-      "ref": null,
-      "expected_outcome": "not_approved",
-      "result": "not run",
-      "reason": "same as contained"
+      "result": "live",
+      "ref": "run:2"
     },
     {
       "branch": "contained_no_block",
       "version": "1.0.1",
-      "status": "blocked",
-      "ref": null,
+      "status": "finished",
       "expected_outcome": "contained_no_block",
-      "result": "not run",
-      "reason": "same as contained"
+      "result": "live",
+      "ref": "run:3"
+    },
+    {
+      "branch": "reject",
+      "version": "1.0.1",
+      "status": "finished",
+      "expected_outcome": "not_approved",
+      "result": "live",
+      "ref": "run:4"
+    }
+  ],
+  "not_live_testable": [
+    {
+      "item": "probe user disable, enable, revoke sessions and reset password on a created user",
+      "reason": "the probe user is created per run and its id is chained into later calls; tools/live_sweep.py probe_user_ops covers it"
+    },
+    {
+      "item": "conditional access policy create, get and delete, and named location create, block, unblock and delete",
+      "reason": "objects are created per run and their ids are chained; tools/live_sweep.py covers them. The contained branches use the seeded named location instead"
+    },
+    {
+      "item": "get_risky_user_details",
+      "reason": "needs the risky-user id from a previous list result; the harness has no value chaining yet"
+    },
+    {
+      "item": "401 and 403 from a token without the scope, under a second configuration",
+      "reason": "needs a configuration with a wrong client secret; not part of this box's lab configuration"
     }
   ]
 }

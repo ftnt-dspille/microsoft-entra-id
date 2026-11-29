@@ -52,6 +52,9 @@ def main(argv: list[str] | None = None) -> int:
     if not prefix_b:
         print("seed: set ENTRA_SCRATCH_PREFIX_B to the scratch user's UPN prefix", file=sys.stderr)
         return 2
+    if "bob" not in protected:
+        print("seed refused: ENTRA_PROTECTED_PREFIXES must include bob", file=sys.stderr)
+        return 2
     if any(prefix_b.lower().startswith(p) for p in protected):
         print("seed refused: the scratch prefix is a protected prefix", file=sys.stderr)
         return 2

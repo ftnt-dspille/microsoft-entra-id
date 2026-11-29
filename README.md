@@ -62,8 +62,12 @@ If the framework pin in `requirements-dev.txt` cannot be fetched from git (the p
 - `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No tenant call.
 - `make seed INSTANCE=<alias> ENTRA_SCRATCH_PREFIX_B=<first name> ENTRA_PROTECTED_PREFIXES=<prefixes>`
   (with `LIVE_ENV=<envrun file>` for the app credentials): resolves the scratch user, one alert and a named
-  location into `scratch/seed.json` (gitignored). It refuses a protected prefix.
-- `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: runs `live.yaml` (read ops, expected refusals, risky-user
-  operations on the scratch user, and the approval branches). Probe objects that are created and deleted per run
-  stay in `tools/live_sweep.py`, which `live.yaml` lists as not live-testable.
+  location into `scratch/seed.json` (gitignored). The protected list must include `bob`, and the seed refuses
+  any user whose UPN starts with a protected prefix. Use a comma-separated list such as `bob,<admin>`.
+- `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: runs `live.yaml`: read ops, expected refusals, risky-user
+  operations on the scratch user, and the three approval branches of the Respond playbook (contained, contained
+  without the IP block, not approved) plus the no-action branch. Each branch has an `expect_step`, so a run that
+  takes the wrong path fails. The scratch user's Identity Protection state is restored after each branch.
+  Probe objects that are created and deleted per run stay in `tools/live_sweep.py`, which `live.yaml` lists as
+  not live-testable.
 

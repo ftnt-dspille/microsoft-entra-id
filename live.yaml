@@ -78,26 +78,32 @@ branches:
   - name: no_action
     playbook: "Respond to Compromised User Report"
     collection: "Sample - Microsoft Entra ID v2 - 1.0.1"
-    before:
-      - {op: confirm_risky_user_safe, id: no_action_clear_flag, params: {userIds: "${seed:scratch_b_id}"}, delay_seconds: 30}
     env: {alert_id: "${seed:alert_id}", reported_ip: "198.51.100.7"}
+    expect_step: "No Action"
     expect_outcome: no_action_taken
   - name: contained
     playbook: "Respond to Compromised User Report"
     collection: "Sample - Microsoft Entra ID v2 - 1.0.1"
-    before:
-      - {op: confirm_risky_user_compromised, id: contained_flag_user, params: {userIds: "${seed:scratch_b_id}"}, delay_seconds: 60}
     env: {alert_id: "${seed:alert_id}", named_location_name: "${seed:named_location_name}", reported_ip: "198.51.100.7"}
     answers: {"Approve compromised-user response for ${seed:scratch_b_upn}?": approve}
+    expect_step: "Close Out Blocked"
     expect_outcome: contained
     timeout: 600
     after:
       - {op: confirm_risky_user_safe, id: contained_restore_user, params: {userIds: "${seed:scratch_b_id}"}}
+  - name: contained_no_block
+    playbook: "Respond to Compromised User Report"
+    collection: "Sample - Microsoft Entra ID v2 - 1.0.1"
+    env: {alert_id: "${seed:alert_id}", named_location_name: "${seed:missing_location_name}", reported_ip: "198.51.100.9"}
+    answers: {"Approve compromised-user response for ${seed:scratch_b_upn}?": approve}
+    expect_step: "Close Out No Block"
+    expect_outcome: contained_no_block
+    timeout: 600
+    after:
+      - {op: confirm_risky_user_safe, id: contained_no_block_restore_user, params: {userIds: "${seed:scratch_b_id}"}}
   - name: reject
     playbook: "Respond to Compromised User Report"
     collection: "Sample - Microsoft Entra ID v2 - 1.0.1"
-    before:
-      - {op: confirm_risky_user_compromised, id: reject_flag_user, params: {userIds: "${seed:scratch_b_id}"}, delay_seconds: 60}
     env: {alert_id: "${seed:alert_id}", named_location_name: "${seed:named_location_name}", reported_ip: "198.51.100.8"}
     answers: {"Approve compromised-user response for ${seed:scratch_b_upn}?": reject}
     expect_step: "Not Approved"

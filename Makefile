@@ -39,4 +39,4 @@ seed: setup
 
 live: setup
 	@test -n "$(INSTANCE)" || { echo "usage: make live INSTANCE=<pyfsr-alias>" >&2; exit 2; }
-	$(ENVRUN) env ENTRA_CONFIG="$(ENTRA_CONFIG)" $(PYTHON) -m pyfsr.connector_live --instance $(INSTANCE)
+	$(ENVRUN) env ENTRA_CONFIG="$(ENTRA_CONFIG)" $(PYTHON) tools/run_live.py --instance $(INSTANCE)
