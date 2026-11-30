@@ -9,11 +9,11 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Entra ID v2 - 1.0.1",
+      "name": "Sample - Microsoft Entra ID v2 - 1.0.2",
       "description": "Sample playbook for the \"Microsoft Entra ID v2\" connector. Clone it and move the clone to your own collection before you change it, since the sample collection is replaced on connector upgrade and delete.",
       "visible": true,
       "image": null,
-      "uuid": "cde797e7-0720-51c7-a028-6cba30384e35",
+      "uuid": "8e6e53d5-a087-5db6-a211-ecde0d88c742",
       "recordTags": [
         "microsoft-entra-id-v2",
         "Microsoft",
@@ -38,10 +38,10 @@
             "alert_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796064744,
-          "collection": "/api/3/workflow_collections/cde797e7-0720-51c7-a028-6cba30384e35",
+          "lastModifyDate": 1796066479,
+          "collection": "/api/3/workflow_collections/8e6e53d5-a087-5db6-a211-ecde0d88c742",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/720031af-1b3e-5ba2-908f-8b9e57f603ba",
+          "triggerStep": "/api/3/workflow_steps/1f3f1b99-8fd0-5397-915a-188e22392bee",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -59,7 +59,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62",
               "group": null,
-              "uuid": "720031af-1b3e-5ba2-908f-8b9e57f603ba"
+              "uuid": "1f3f1b99-8fd0-5397-915a-188e22392bee"
             },
             {
               "@type": "WorkflowStep",
@@ -76,7 +76,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "1274a58c-3e89-5532-bd99-a0c6782a4e70"
+              "uuid": "45b62dac-70e7-5636-b475-68e1da593b20"
             },
             {
               "@type": "WorkflowStep",
@@ -89,7 +89,7 @@
                 "params": {},
                 "ignore_errors": true,
                 "mock_result": "{\n  \"operation\": \"get_risky_users_list\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskyUsers\",\n    \"value\": [\n      {\n        \"id\": \"d3cd8055-c157-47c6-a66e-25440d8eba48\",\n        \"isDeleted\": false,\n        \"isProcessing\": false,\n        \"riskLevel\": \"none\",\n        \"riskState\": \"confirmedSafe\",\n        \"riskDetail\": \"adminConfirmedAccountSafe\",\n        \"riskLastUpdatedDateTime\": \"2026-01-15T13:34:17.7850372Z\",\n        \"userDisplayName\": \"Sample value\",\n        \"userPrincipalName\": \"user@contoso.example\"\n      },\n      {\n        \"id\": \"a1a39302-412f-4e89-a7a5-afb3063298e2\",\n        \"isDeleted\": false,\n        \"isProcessing\": false,\n        \"riskLevel\": \"none\",\n        \"riskState\": \"confirmedSafe\",\n        \"riskDetail\": \"adminConfirmedAccountSafe\",\n        \"riskLastUpdatedDateTime\": \"2026-01-15T21:38:02.7913977Z\",\n        \"userDisplayName\": \"Sample value\",\n        \"userPrincipalName\": \"user@contoso.example\"\n      }\n    ]\n  }\n}",
-                "version": "1.0.1",
+                "version": "1.0.2",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Get Risky Users List",
                 "step_variables": [],
@@ -100,7 +100,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "2edf3cb8-39bb-510c-b049-90250465d970"
+              "uuid": "1db0bd94-8b09-5cdd-b16c-48176892e3a8"
             },
             {
               "@type": "WorkflowStep",
@@ -111,13 +111,13 @@
                   {
                     "option": "At-risk users found",
                     "condition": "{{ (vars.steps.List_Risky_Users.data.value | default([], true)) | selectattr('riskState', 'in', ['atRisk', 'confirmedCompromised']) | list | length > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/f8af2e4f-8efb-566a-b14a-edf4b6f06007",
+                    "step_iri": "/api/3/workflow_steps/85a470a1-0c07-5b4f-bc4a-b77005f9bdd6",
                     "step_name": "Pick Risky User"
                   },
                   {
                     "option": "Nothing actionable",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/e6551059-9a82-531c-84d2-5178cd536a02",
+                    "step_iri": "/api/3/workflow_steps/328f98f9-08a0-5e77-a2d0-48d36d4ca801",
                     "step_name": "No Action"
                   }
                 ]
@@ -127,7 +127,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "eae67de3-b968-558d-be48-de0ba4536802"
+              "uuid": "20b7c966-9ae0-54b3-907b-6ce53d8b77b6"
             },
             {
               "@type": "WorkflowStep",
@@ -143,7 +143,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "f8af2e4f-8efb-566a-b14a-edf4b6f06007"
+              "uuid": "85a470a1-0c07-5b4f-bc4a-b77005f9bdd6"
             },
             {
               "@type": "WorkflowStep",
@@ -176,11 +176,11 @@
                     {
                       "option": "approve",
                       "primary": true,
-                      "step_iri": "/api/3/workflow_steps/98417855-9d47-522c-9665-1eec44836f90"
+                      "step_iri": "/api/3/workflow_steps/dd8b18fb-b5bf-59e8-9975-c95567fa84b2"
                     },
                     {
                       "option": "reject",
-                      "step_iri": "/api/3/workflow_steps/49493b92-852c-54ed-afcd-19da6f83e6c5"
+                      "step_iri": "/api/3/workflow_steps/66b76fde-b6f6-5d30-a4df-68c887afd4e8"
                     }
                   ],
                   "duplicateOption": false,
@@ -197,7 +197,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/fc04082a-d7dc-4299-96fb-6837b1baa0fe",
               "group": null,
-              "uuid": "0da9c13f-02da-52d8-be05-b8e9a4aad69b"
+              "uuid": "9701bcdc-9f7c-599c-815d-988aea504e9f"
             },
             {
               "@type": "WorkflowStep",
@@ -211,7 +211,7 @@
                   "user": "{{ vars.risk_user }}"
                 },
                 "mock_result": "{\n  \"operation\": \"revoke_user_sessions\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#Edm.Boolean\",\n    \"value\": true\n  }\n}",
-                "version": "1.0.1",
+                "version": "1.0.2",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Revoke User Sessions",
                 "step_variables": [],
@@ -222,7 +222,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "98417855-9d47-522c-9665-1eec44836f90"
+              "uuid": "dd8b18fb-b5bf-59e8-9975-c95567fa84b2"
             },
             {
               "@type": "WorkflowStep",
@@ -236,7 +236,7 @@
                   "name": "{{ vars.named_location_name }}"
                 },
                 "mock_result": "{\n  \"operation\": \"get_all_named_locations\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/namedLocations\",\n    \"@odata.count\": 1,\n    \"value\": [\n      {\n        \"@odata.type\": \"#microsoft.graph.ipNamedLocation\",\n        \"id\": \"0628db86-a32e-461e-9f4b-4be9523bf8c7\",\n        \"displayName\": \"Sample value\",\n        \"modifiedDateTime\": \"2026-01-15T13:34:11.0115035Z\",\n        \"createdDateTime\": \"2026-01-15T22:42:00.7256399Z\",\n        \"deletedDateTime\": null,\n        \"isTrusted\": false,\n        \"ipRanges\": [\n          {\n            \"@odata.type\": \"#microsoft.graph.iPv4CidrRange\",\n            \"cidrAddress\": \"192.0.2.10/24\"\n          },\n          {\n            \"@odata.type\": \"#microsoft.graph.iPv4CidrRange\",\n            \"cidrAddress\": \"192.0.2.10/32\"\n          }\n        ]\n      }\n    ]\n  }\n}",
-                "version": "1.0.1",
+                "version": "1.0.2",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Get All Named Locations",
                 "step_variables": [],
@@ -247,7 +247,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "481cc407-ec74-5a47-afa7-13f66cc2b7a8"
+              "uuid": "af1e16eb-85cb-585a-bd04-ef582c3f8233"
             },
             {
               "@type": "WorkflowStep",
@@ -258,13 +258,13 @@
                   {
                     "option": "IP named location found",
                     "condition": "{{ (vars.steps.Find_Named_Location.data.value | default([], true)) | selectattr('ipRanges', 'defined') | list | length > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/e2f80261-8073-5e14-bca3-3328b44a98de",
+                    "step_iri": "/api/3/workflow_steps/140b5cdc-8872-506f-9072-745916e26373",
                     "step_name": "Block IPs"
                   },
                   {
                     "option": "Named location missing or not an IP location",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/52b7933a-de1a-5f4c-b313-e7880b4b13c8",
+                    "step_iri": "/api/3/workflow_steps/41498d3c-da4d-5b03-854d-bc64796fa64e",
                     "step_name": "Close Out No Block"
                   }
                 ]
@@ -274,7 +274,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "d95ab63a-e096-5f59-a111-4bff2f93619b"
+              "uuid": "c4afa43d-3da4-580e-bb4c-7e972e26c244"
             },
             {
               "@type": "WorkflowStep",
@@ -290,7 +290,7 @@
                   "ipv6Ranges": ""
                 },
                 "mock_result": "{\n  \"operation\": \"block_new_ips\",\n  \"data\": {\n    \"id\": \"0ee2f2d3-a2ae-4358-a0f6-d8ddae17ecf4\",\n    \"displayName\": \"Sample value\",\n    \"isTrusted\": false,\n    \"ipRanges\": [\n      {\n        \"@odata.type\": \"#microsoft.graph.iPv4CidrRange\",\n        \"cidrAddress\": \"192.0.2.10/24\"\n      },\n      {\n        \"@odata.type\": \"#microsoft.graph.iPv4CidrRange\",\n        \"cidrAddress\": \"192.0.2.10/32\"\n      }\n    ]\n  }\n}",
-                "version": "1.0.1",
+                "version": "1.0.2",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Block New IP Ranges",
                 "step_variables": [],
@@ -301,7 +301,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "e2f80261-8073-5e14-bca3-3328b44a98de"
+              "uuid": "140b5cdc-8872-506f-9072-745916e26373"
             },
             {
               "@type": "WorkflowStep",
@@ -327,7 +327,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "99dd0913-c938-579a-b836-4379d8a68c59"
+              "uuid": "6923fe44-9ca2-5e68-b914-0d2e7d058c42"
             },
             {
               "@type": "WorkflowStep",
@@ -353,7 +353,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "52b7933a-de1a-5f4c-b313-e7880b4b13c8"
+              "uuid": "41498d3c-da4d-5b03-854d-bc64796fa64e"
             },
             {
               "@type": "WorkflowStep",
@@ -379,7 +379,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "49493b92-852c-54ed-afcd-19da6f83e6c5"
+              "uuid": "66b76fde-b6f6-5d30-a4df-68c887afd4e8"
             },
             {
               "@type": "WorkflowStep",
@@ -397,7 +397,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "276c97c8-b3aa-5c5b-8ff8-8694c89ef4eb"
+              "uuid": "959b17ab-c4ec-5daa-afcb-7f82f93172e4"
             },
             {
               "@type": "WorkflowStep",
@@ -415,7 +415,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "1150bcca-5dd5-5512-9358-e06a83f9e3f1"
+              "uuid": "3cd2f201-89c4-5aad-a277-a148c236cfbf"
             },
             {
               "@type": "WorkflowStep",
@@ -432,7 +432,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "5e42eb26-04ee-5244-9d7e-1c23d2453df2"
+              "uuid": "36c42ca2-a350-5c51-b541-f3698315badc"
             },
             {
               "@type": "WorkflowStep",
@@ -449,169 +449,169 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "e6551059-9a82-531c-84d2-5178cd536a02"
+              "uuid": "328f98f9-08a0-5e77-a2d0-48d36d4ca801"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/1274a58c-3e89-5532-bd99-a0c6782a4e70",
-              "sourceStep": "/api/3/workflow_steps/720031af-1b3e-5ba2-908f-8b9e57f603ba",
+              "targetStep": "/api/3/workflow_steps/45b62dac-70e7-5636-b475-68e1da593b20",
+              "sourceStep": "/api/3/workflow_steps/1f3f1b99-8fd0-5397-915a-188e22392bee",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "fe7a6f4f-2557-5131-9ad8-c8df0ff1be10"
+              "uuid": "7e43ac7e-8ab5-5781-a89e-7259c0fb48ed"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> List Risky Users",
-              "targetStep": "/api/3/workflow_steps/2edf3cb8-39bb-510c-b049-90250465d970",
-              "sourceStep": "/api/3/workflow_steps/1274a58c-3e89-5532-bd99-a0c6782a4e70",
+              "targetStep": "/api/3/workflow_steps/1db0bd94-8b09-5cdd-b16c-48176892e3a8",
+              "sourceStep": "/api/3/workflow_steps/45b62dac-70e7-5636-b475-68e1da593b20",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "f3124704-3b74-53ad-a22a-e4897be8b6e6"
+              "uuid": "d5f314c2-82fd-5f2e-b44e-abd78b427fea"
             },
             {
               "@type": "WorkflowRoute",
               "name": "List Risky Users -> Risky Users Found",
-              "targetStep": "/api/3/workflow_steps/eae67de3-b968-558d-be48-de0ba4536802",
-              "sourceStep": "/api/3/workflow_steps/2edf3cb8-39bb-510c-b049-90250465d970",
+              "targetStep": "/api/3/workflow_steps/20b7c966-9ae0-54b3-907b-6ce53d8b77b6",
+              "sourceStep": "/api/3/workflow_steps/1db0bd94-8b09-5cdd-b16c-48176892e3a8",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "2363d338-bb57-5b9d-9df7-b8ec0a09bef6"
+              "uuid": "1fb965ca-9f44-5f2d-ab1c-f36d4cb94885"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Risky Users Found -> Pick Risky User",
-              "targetStep": "/api/3/workflow_steps/f8af2e4f-8efb-566a-b14a-edf4b6f06007",
-              "sourceStep": "/api/3/workflow_steps/eae67de3-b968-558d-be48-de0ba4536802",
+              "targetStep": "/api/3/workflow_steps/85a470a1-0c07-5b4f-bc4a-b77005f9bdd6",
+              "sourceStep": "/api/3/workflow_steps/20b7c966-9ae0-54b3-907b-6ce53d8b77b6",
               "label": "At-risk users found",
               "isExecuted": false,
               "group": null,
-              "uuid": "a6763e05-3001-516b-be7a-d908cb91742f"
+              "uuid": "5345f1fe-58af-5cb9-bafe-2a0c6efc463e"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Risky Users Found -> No Action",
-              "targetStep": "/api/3/workflow_steps/e6551059-9a82-531c-84d2-5178cd536a02",
-              "sourceStep": "/api/3/workflow_steps/eae67de3-b968-558d-be48-de0ba4536802",
+              "targetStep": "/api/3/workflow_steps/328f98f9-08a0-5e77-a2d0-48d36d4ca801",
+              "sourceStep": "/api/3/workflow_steps/20b7c966-9ae0-54b3-907b-6ce53d8b77b6",
               "label": "Nothing actionable",
               "isExecuted": false,
               "group": null,
-              "uuid": "caefccaf-0112-561e-9df4-316606eebf1c"
+              "uuid": "e7c8b7fa-d3fa-513f-8d4d-65aeab45e123"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Pick Risky User -> Approval",
-              "targetStep": "/api/3/workflow_steps/0da9c13f-02da-52d8-be05-b8e9a4aad69b",
-              "sourceStep": "/api/3/workflow_steps/f8af2e4f-8efb-566a-b14a-edf4b6f06007",
+              "targetStep": "/api/3/workflow_steps/9701bcdc-9f7c-599c-815d-988aea504e9f",
+              "sourceStep": "/api/3/workflow_steps/85a470a1-0c07-5b4f-bc4a-b77005f9bdd6",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "d2aa8f44-a827-5a73-b9ee-041336aeb6ff"
+              "uuid": "7bea2d5e-49c3-51c8-b371-00fcd627748b"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Approval -> Revoke Sessions",
-              "targetStep": "/api/3/workflow_steps/98417855-9d47-522c-9665-1eec44836f90",
-              "sourceStep": "/api/3/workflow_steps/0da9c13f-02da-52d8-be05-b8e9a4aad69b",
+              "targetStep": "/api/3/workflow_steps/dd8b18fb-b5bf-59e8-9975-c95567fa84b2",
+              "sourceStep": "/api/3/workflow_steps/9701bcdc-9f7c-599c-815d-988aea504e9f",
               "label": "approve",
               "isExecuted": false,
               "group": null,
-              "uuid": "ea968e67-1acc-52bb-bb6b-d9079c0ff187"
+              "uuid": "5cb5595e-877a-55d7-84e7-39ea37ad8d52"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Approval -> Close Out Rejected",
-              "targetStep": "/api/3/workflow_steps/49493b92-852c-54ed-afcd-19da6f83e6c5",
-              "sourceStep": "/api/3/workflow_steps/0da9c13f-02da-52d8-be05-b8e9a4aad69b",
+              "targetStep": "/api/3/workflow_steps/66b76fde-b6f6-5d30-a4df-68c887afd4e8",
+              "sourceStep": "/api/3/workflow_steps/9701bcdc-9f7c-599c-815d-988aea504e9f",
               "label": "reject",
               "isExecuted": false,
               "group": null,
-              "uuid": "65035c7b-b8ef-5d8c-843f-53fcf3ca92a8"
+              "uuid": "0fc92b78-0730-5868-a23d-b2103f91444c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Revoke Sessions -> Find Named Location",
-              "targetStep": "/api/3/workflow_steps/481cc407-ec74-5a47-afa7-13f66cc2b7a8",
-              "sourceStep": "/api/3/workflow_steps/98417855-9d47-522c-9665-1eec44836f90",
+              "targetStep": "/api/3/workflow_steps/af1e16eb-85cb-585a-bd04-ef582c3f8233",
+              "sourceStep": "/api/3/workflow_steps/dd8b18fb-b5bf-59e8-9975-c95567fa84b2",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "06057656-e90d-5c83-b76d-a6ad03dac460"
+              "uuid": "a13244ac-77b8-566d-a5d3-294604f48cb2"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Find Named Location -> Named Location Found",
-              "targetStep": "/api/3/workflow_steps/d95ab63a-e096-5f59-a111-4bff2f93619b",
-              "sourceStep": "/api/3/workflow_steps/481cc407-ec74-5a47-afa7-13f66cc2b7a8",
+              "targetStep": "/api/3/workflow_steps/c4afa43d-3da4-580e-bb4c-7e972e26c244",
+              "sourceStep": "/api/3/workflow_steps/af1e16eb-85cb-585a-bd04-ef582c3f8233",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "32ce44bd-34a9-505a-b49b-aca50b9845c0"
+              "uuid": "0c7835af-7dd7-5ac1-a3f0-e6c493b99ff8"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Named Location Found -> Block IPs",
-              "targetStep": "/api/3/workflow_steps/e2f80261-8073-5e14-bca3-3328b44a98de",
-              "sourceStep": "/api/3/workflow_steps/d95ab63a-e096-5f59-a111-4bff2f93619b",
+              "targetStep": "/api/3/workflow_steps/140b5cdc-8872-506f-9072-745916e26373",
+              "sourceStep": "/api/3/workflow_steps/c4afa43d-3da4-580e-bb4c-7e972e26c244",
               "label": "IP named location found",
               "isExecuted": false,
               "group": null,
-              "uuid": "87001c81-d0fa-5ff6-a8d2-968a571bded4"
+              "uuid": "54b98406-cdff-5aa1-b96b-4bac52fa1ab6"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Named Location Found -> Close Out No Block",
-              "targetStep": "/api/3/workflow_steps/52b7933a-de1a-5f4c-b313-e7880b4b13c8",
-              "sourceStep": "/api/3/workflow_steps/d95ab63a-e096-5f59-a111-4bff2f93619b",
+              "targetStep": "/api/3/workflow_steps/41498d3c-da4d-5b03-854d-bc64796fa64e",
+              "sourceStep": "/api/3/workflow_steps/c4afa43d-3da4-580e-bb4c-7e972e26c244",
               "label": "Named location missing or not an IP location",
               "isExecuted": false,
               "group": null,
-              "uuid": "bd2454ce-79f8-5500-a8c2-bd0c74363608"
+              "uuid": "25b468ba-2f0b-5147-8d01-2c4a3156e3b8"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Block IPs -> Close Out Blocked",
-              "targetStep": "/api/3/workflow_steps/99dd0913-c938-579a-b836-4379d8a68c59",
-              "sourceStep": "/api/3/workflow_steps/e2f80261-8073-5e14-bca3-3328b44a98de",
+              "targetStep": "/api/3/workflow_steps/6923fe44-9ca2-5e68-b914-0d2e7d058c42",
+              "sourceStep": "/api/3/workflow_steps/140b5cdc-8872-506f-9072-745916e26373",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "c43dd4c9-cb78-5a89-9bf9-1c4b67a3f620"
+              "uuid": "395be2ba-9a18-5ce2-baf0-1df3df8e1ab5"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Close Out Blocked -> Contained",
-              "targetStep": "/api/3/workflow_steps/276c97c8-b3aa-5c5b-8ff8-8694c89ef4eb",
-              "sourceStep": "/api/3/workflow_steps/99dd0913-c938-579a-b836-4379d8a68c59",
+              "targetStep": "/api/3/workflow_steps/959b17ab-c4ec-5daa-afcb-7f82f93172e4",
+              "sourceStep": "/api/3/workflow_steps/6923fe44-9ca2-5e68-b914-0d2e7d058c42",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "1b2535c0-eb38-5c6d-b7b4-b6c51eef85ce"
+              "uuid": "388a7dc5-28e7-5c98-ba1a-0c77337d9d69"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Close Out No Block -> Contained No Block",
-              "targetStep": "/api/3/workflow_steps/1150bcca-5dd5-5512-9358-e06a83f9e3f1",
-              "sourceStep": "/api/3/workflow_steps/52b7933a-de1a-5f4c-b313-e7880b4b13c8",
+              "targetStep": "/api/3/workflow_steps/3cd2f201-89c4-5aad-a277-a148c236cfbf",
+              "sourceStep": "/api/3/workflow_steps/41498d3c-da4d-5b03-854d-bc64796fa64e",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "e0a41fe7-daaf-5490-9449-f1ce2e40c83e"
+              "uuid": "2e445b0b-0d6f-5f5d-b6e2-0097706aa3af"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Close Out Rejected -> Not Approved",
-              "targetStep": "/api/3/workflow_steps/5e42eb26-04ee-5244-9d7e-1c23d2453df2",
-              "sourceStep": "/api/3/workflow_steps/49493b92-852c-54ed-afcd-19da6f83e6c5",
+              "targetStep": "/api/3/workflow_steps/36c42ca2-a350-5c51-b541-f3698315badc",
+              "sourceStep": "/api/3/workflow_steps/66b76fde-b6f6-5d30-a4df-68c887afd4e8",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "ced84d59-3db2-5d5b-998b-e9a453b9d1df"
+              "uuid": "e6cbb460-d691-51f7-8ba0-5d3f23808f59"
             }
           ],
           "groups": [
@@ -629,7 +629,7 @@
               "left": "880",
               "height": "138",
               "width": "440",
-              "uuid": "7de0bc9b-b6a2-5964-95c8-d125b67dd88c",
+              "uuid": "0e4ca1e4-731d-5109-bf94-1b436238d567",
               "recordTags": []
             },
             {
@@ -646,7 +646,7 @@
               "left": "880",
               "height": "138",
               "width": "440",
-              "uuid": "3e1c2ece-e316-5c4e-8293-ff174eb69110",
+              "uuid": "65cdcba3-a736-5b16-85a5-a75d5e86ef52",
               "recordTags": []
             },
             {
@@ -663,7 +663,7 @@
               "left": "880",
               "height": "116",
               "width": "440",
-              "uuid": "9b561d32-6db3-5b55-8d67-af53de34ed53",
+              "uuid": "1a2202ed-bca7-518b-b060-0fdb0cc162fc",
               "recordTags": []
             },
             {
@@ -680,7 +680,7 @@
               "left": "880",
               "height": "116",
               "width": "440",
-              "uuid": "c128e297-5ce8-5030-929f-40f0c96a766b",
+              "uuid": "c6321853-2256-5422-afd9-0717c382d932",
               "recordTags": []
             },
             {
@@ -697,7 +697,7 @@
               "left": "880",
               "height": "138",
               "width": "440",
-              "uuid": "9cc3aacf-020e-5d8f-8870-edb294c16484",
+              "uuid": "63e133a7-d0c8-50c4-bcc0-80e3c4fb0adb",
               "recordTags": []
             },
             {
@@ -714,7 +714,7 @@
               "left": "540",
               "height": "94",
               "width": "440",
-              "uuid": "725e5bd2-3b04-544f-852c-600ff4111c1c",
+              "uuid": "1c4b993c-1f12-5462-b264-c08c1ba7245d",
               "recordTags": []
             },
             {
@@ -731,14 +731,14 @@
               "left": "880",
               "height": "116",
               "width": "440",
-              "uuid": "5acd29dd-d809-5844-9b1c-9024e0915ddf",
+              "uuid": "83827d0d-eca9-5d5a-aa44-874ac8880e03",
               "recordTags": []
             }
           ],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "e8472a72-2450-5c39-b944-8c9d6a899459",
+          "uuid": "68233547-877c-5c64-bc64-e61f2bc61421",
           "owners": [],
           "isPrivate": false
         }

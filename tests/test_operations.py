@@ -253,6 +253,7 @@ def test_paging_link_outside_graph_is_refused(fake, config, connector_info, ops,
 ])
 def test_graph_errors_are_raised_with_their_status(fake, config, connector_info, ops, key, status):
     fake.queue_error(key, status)
+    fake.queue_error(key, status)  # a 403 naming missing roles is retried once with a fresh token
     with pytest.raises(ConnectorError, match="Status={0} ".format(status)):
         ops.get_user(config, {"user": USER}, connector_info)
 
@@ -268,6 +269,24 @@ def test_401_refreshes_the_token_once(fake, config, connector_info, ops):
     out = ops.get_user(config, {"user": USER}, connector_info)
     assert out["id"]
     assert fake.token_calls >= 2
+
+
+def test_403_missing_scope_refreshes_the_token_once(fake, config, connector_info, ops):
+    # A token obtained before a consent change lacks the new permission: Graph says so with a 403.
+    from fake_graph import FakeResponse
+    fake.queue(FakeResponse(403, {"error": {"code": "Forbidden", "message": (
+        "You cannot perform the requested operation, required scopes are missing in the token.")}}))
+    out = ops.get_user(config, {"user": USER}, connector_info)
+    assert out["id"]
+    assert fake.token_calls >= 2
+
+
+def test_403_without_a_missing_scope_is_not_retried(fake, config, connector_info, ops):
+    from fake_graph import FakeResponse
+    fake.queue(FakeResponse(403, {"error": {"code": "Forbidden", "message": "Insufficient privileges to complete the operation."}}))
+    with pytest.raises(ConnectorError):
+        ops.get_user(config, {"user": USER}, connector_info)
+    assert fake.token_calls == 1  # one token for the call; a generic 403 is not retried with a new one
 
 
 def test_429_is_retried_honouring_retry_after(fake, config, connector_info, ops, no_sleep):

@@ -1,6 +1,6 @@
 {
   "name": "microsoft-entra-id-v2",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "label": "Microsoft Entra ID v2",
   "description": "Microsoft Graph API security connector for managing MS XDR security incidents and alerts via MS Graph API.",
   "publisher": "Nikitha Nagwan",

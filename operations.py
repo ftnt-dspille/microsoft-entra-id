@@ -84,10 +84,22 @@ def _retry_after(response):
     return min(max(seconds, 1), MAX_RETRY_AFTER)
 
 
+_MISSING_SCOPE_MARKERS = ('required scopes are missing', 'does not contain valid permissions', 'required roles are missing')
+
+
+def _names_missing_scopes(response):
+    """True for a 403 that says the token lacks a scope or role (a token obtained before a consent change)."""
+    if response.status_code != 403:
+        return False
+    text = (response.text or '').lower()
+    return any(marker in text for marker in _MISSING_SCOPE_MARKERS)
+
+
 def graph_request(method, path, config, connector_info, params=None, body=None, absolute=False):
     """One Graph call with the connector's auth.
 
-    - 401: the cached token is dropped and the call is retried once with a fresh one.
+    - 401, or a 403 naming missing scopes/roles: the cached token is dropped and the call is retried once
+      with a fresh one (a token obtained before a consent change lacks the new permission until it expires).
     - 429: retried up to MAX_THROTTLE_RETRIES times, honouring Retry-After.
     - Absolute URLs (paging links) must stay on the configured Graph host, so the
       bearer token never leaves for another host.
@@ -118,10 +130,10 @@ def graph_request(method, path, config, connector_info, params=None, body=None, 
         except req_exceptions.RequestException:
             raise ConnectorError('There was an error while handling the request')
 
-        if response.status_code == 401 and not refreshed:
+        if (response.status_code == 401 or _names_missing_scopes(response)) and not refreshed:
             refreshed = True
             config.pop('accessToken', None)
-            logger.info('Graph answered 401; refreshing the access token once')
+            logger.info('Graph answered %s; refreshing the access token once', response.status_code)
             continue
         if response.status_code == 429 and throttled < MAX_THROTTLE_RETRIES:
             throttled += 1

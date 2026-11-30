@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.2
+
+- A 403 that names missing scopes or roles (a token obtained before a consent change) refreshes the access token once and retries once. A 403 without that reason is not retried.
+
 ## 1.0.1
 
 - Dynamic dropdowns: user, risky user, group, named location and conditional access policy pickers are filled from the tenant (apiOperation). Picker values read "label [id]"; the id is taken from the brackets, and a bare id or UPN still works, so existing playbooks keep binding.

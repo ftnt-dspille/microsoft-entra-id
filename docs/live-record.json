@@ -1,154 +1,160 @@
 {
   "connector": "microsoft-entra-id-v2",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "ops_total": 26,
   "ops": [
     {
       "op": "list_users",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:1"
     },
     {
       "op": "get_user",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:2"
     },
     {
       "op": "list_user_sign_ins",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:3"
     },
     {
       "op": "list_directory_audits",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:4"
     },
     {
       "op": "get_risky_users_list",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:5"
     },
     {
       "op": "list_risk_detections",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:6"
     },
     {
       "op": "get_groups",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:7"
     },
     {
       "op": "get_all_named_locations",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:8"
     },
     {
       "op": "list_conditional_access_policies",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:9"
     },
     {
       "op": "execute_api_request",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:10"
     },
     {
       "op": "list_user_choices",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:11"
     },
     {
       "op": "list_group_choices",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:12"
     },
     {
       "op": "list_named_location_choices",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:13"
     },
     {
       "op": "list_named_location_id_choices",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:14"
     },
     {
       "op": "list_conditional_access_policy_choices",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:15"
     },
     {
       "op": "list_risky_user_choices",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:16"
     },
     {
       "op": "get_user",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "expected-error",
       "note": "404 is an expected refusal",
       "ref": "op:17",
-      "id": "get_user_missing"
+      "id": "get_user_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 Request_ResourceNotFound APIError: Microsoft Graph Error | Status=404 | Code= | Message=Resource '<uuid>' does not exist or one of its queried reference-property objects are not present. Connector :: microsoft-entra-id-v2V1.0..."
     },
     {
       "op": "execute_api_request",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "expected-error",
       "note": "403 without the scope is an expected refusal",
       "ref": "op:18",
-      "id": "execute_api_request_secure_scores"
+      "id": "execute_api_request_secure_scores",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Microsoft Graph Error | Status=403 | Code=UnknownError | Message=Auth token does not contain valid permissions or user does not have valid roles. Connector :: microsoft-entra-id-v2V1.0.2"
     },
     {
       "op": "list_users",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "expected-error",
       "note": "400 is an expected refusal",
       "ref": "op:19",
-      "id": "list_users_bad_filter"
+      "id": "list_users_bad_filter",
+      "error_match": "typed",
+      "error": "HTTP 400 Request_UnsupportedQuery APIError: Microsoft Graph Error | Status=400 | Code= | Message=Property 'notAProperty' does not exist as a declared property or extension property. Connector :: microsoft-entra-id-v2V1.0.2"
     },
     {
       "op": "confirm_risky_user_compromised",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": "scratch user",
       "ref": "op:20"
     },
     {
       "op": "confirm_risky_user_safe",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": "scratch user, Graph lag before the state shows",
       "ref": "op:21",
@@ -156,14 +162,14 @@
     },
     {
       "op": "dismiss_risky_user",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": "scratch user",
       "ref": "op:22"
     },
     {
       "op": "confirm_risky_user_safe",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": "restore",
       "ref": "op:23",
@@ -171,7 +177,7 @@
     },
     {
       "op": "confirm_risky_user_safe",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:24",
@@ -179,7 +185,7 @@
     },
     {
       "op": "confirm_risky_user_safe",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:25",
@@ -187,7 +193,7 @@
     },
     {
       "op": "confirm_risky_user_safe",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "ok",
       "note": null,
       "ref": "op:26",
@@ -197,7 +203,7 @@
   "branches": [
     {
       "branch": "no_action",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "finished",
       "expected_outcome": "no_action_taken",
       "result": "live",
@@ -205,7 +211,7 @@
     },
     {
       "branch": "contained",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "finished",
       "expected_outcome": "contained",
       "result": "live",
@@ -213,7 +219,7 @@
     },
     {
       "branch": "contained_no_block",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "finished",
       "expected_outcome": "contained_no_block",
       "result": "live",
@@ -221,7 +227,7 @@
     },
     {
       "branch": "reject",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "finished",
       "expected_outcome": "not_approved",
       "result": "live",

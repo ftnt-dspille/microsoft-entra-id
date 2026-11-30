@@ -7,7 +7,7 @@
 # tenant (mocks/), so the playbook also runs offline (fsrpb run-playbook --mock).
 # Names in the captures are replaced with placeholders.
 
-collection: Sample - Microsoft Entra ID v2 - 1.0.1
+collection: Sample - Microsoft Entra ID v2 - 1.0.2
 description: >-
   Sample playbook for the "Microsoft Entra ID v2" connector. Clone it and move the
   clone to your own collection before you change it, since the sample collection

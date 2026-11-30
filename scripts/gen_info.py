@@ -28,7 +28,7 @@ sys.path.insert(0, str(REPO))
 from typed.microsoft_entra_id import OPERATION_MODELS  # noqa: E402
 
 INFO = REPO / "info.json"
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 NAME = "microsoft-entra-id-v2"
 LABEL = "Microsoft Entra ID v2"
 

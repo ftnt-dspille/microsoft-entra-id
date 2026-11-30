@@ -2,9 +2,9 @@
 """Run live.yaml through the shared harness, with a state hook before each risky-user branch.
 
 The harness runs a branch's `before` operations and then the playbook, with no wait on the result. Graph's
-Identity Protection can take minutes to show a flagged user in the risky-user list the playbook reads, so a
-fixed wait is not reliable. This wrapper sets the scratch user's state before each risky-user branch and polls
-get_risky_users_list until the state is visible (15 minutes at most). It changes nothing in pyfsr: it wraps
+Identity Protection can take minutes to show a flagged user, so a fixed wait is not reliable. This wrapper sets the
+scratch user's state before each risky-user branch and polls get_risky_user_details (by id, every 60 s) until the state
+is visible (20 minutes at most). It changes nothing in pyfsr: it wraps
 `pyfsr.connector_live.run_branch`, which `main` looks up at call time.
 
     python tools/run_live.py --instance <alias>        (make live passes it through envrun)
@@ -20,8 +20,8 @@ from typing import Any
 from pyfsr import connector_live as cl
 
 CONNECTOR = "microsoft-entra-id-v2"
-WAIT_SECONDS = 900
-POLL_SECONDS = 20
+WAIT_SECONDS = 1200
+POLL_SECONDS = 60
 RISKY = ("atRisk", "confirmedCompromised")
 
 # Branch name -> the state the playbook needs before it starts.
@@ -42,12 +42,9 @@ def _execute(run: cl.Run, op: str, params: dict[str, Any]) -> Any:
 
 
 def _user_state(run: cl.Run) -> str | None:
-    uid = run.seed["scratch_b_id"]
-    rows = _execute(run, "get_risky_users_list", {"top": 10}).get("value", [])
-    for row in rows:
-        if row.get("id") == uid:
-            return row.get("riskState")
-    return None
+    # Read the one user by id: the list endpoint is paged and can omit a user, so a scan of it can miss a flagged user.
+    row = _execute(run, "get_risky_user_details", {"riskyUserID": run.seed["scratch_b_id"]})
+    return row.get("riskState") if isinstance(row, dict) else None
 
 
 def _visible(state: str | None, want: str) -> bool:

@@ -47,16 +47,19 @@ ops:
     id: get_user_missing
     params: {user: "00000000-0000-0000-0000-000000000000"}
     expect: error
+    expect_error: {status: 400, code: Request_ResourceNotFound, contains: "Status=404"}
     note: "404 is an expected refusal"
   - op: execute_api_request
     id: execute_api_request_secure_scores
     params: {method: GET, endpoint: /v1.0/security/secureScores}
     expect: error
+    expect_error: {status: 400, contains: "does not contain valid permissions"}
     note: "403 without the scope is an expected refusal"
   - op: list_users
     id: list_users_bad_filter
     params: {filter: "notAProperty eq 'x'", top: 1}
     expect: error
+    expect_error: {status: 400, code: Request_UnsupportedQuery}
     note: "400 is an expected refusal"
   # Risky-user operations on the designated scratch user only (seed.json); restored at the end.
   - op: confirm_risky_user_compromised
@@ -77,13 +80,13 @@ ops:
 branches:
   - name: no_action
     playbook: "Respond to Compromised User Report"
-    collection: "Sample - Microsoft Entra ID v2 - 1.0.1"
+    collection: "Sample - Microsoft Entra ID v2 - 1.0.2"
     env: {alert_id: "${seed:alert_id}", reported_ip: "198.51.100.7"}
     expect_step: "No Action"
     expect_outcome: no_action_taken
   - name: contained
     playbook: "Respond to Compromised User Report"
-    collection: "Sample - Microsoft Entra ID v2 - 1.0.1"
+    collection: "Sample - Microsoft Entra ID v2 - 1.0.2"
     env: {alert_id: "${seed:alert_id}", named_location_name: "${seed:named_location_name}", reported_ip: "198.51.100.7"}
     answers: {"Approve compromised-user response for ${seed:scratch_b_upn}?": approve}
     expect_step: "Close Out Blocked"
@@ -93,7 +96,7 @@ branches:
       - {op: confirm_risky_user_safe, id: contained_restore_user, params: {userIds: "${seed:scratch_b_id}"}}
   - name: contained_no_block
     playbook: "Respond to Compromised User Report"
-    collection: "Sample - Microsoft Entra ID v2 - 1.0.1"
+    collection: "Sample - Microsoft Entra ID v2 - 1.0.2"
     env: {alert_id: "${seed:alert_id}", named_location_name: "${seed:missing_location_name}", reported_ip: "198.51.100.9"}
     answers: {"Approve compromised-user response for ${seed:scratch_b_upn}?": approve}
     expect_step: "Close Out No Block"
@@ -103,7 +106,7 @@ branches:
       - {op: confirm_risky_user_safe, id: contained_no_block_restore_user, params: {userIds: "${seed:scratch_b_id}"}}
   - name: reject
     playbook: "Respond to Compromised User Report"
-    collection: "Sample - Microsoft Entra ID v2 - 1.0.1"
+    collection: "Sample - Microsoft Entra ID v2 - 1.0.2"
     env: {alert_id: "${seed:alert_id}", named_location_name: "${seed:named_location_name}", reported_ip: "198.51.100.8"}
     answers: {"Approve compromised-user response for ${seed:scratch_b_upn}?": reject}
     expect_step: "Not Approved"
