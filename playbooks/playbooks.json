@@ -38,7 +38,7 @@
             "alert_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795886557,
+          "lastModifyDate": 1796064744,
           "collection": "/api/3/workflow_collections/cde797e7-0720-51c7-a028-6cba30384e35",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/720031af-1b3e-5ba2-908f-8b9e57f603ba",
@@ -85,7 +85,7 @@
               "arguments": {
                 "connector": "microsoft-entra-id-v2",
                 "operation": "get_risky_users_list",
-                "config": "534b5e92-24c1-4c97-a5a7-df82cb0d204a",
+                "config": "",
                 "params": {},
                 "ignore_errors": true,
                 "mock_result": "{\n  \"operation\": \"get_risky_users_list\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskyUsers\",\n    \"value\": [\n      {\n        \"id\": \"d3cd8055-c157-47c6-a66e-25440d8eba48\",\n        \"isDeleted\": false,\n        \"isProcessing\": false,\n        \"riskLevel\": \"none\",\n        \"riskState\": \"confirmedSafe\",\n        \"riskDetail\": \"adminConfirmedAccountSafe\",\n        \"riskLastUpdatedDateTime\": \"2026-01-15T13:34:17.7850372Z\",\n        \"userDisplayName\": \"Sample value\",\n        \"userPrincipalName\": \"user@contoso.example\"\n      },\n      {\n        \"id\": \"a1a39302-412f-4e89-a7a5-afb3063298e2\",\n        \"isDeleted\": false,\n        \"isProcessing\": false,\n        \"riskLevel\": \"none\",\n        \"riskState\": \"confirmedSafe\",\n        \"riskDetail\": \"adminConfirmedAccountSafe\",\n        \"riskLastUpdatedDateTime\": \"2026-01-15T21:38:02.7913977Z\",\n        \"userDisplayName\": \"Sample value\",\n        \"userPrincipalName\": \"user@contoso.example\"\n      }\n    ]\n  }\n}",
@@ -206,7 +206,7 @@
               "arguments": {
                 "connector": "microsoft-entra-id-v2",
                 "operation": "revoke_user_sessions",
-                "config": "534b5e92-24c1-4c97-a5a7-df82cb0d204a",
+                "config": "",
                 "params": {
                   "user": "{{ vars.risk_user }}"
                 },
@@ -231,7 +231,7 @@
               "arguments": {
                 "connector": "microsoft-entra-id-v2",
                 "operation": "get_all_named_locations",
-                "config": "534b5e92-24c1-4c97-a5a7-df82cb0d204a",
+                "config": "",
                 "params": {
                   "name": "{{ vars.named_location_name }}"
                 },
@@ -283,7 +283,7 @@
               "arguments": {
                 "connector": "microsoft-entra-id-v2",
                 "operation": "block_new_ips",
-                "config": "534b5e92-24c1-4c97-a5a7-df82cb0d204a",
+                "config": "",
                 "params": {
                   "namedLocationID": "{{ ((vars.steps.Find_Named_Location.data.value | default([], true)) | selectattr('ipRanges', 'defined') | list | first | default(none, true)).id | default('', true) }}",
                   "ipv4Ranges": "{{ vars.reported_ip if '/' in vars.reported_ip else vars.reported_ip ~ '/32' }}",
@@ -310,13 +310,13 @@
               "arguments": {
                 "connector": "microsoft-graph-api-security-v2",
                 "operation": "add_alert_comment",
-                "config": "8d80b243-7fc9-4334-842a-a362a859952d",
+                "config": "",
                 "params": {
                   "alertID": "{{ vars.alert_id }}",
                   "comment": "Compromised-user response (approved): revoked all active sessions for {{ vars.risk_user }} (risk level {{ vars.risk_level }}) and blocked {{ vars.reported_ip }} by appending it to the Conditional Access IP named location \"{{ vars.named_location_name }}\"."
                 },
                 "mock_result": "{\n  \"operation\": \"add_alert_comment\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('alert-id')/comments\",\n    \"value\": [\n      {\n        \"comment\": \"Phishing report triaged by the lab playbook.\",\n        \"createdByDisplayName\": \"Analyst One\",\n        \"createdDateTime\": \"2026-01-15T00:00:00.0000000Z\"\n      },\n      {\n        \"comment\": \"Lab verification comment.\",\n        \"createdByDisplayName\": \"Analyst One\",\n        \"createdDateTime\": \"2026-01-15T00:00:00.0000000Z\"\n      }\n    ]\n  }\n}",
-                "version": "4.0.0",
+                "version": "4.0.1",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Add Alert Comment",
                 "step_variables": [],
@@ -336,13 +336,13 @@
               "arguments": {
                 "connector": "microsoft-graph-api-security-v2",
                 "operation": "add_alert_comment",
-                "config": "8d80b243-7fc9-4334-842a-a362a859952d",
+                "config": "",
                 "params": {
                   "alertID": "{{ vars.alert_id }}",
                   "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for {{ vars.risk_user }} (risk level {{ vars.risk_level }}). {{ vars.reported_ip }} was NOT blocked - no IP named location named \"{{ vars.named_location_name }}\" exists (or the match is not an IP location); create it and re-run to block the IP."
                 },
                 "mock_result": "{\n  \"operation\": \"add_alert_comment\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('alert-id')/comments\",\n    \"value\": [\n      {\n        \"comment\": \"Phishing report triaged by the lab playbook.\",\n        \"createdByDisplayName\": \"Analyst One\",\n        \"createdDateTime\": \"2026-01-15T00:00:00.0000000Z\"\n      },\n      {\n        \"comment\": \"Lab verification comment.\",\n        \"createdByDisplayName\": \"Analyst One\",\n        \"createdDateTime\": \"2026-01-15T00:00:00.0000000Z\"\n      }\n    ]\n  }\n}",
-                "version": "4.0.0",
+                "version": "4.0.1",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Add Alert Comment",
                 "step_variables": [],
@@ -362,13 +362,13 @@
               "arguments": {
                 "connector": "microsoft-graph-api-security-v2",
                 "operation": "add_alert_comment",
-                "config": "8d80b243-7fc9-4334-842a-a362a859952d",
+                "config": "",
                 "params": {
                   "alertID": "{{ vars.alert_id }}",
                   "comment": "Compromised-user response REJECTED at approval: sessions for {{ vars.risk_user }} were NOT revoked and {{ vars.reported_ip }} was NOT blocked. The report stays with the analyst for follow-up."
                 },
                 "mock_result": "{\n  \"operation\": \"add_alert_comment\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('alert-id')/comments\",\n    \"value\": [\n      {\n        \"comment\": \"Phishing report triaged by the lab playbook.\",\n        \"createdByDisplayName\": \"Analyst One\",\n        \"createdDateTime\": \"2026-01-15T00:00:00.0000000Z\"\n      },\n      {\n        \"comment\": \"Lab verification comment.\",\n        \"createdByDisplayName\": \"Analyst One\",\n        \"createdDateTime\": \"2026-01-15T00:00:00.0000000Z\"\n      }\n    ]\n  }\n}",
-                "version": "4.0.0",
+                "version": "4.0.1",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Add Alert Comment",
                 "step_variables": [],
