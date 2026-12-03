@@ -21,6 +21,41 @@ Regenerate and test:
     python -m pytest                    # offline; no network
     python playbooks/build.py --instance <box-alias>
 
+## Data Ingestion Wizard (scheduled)
+
+`ingestion_supported` is true, with the `scheduled` mode. The collection "Sample - Microsoft Entra ID v2
+Ingestion - 1.0.2" (in `playbooks/playbooks.json`, generated into `playbooks/ingestion.yaml`) pulls Identity
+Protection risk detections and writes each one as a FortiSOAR alert:
+
+- **Fetch** runs `list_risk_detections` with the OData filter `lastUpdatedDateTime ge <watermark>` and `top`
+  equal to Maximum Records Per Run (default 500; Graph rejects a higher page size on risk detections).
+- **Create Record** upserts on `sourceId`, which is `entra-` followed by the detection id (the prefix keeps the
+  record apart from every other M365 connector's records; FortiSOAR's `alerts.sourceId` is unique). Name is
+  "Identity risk (<riskEventType>) on <user>"; severity maps the vendor riskLevel (none/low to Low, medium to
+  Medium, high to High); the description carries riskState, riskLevel and the detection timestamps.
+- `status` and `state` are create-only, so triage in FortiSOAR is not reset by a later pull.
+- The watermark moves only after Create Record. A window that reaches Maximum Records Per Run (500) fails the run
+  rather than advance past detections it did not read.
+- A user-level confirm action (Confirm Risky User Compromised / Confirm Risky User Safe) rewrites the user's
+  LATEST detection in place -- the detection keeps its id, riskState and riskDetail flip, and
+  lastUpdatedDateTime moves (live-verified on the lab tenant) -- so the alert refreshes in place. Older
+  detections keep their historical state.
+- The schedule is created disabled (`tools/ingestion_setup.py`). Enable it in the Data Ingestion screen.
+
+Regenerate and rebuild:
+
+- `make ingestion-spec FSR_FW_SRC=<fsr-playbook-framework checkout> PYFSR_SRC=<pyfsr src>` regenerates
+  `playbooks/ingestion.yaml` from `fsr_playbooks.ingestion_template`.
+- `python3 playbooks/build.py --instance <box-alias>` compiles both YAML sources into `playbooks/playbooks.json`;
+  push it to the box with `fsrpb push --instance <box-alias> playbooks/playbooks.json` (or compile and push the
+  ingestion YAML alone when the use-case collection is already current).
+
+Live proof (`make ingestion INSTANCE=<alias> LIVE_ENV=<envrun file>`, optional `LIVE_FLAGS=--reset` or `--c3c4`)
+runs the wizard's own ingest on a box and checks C1 first pull, C2 re-pull, C3 in-place update (a user-level
+confirm action; the mutation direction follows the user's current state and the user always ends confirmSafe,
+analyst status kept) and C4 mapping preview. It needs a risky user with detections in the tenant (step 6 of the
+setup below). Evidence goes to `scratch/ingestion-evidence.json` (gitignored).
+
 ## Setting up a test environment
 
 1. Tenant and licences. Entra ID P1 covers sign-in and directory audit logs and conditional access. Risky

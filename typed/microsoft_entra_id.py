@@ -300,7 +300,9 @@ class GetRiskyUserIn(_In):
 
 
 class ListRiskDetectionsIn(_In):
-    top: Optional[int] = Field(None, ge=1, le=999)
+    # Graph rejects a $top above 500 on risk detections ("Invalid page size specified: '999'.
+    # Must be between 1 and 500 inclusive", live-verified), tighter than the shared list default.
+    top: Optional[int] = Field(None, ge=1, le=500)
     filter: Optional[str] = Field(None, max_length=2000)
     getAllRecords: bool = False
 
