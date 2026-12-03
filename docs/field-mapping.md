@@ -15,11 +15,11 @@ spec is `playbooks/ingestion_spec.py`, rendered by
 | `sourceId` | `entra-` ~ `id` | natural upsert key with an explicit `entra-` prefix (collision-proof across sources) |
 | `source` | connector label | "Microsoft Entra ID v2" |
 | `severity` | `riskLevel` | resolveRange picklist map: `low→Low, medium→Medium, high→High, none→Low, unknownFutureValue→Medium`; unmapped → Medium. Live-verified to keep tracking the vendor `riskLevel` even after `riskDetail` flips to confirmedSafe |
-| `description` | composed | UPN + `riskState` / `riskLevel` / `activityDateTime` / `lastUpdatedDateTime` — so the vendor lifecycle is visible without opening `sourcedata` |
+| `description` | composed | UPN + `riskState` / `riskLevel` / `activityDateTime` / `lastUpdatedDateTime`: so the vendor lifecycle is visible without opening `sourcedata` |
 | `sourcedata` | full detection JSON | the complete vendor payload |
-| `state` | — | create-only `New` (AlertState); never reset on update |
-| `status` | — | create-only `Open`. **Vendor `riskState` is deliberately NOT mapped to status**: the confirmedCompromised/confirmedSafe lifecycle drives the connector's own confirm-action playbooks, and the approved design has the analyst (not a re-pull) end the confirmSafe state |
-| `type` | — | **NOT mapped** — lands on the platform default "Other / Unknown". See decisions |
+| `state` | (none) | create-only `New` (AlertState); never reset on update |
+| `status` | (none) | create-only `Open`. **Vendor `riskState` is deliberately NOT mapped to status**: the confirmedCompromised/confirmedSafe lifecycle drives the connector's own confirm-action playbooks, and the approved design has the analyst (not a re-pull) end the confirmSafe state |
+| `type` | (none) | **NOT mapped**: lands on the platform default "Other / Unknown". See decisions |
 
 ## Unmapped vendor fields (all preserved in `sourcedata`)
 
@@ -37,5 +37,5 @@ The alerts module on this schema has no columns for these; they ride in
    `adminConfirmedUserCompromised` from the confirm-flow seeding; real-world values
    will be `passwordSpray`, `unfamiliarSigninProperties`, `anomalousToken`, ...).
    Small map + Other / Unknown fallback, e.g. passwordSpray → Brute Force Attempts.
-2. **`status`**: stays create-only by design (see table) — vendor risk lifecycle
+2. **`status`**: stays create-only by design (see table): vendor risk lifecycle
    belongs to the confirm-action flow, not to ingestion updates.
