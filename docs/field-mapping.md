@@ -1,3 +1,19 @@
+---
+title: 'Field mapping: entra-id ingestion to SOAR alerts'
+category: connectors
+status: reference
+source: hand-written
+topics:
+- field-mapping
+- ingestion
+- data-ingestion
+- alerts
+- entra-id
+summary: 'What the entra-id ingestion playbook maps into the FortiSOAR alerts module:
+  mapped fields with the approved type/status maps and sourceId prefixes, the full
+  unmapped vendor-field inventory preserved in sourcedata, and the mapping decisions.'
+---
+
 # Field mapping: Microsoft Entra ID v2 → SOAR alerts
 
 What the data-ingestion playbook maps from Entra ID Protection risk detections
