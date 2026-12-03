@@ -12,14 +12,14 @@ spec is `playbooks/ingestion_spec.py`, rendered by
 | SOAR field | Vendor source | Notes |
 |---|---|---|
 | `name` | composed | "Identity risk ({`riskEventType`} | default unknown) on {`userDisplayName` | default `userPrincipalName`}" |
-| `sourceId` | `entra-` ~ `id` | natural upsert key with an explicit `entra-` prefix (collision-proof across sources) |
+| `sourceId` | `entra-` ~ `id` | natural upsert key with an explicit `entra-` prefix (collision-proof across sources), now the template's first-class `source_id_prefix` field rather than an `extra_fields` override |
 | `source` | connector label | "Microsoft Entra ID v2" |
 | `severity` | `riskLevel` | resolveRange picklist map: `low→Low, medium→Medium, high→High, none→Low, unknownFutureValue→Medium`; unmapped → Medium. Live-verified to keep tracking the vendor `riskLevel` even after `riskDetail` flips to confirmedSafe |
 | `description` | composed | UPN + `riskState` / `riskLevel` / `activityDateTime` / `lastUpdatedDateTime`: so the vendor lifecycle is visible without opening `sourcedata` |
 | `sourcedata` | full detection JSON | the complete vendor payload |
 | `state` | (none) | create-only `New` (AlertState); never reset on update |
 | `status` | (none) | create-only `Open`. **Vendor `riskState` is deliberately NOT mapped to status**: the confirmedCompromised/confirmedSafe lifecycle drives the connector's own confirm-action playbooks, and the approved design has the analyst (not a re-pull) end the confirmSafe state |
-| `type` | (none) | **NOT mapped**: lands on the platform default "Other / Unknown". See decisions |
+| `type` | `riskEventType` | resolveRange picklist map: `passwordspray→Brute Force Attempts, malwareinfectedip→Malware`; unmapped values (the common case: `adminConfirmedUserCompromised`, `unfamiliarSigninProperties`, ...) → "Other / Unknown" |
 
 ## Unmapped vendor fields (all preserved in `sourcedata`)
 
@@ -31,11 +31,17 @@ The alerts module on this schema has no columns for these; they ride in
 `sourcedata` verbatim. The confirm-action playbooks read `riskState` from
 `sourcedata`/fields directly.
 
-## Decisions pending
+## Mapping decisions (approved 2026-12-03)
 
-1. **`type`**: map `riskEventType` → AlertType (live data only shows
-   `adminConfirmedUserCompromised` from the confirm-flow seeding; real-world values
-   will be `passwordSpray`, `unfamiliarSigninProperties`, `anomalousToken`, ...).
-   Small map + Other / Unknown fallback, e.g. passwordSpray → Brute Force Attempts.
-2. **`status`**: stays create-only by design (see table): vendor risk lifecycle
-   belongs to the confirm-action flow, not to ingestion updates.
+1. **`type`** maps from `riskEventType`: `passwordSpray` → `Brute Force Attempts`,
+   `malwareInfectedIP` → `Malware`; every other value (the common case:
+   `adminConfirmedUserCompromised` from the confirm-flow seeding,
+   `unfamiliarSigninProperties`, `anomalousToken`, ...) → the platform default
+   `Other / Unknown`. Implemented as `type_field="riskEventType"` + `type_map`.
+2. **`status`** stays create-only by design: the vendor `riskState` lifecycle
+   belongs to the connector's confirm-action playbooks, not to ingestion updates:
+   a re-pull must never undo an analyst's confirmedCompromised/confirmedSafe
+   decision. `state` is likewise create-only.
+3. **`sourceId` prefix**: `entra-` unchanged in value; its implementation moves
+   from the `extra_fields` workaround to the template's first-class
+   `source_id_prefix` spec field.
