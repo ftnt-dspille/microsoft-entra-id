@@ -153,14 +153,9 @@ playbooks:
       last_pull_time: '{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data[''hydra:member'']
         or vars.steps.Get_Macro_Value.data[''hydra:member''][0].value == ''0'' %}{% else %}{{ vars.steps.Get_Macro_Value.data[''hydra:member''][0].value
         }}{% endif %}'
-    next: Set Window
-  - name: Set Window
-    type: set_variable
-    comment: Its own step because a set_variable step cannot read a var it sets itself (the Defender collection
-      found every pull fell back to the backfill when window_from read last_pull_time in the same step).
-    vars:
-      window_from: '{% if vars.last_pull_time %}{{ vars.last_pull_time }}{% else %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format(''YYYY-MM-DDTHH:mm:ss[Z]'')
-        }}{% endif %}'
+      window_from: '{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data[''hydra:member'']
+        or vars.steps.Get_Macro_Value.data[''hydra:member''][0].value == ''0'' %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format(''YYYY-MM-DDTHH:mm:ss[Z]'')
+        }}{% else %}{{ vars.steps.Get_Macro_Value.data[''hydra:member''][0].value }}{% endif %}'
     next: Fetch
   - name: Fetch
     type: connector
@@ -296,6 +291,8 @@ playbooks:
       severity_map: '{''low'': {{ ''Severity'' | picklist(''Low'') }}, ''medium'': {{ ''Severity'' | picklist(''Medium'')
         }}, ''high'': {{ ''Severity'' | picklist(''High'') }}, ''none'': {{ ''Severity'' | picklist(''Low'')
         }}, ''unknownfuturevalue'': {{ ''Severity'' | picklist(''Medium'') }}}'
+      type_map: '{''passwordspray'': {{ ''AlertType'' | picklist(''Brute Force Attempts'') }}, ''malwareinfectedip'':
+        {{ ''AlertType'' | picklist(''Malware'') }}}'
     next: Create Record
   - name: Create Record
     type: create_record
@@ -312,18 +309,20 @@ playbooks:
       name: Identity risk ({{ vars.item.riskEventType | default('unknown') }}) on {{ vars.item.userDisplayName
         | default(vars.item.userPrincipalName, true) }}
       source: Microsoft Entra ID v2
-      sourceId: '{{ ''entra-'' ~ (vars.item.id | string) }}'
+      sourceId: entra-{{ vars.item.id | string }}
       severity: '{{ ((vars.item.riskLevel) | default('''') | string | lower | resolveRange(vars.severity_map))
         or (''Severity'' | picklist(''Medium'')) }}'
       description: 'Identity Protection detection on {{ vars.item.userPrincipalName }}: riskState {{ vars.item.riskState
         }}, riskLevel {{ vars.item.riskLevel }}, detected {{ vars.item.activityDateTime }}, last updated
         {{ vars.item.lastUpdatedDateTime }}.'
       sourcedata: '{{ vars.item | toJSON }}'
+      type: '{{ ((vars.item.riskEventType) | default('''') | string | lower | resolveRange(vars.type_map))
+        or (''AlertType'' | picklist(''Other / Unknown'')) }}'
       state: '{{ "AlertState" | picklist("New") }}'
       status: '{{ "AlertStatus" | picklist("Open") }}'
       __replace: 'true'
-      __fieldsToUpdate: '{{ [''name'', ''source'', ''sourceId'', ''severity'', ''description'', ''sourcedata'']
-        }}'
+      __fieldsToUpdate: '{{ [''name'', ''source'', ''sourceId'', ''severity'', ''description'', ''sourcedata'',
+        ''type''] }}'
     next: Update Last Pull Time
   - name: Update Last Pull Time
     type: connector

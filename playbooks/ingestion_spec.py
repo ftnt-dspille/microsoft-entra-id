@@ -105,9 +105,15 @@ def build_spec(version: str) -> IngestionSpec:
         severity_map={"low": "Low", "medium": "Medium", "high": "High", "none": "Low",
                       "unknownFutureValue": "Medium"},
         default_severity="Medium",
-        # Overrides the template's bare id: the entra- prefix keeps this connector's records
-        # distinct from every other M365 connector's records (FortiSOAR alerts.sourceId is unique).
-        extra_fields={"sourceId": "{{ 'entra-' ~ (vars.item.id | string) }}"},
+        # The entra- prefix keeps this connector's records distinct from every other M365
+        # connector's records (FortiSOAR alerts.sourceId is unique across sources).
+        source_id_prefix="entra-",
+        # riskEventType names the detection; mapped values route onto AlertType items and
+        # everything else (adminConfirmedUserCompromised, unfamiliarSigninProperties, ...)
+        # lands on the platform default (Other / Unknown). Status stays create-only: the
+        # vendor riskState lifecycle belongs to the confirm-action playbooks, not to updates.
+        type_field="riskEventType",
+        type_map={"passwordspray": "Brute Force Attempts", "malwareinfectedip": "Malware"},
         sample_record=SAMPLE_DETECTION,
         backfill_days=30,
         max_items=500,

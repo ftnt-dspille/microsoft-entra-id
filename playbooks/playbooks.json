@@ -42,7 +42,7 @@
             "alert_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796262205,
+          "lastModifyDate": 1796328151,
           "collection": "/api/3/workflow_collections/8e6e53d5-a087-5db6-a211-ecde0d88c742",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/1f3f1b99-8fd0-5397-915a-188e22392bee",
@@ -780,7 +780,7 @@
             "overrideIfNoMatch"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796262205,
+          "lastModifyDate": 1796328151,
           "collection": "/api/3/workflow_collections/0eb8fc57-c630-5f42-9303-f011d7fa7d41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/3cbc873d-5cfc-536f-b288-487932a38003",
@@ -1001,7 +1001,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796262205,
+          "lastModifyDate": 1796328151,
           "collection": "/api/3/workflow_collections/0eb8fc57-c630-5f42-9303-f011d7fa7d41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/c6751229-72b7-5d93-b725-1bd59c45cc4d",
@@ -1096,7 +1096,8 @@
               "description": null,
               "arguments": {
                 "curr_timestamp": "{{ arrow.utcnow().shift(seconds=-120).format('YYYY-MM-DDTHH:mm:ss[Z]') }}",
-                "last_pull_time": "{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data['hydra:member'] or vars.steps.Get_Macro_Value.data['hydra:member'][0].value == '0' %}{% else %}{{ vars.steps.Get_Macro_Value.data['hydra:member'][0].value }}{% endif %}"
+                "last_pull_time": "{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data['hydra:member'] or vars.steps.Get_Macro_Value.data['hydra:member'][0].value == '0' %}{% else %}{{ vars.steps.Get_Macro_Value.data['hydra:member'][0].value }}{% endif %}",
+                "window_from": "{% if vars.request.env_setup or not vars.steps.Get_Macro_Value.data['hydra:member'] or vars.steps.Get_Macro_Value.data['hydra:member'][0].value == '0' %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format('YYYY-MM-DDTHH:mm:ss[Z]') }}{% else %}{{ vars.steps.Get_Macro_Value.data['hydra:member'][0].value }}{% endif %}"
               },
               "status": null,
               "top": "640",
@@ -1104,20 +1105,6 @@
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
               "uuid": "7210fa9b-ac8a-5b2a-b320-d735cd43ecce"
-            },
-            {
-              "@type": "WorkflowStep",
-              "name": "Set Window",
-              "description": null,
-              "arguments": {
-                "window_from": "{% if vars.last_pull_time %}{{ vars.last_pull_time }}{% else %}{{ arrow.utcnow().shift(days=-(vars.backfill_days|int)).format('YYYY-MM-DDTHH:mm:ss[Z]') }}{% endif %}"
-              },
-              "status": null,
-              "top": "770",
-              "left": "200",
-              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
-              "group": null,
-              "uuid": "2ce02e9d-1635-53b7-a755-32e4aadebc6c"
             },
             {
               "@type": "WorkflowStep",
@@ -1140,7 +1127,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "900",
+              "top": "770",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -1167,7 +1154,7 @@
                 ]
               },
               "status": null,
-              "top": "1030",
+              "top": "900",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
@@ -1192,7 +1179,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "1160",
+              "top": "1030",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -1208,7 +1195,7 @@
                 "MicrosoftEntraIDv2MacroName": "{{vars.MicrosoftEntraIDv2MacroName}}"
               },
               "status": null,
-              "top": "1160",
+              "top": "1030",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
@@ -1258,23 +1245,13 @@
             },
             {
               "@type": "WorkflowRoute",
-              "name": "Set Time Configuration -> Set Window",
-              "targetStep": "/api/3/workflow_steps/2ce02e9d-1635-53b7-a755-32e4aadebc6c",
+              "name": "Set Time Configuration -> Fetch",
+              "targetStep": "/api/3/workflow_steps/fccf7aa0-cc42-56d8-9c05-51b3531f89d6",
               "sourceStep": "/api/3/workflow_steps/7210fa9b-ac8a-5b2a-b320-d735cd43ecce",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "7f93174a-38a4-5293-b324-63275af6a4be"
-            },
-            {
-              "@type": "WorkflowRoute",
-              "name": "Set Window -> Fetch",
-              "targetStep": "/api/3/workflow_steps/fccf7aa0-cc42-56d8-9c05-51b3531f89d6",
-              "sourceStep": "/api/3/workflow_steps/2ce02e9d-1635-53b7-a755-32e4aadebc6c",
-              "label": null,
-              "isExecuted": false,
-              "group": null,
-              "uuid": "f862d162-b150-58b8-a374-387f1e6e919b"
+              "uuid": "e1c4acce-a86c-59d0-a6c6-3c3f438e8845"
             },
             {
               "@type": "WorkflowRoute",
@@ -1361,23 +1338,6 @@
             },
             {
               "@type": "WorkflowGroup",
-              "name": "Note: Set Window",
-              "description": "Its own step because a set_variable step cannot read a var it sets itself (the Defender collection found every pull fell back to the backfill when window_from read last_pull_time in the same step).",
-              "type": "note",
-              "isCollapsed": false,
-              "hasTriggerStep": false,
-              "hideInLogs": true,
-              "metadata": [],
-              "reusable": false,
-              "top": "826",
-              "left": "540",
-              "height": "138",
-              "width": "440",
-              "uuid": "cc2e7d5f-09b2-57c2-bfee-c815f1232e6b",
-              "recordTags": []
-            },
-            {
-              "@type": "WorkflowGroup",
               "name": "Note: Fetch",
               "description": "Identity Protection detections updated since the watermark. list_risk_detections filters on lastUpdatedDateTime, so a re-read window returns changed detections too: a user-level confirmCompromised or confirmSafe rewrites the user's latest detection IN PLACE -- the detection keeps its id, riskState and riskDetail flip, and lastUpdatedDateTime moves (live-verified on the lab tenant) -- so the alert refreshes in place. Older detections of the same user keep their historical state. Create Record upserts on the detection id. State and status are create-only, so an analyst's triage in FortiSOAR is never reset by a later pull. The window has no upper bound: the watermark is the lagged clock read before the fetch, so nothing updated after it is skipped.",
               "type": "note",
@@ -1386,7 +1346,7 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "984",
+              "top": "826",
               "left": "880",
               "height": "358",
               "width": "440",
@@ -1403,7 +1363,7 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "1362",
+              "top": "1204",
               "left": "540",
               "height": "160",
               "width": "440",
@@ -1420,7 +1380,7 @@
               "hideInLogs": true,
               "metadata": [],
               "reusable": false,
-              "top": "1542",
+              "top": "1384",
               "left": "880",
               "height": "94",
               "width": "440",
@@ -1453,7 +1413,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796262205,
+          "lastModifyDate": 1796328151,
           "collection": "/api/3/workflow_collections/0eb8fc57-c630-5f42-9303-f011d7fa7d41",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/1f99a5cc-83e1-5e7f-b4f3-5d6e353a436a",
@@ -1566,7 +1526,8 @@
               "arguments": {
                 "incident_source_data": "{{ vars.steps.Fetch_Records.data }}",
                 "MicrosoftEntraIDv2MacroName": "{{ vars.steps.Fetch_Records.MicrosoftEntraIDv2MacroName }}",
-                "severity_map": "{'low': {{ 'Severity' | picklist('Low') }}, 'medium': {{ 'Severity' | picklist('Medium') }}, 'high': {{ 'Severity' | picklist('High') }}, 'none': {{ 'Severity' | picklist('Low') }}, 'unknownfuturevalue': {{ 'Severity' | picklist('Medium') }}}"
+                "severity_map": "{'low': {{ 'Severity' | picklist('Low') }}, 'medium': {{ 'Severity' | picklist('Medium') }}, 'high': {{ 'Severity' | picklist('High') }}, 'none': {{ 'Severity' | picklist('Low') }}, 'unknownfuturevalue': {{ 'Severity' | picklist('Medium') }}}",
+                "type_map": "{'passwordspray': {{ 'AlertType' | picklist('Brute Force Attempts') }}, 'malwareinfectedip': {{ 'AlertType' | picklist('Malware') }}}"
               },
               "status": null,
               "top": "510",
@@ -1584,14 +1545,15 @@
                 "resource": {
                   "name": "Identity risk ({{ vars.item.riskEventType | default('unknown') }}) on {{ vars.item.userDisplayName | default(vars.item.userPrincipalName, true) }}",
                   "source": "Microsoft Entra ID v2",
-                  "sourceId": "{{ 'entra-' ~ (vars.item.id | string) }}",
+                  "sourceId": "entra-{{ vars.item.id | string }}",
                   "severity": "{{ ((vars.item.riskLevel) | default('') | string | lower | resolveRange(vars.severity_map)) or ('Severity' | picklist('Medium')) }}",
                   "description": "Identity Protection detection on {{ vars.item.userPrincipalName }}: riskState {{ vars.item.riskState }}, riskLevel {{ vars.item.riskLevel }}, detected {{ vars.item.activityDateTime }}, last updated {{ vars.item.lastUpdatedDateTime }}.",
                   "sourcedata": "{{ vars.item | toJSON }}",
+                  "type": "{{ ((vars.item.riskEventType) | default('') | string | lower | resolveRange(vars.type_map)) or ('AlertType' | picklist('Other / Unknown')) }}",
                   "state": "{{ \"AlertState\" | picklist(\"New\") }}",
                   "status": "{{ \"AlertStatus\" | picklist(\"Open\") }}",
                   "__replace": "true",
-                  "__fieldsToUpdate": "{{ ['name', 'source', 'sourceId', 'severity', 'description', 'sourcedata'] }}"
+                  "__fieldsToUpdate": "{{ ['name', 'source', 'sourceId', 'severity', 'description', 'sourcedata', 'type'] }}"
                 },
                 "collection": "/api/3/upsert/alerts",
                 "for_each": {
