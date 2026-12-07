@@ -7,7 +7,7 @@
 # tenant (mocks/), so the playbook also runs offline (fsrpb run-playbook --mock).
 # Names in the captures are replaced with placeholders.
 
-collection: Sample - Microsoft Entra ID v2 - 1.0.2
+collection: Sample - Microsoft Entra ID v2 - 1.0.3
 description: >-
   Sample playbook for the "Microsoft Entra ID v2" connector. Clone it and move the
   clone to your own collection before you change it, since the sample collection
@@ -264,6 +264,7 @@ playbooks:
         connector: microsoft-graph-api-security-v2
         operation: add_alert_comment
         config: ''
+        version: '4.0.4'
         params:
           alertID: '{{ vars.alert_id }}'
           comment: >-
@@ -292,6 +293,7 @@ playbooks:
         connector: microsoft-graph-api-security-v2
         operation: add_alert_comment
         config: ''
+        version: '4.0.4'
         params:
           alertID: '{{ vars.alert_id }}'
           comment: >-
@@ -318,6 +320,7 @@ playbooks:
         connector: microsoft-graph-api-security-v2
         operation: add_alert_comment
         config: ''
+        version: '4.0.4'
         params:
           alertID: '{{ vars.alert_id }}'
           comment: >-
@@ -376,3 +379,719 @@ playbooks:
   # - Scenario C - Phishing mail purge: one reported subject, every mailbox
   #   that still holds it, one approval, one threaded delete per user, one
   #   close-out comment. ------------------------------------------------------
+
+  - name: "Microsoft Entra ID v2: Get User"
+    description: >-
+      Runs the Get User operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: user, select. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [user, select]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Get User"
+        inputVariables:
+          - {name: user, type: string, label: "User"}
+          - {name: select, type: string, label: "Select"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: get_user
+        params:
+          user: "{{ vars.input.params.user }}"
+          select: "{{ vars.input.params.select }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get User result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: List Users"
+    description: >-
+      Runs the List Users operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: top, filter, select, getAllRecords, includeCount. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [top, filter, select, getAllRecords, includeCount]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: List Users"
+        inputVariables:
+          - {name: top, type: number, label: "Top"}
+          - {name: filter, type: string, label: "Filter"}
+          - {name: select, type: string, label: "Select"}
+          - {name: getAllRecords, type: boolean, label: "Get All Records"}
+          - {name: includeCount, type: boolean, label: "Include Count"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: list_users
+        params:
+          top: "{{ vars.input.params.top }}"
+          filter: "{{ vars.input.params.filter }}"
+          select: "{{ vars.input.params.select }}"
+          getAllRecords: "{{ vars.input.params.getAllRecords }}"
+          includeCount: "{{ vars.input.params.includeCount }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "List Users result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Disable User"
+    description: >-
+      Runs the Disable User operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: user. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [user]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Disable User"
+        inputVariables:
+          - {name: user, type: string, label: "User"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: disable_user
+        params:
+          user: "{{ vars.input.params.user }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Disable User result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Enable User"
+    description: >-
+      Runs the Enable User operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: user. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [user]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Enable User"
+        inputVariables:
+          - {name: user, type: string, label: "User"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: enable_user
+        params:
+          user: "{{ vars.input.params.user }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Enable User result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Reset User Password"
+    description: >-
+      Runs the Reset User Password operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: user, revokeSessions. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [user, revokeSessions]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Reset User Password"
+        inputVariables:
+          - {name: user, type: string, label: "User"}
+          - {name: revokeSessions, type: boolean, label: "Revoke Sessions"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: reset_user_password
+        params:
+          user: "{{ vars.input.params.user }}"
+          revokeSessions: "{{ vars.input.params.revokeSessions }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Reset User Password result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: List User Sign-ins"
+    description: >-
+      Runs the List User Sign-ins operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: user, since, top. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [user, since, top]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: List User Sign-ins"
+        inputVariables:
+          - {name: user, type: string, label: "User"}
+          - {name: since, type: string, label: "Since"}
+          - {name: top, type: number, label: "Top"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: list_user_sign_ins
+        params:
+          user: "{{ vars.input.params.user }}"
+          since: "{{ vars.input.params.since }}"
+          top: "{{ vars.input.params.top }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "List User Sign-ins result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: List Directory Audit Logs"
+    description: >-
+      Runs the List Directory Audit Logs operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: since, filter, top, getAllRecords. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [since, filter, top, getAllRecords]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: List Directory Audit Logs"
+        inputVariables:
+          - {name: since, type: string, label: "Since"}
+          - {name: filter, type: string, label: "Filter"}
+          - {name: top, type: number, label: "Top"}
+          - {name: getAllRecords, type: boolean, label: "Get All Records"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: list_directory_audits
+        params:
+          since: "{{ vars.input.params.since }}"
+          filter: "{{ vars.input.params.filter }}"
+          top: "{{ vars.input.params.top }}"
+          getAllRecords: "{{ vars.input.params.getAllRecords }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "List Directory Audit Logs result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Get Risky User Details"
+    description: >-
+      Runs the Get Risky User Details operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: riskyUserID. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [riskyUserID]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Get Risky User Details"
+        inputVariables:
+          - {name: riskyUserID, type: string, label: "Risky User ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: get_risky_user_details
+        params:
+          riskyUserID: "{{ vars.input.params.riskyUserID }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Risky User Details result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: List Risk Detections"
+    description: >-
+      Runs the List Risk Detections operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: top, filter, getAllRecords. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [top, filter, getAllRecords]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: List Risk Detections"
+        inputVariables:
+          - {name: top, type: number, label: "Top"}
+          - {name: filter, type: string, label: "Filter"}
+          - {name: getAllRecords, type: boolean, label: "Get All Records"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: list_risk_detections
+        params:
+          top: "{{ vars.input.params.top }}"
+          filter: "{{ vars.input.params.filter }}"
+          getAllRecords: "{{ vars.input.params.getAllRecords }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "List Risk Detections result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Confirm Risky User Compromised"
+    description: >-
+      Runs the Confirm Risky User Compromised operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: userIds. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [userIds]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Confirm Risky User Compromised"
+        inputVariables:
+          - {name: userIds, type: string, label: "User IDs"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: confirm_risky_user_compromised
+        params:
+          userIds: "{{ vars.input.params.userIds }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Confirm Risky User Compromised result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Confirm Risky User Safe"
+    description: >-
+      Runs the Confirm Risky User Safe operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: userIds. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [userIds]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Confirm Risky User Safe"
+        inputVariables:
+          - {name: userIds, type: string, label: "User IDs"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: confirm_risky_user_safe
+        params:
+          userIds: "{{ vars.input.params.userIds }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Confirm Risky User Safe result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Dismiss Risky User"
+    description: >-
+      Runs the Dismiss Risky User operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: userIds. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [userIds]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Dismiss Risky User"
+        inputVariables:
+          - {name: userIds, type: string, label: "User IDs"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: dismiss_risky_user
+        params:
+          userIds: "{{ vars.input.params.userIds }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Dismiss Risky User result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Get Groups"
+    description: >-
+      Runs the Get Groups operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: top, filter, getAllRecords. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [top, filter, getAllRecords]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Get Groups"
+        inputVariables:
+          - {name: top, type: number, label: "Top"}
+          - {name: filter, type: string, label: "Filter"}
+          - {name: getAllRecords, type: boolean, label: "Get All Records"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: get_groups
+        params:
+          top: "{{ vars.input.params.top }}"
+          filter: "{{ vars.input.params.filter }}"
+          getAllRecords: "{{ vars.input.params.getAllRecords }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Groups result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Get Group Members"
+    description: >-
+      Runs the Get Group Members operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: groupID, top, getAllRecords. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [groupID, top, getAllRecords]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Get Group Members"
+        inputVariables:
+          - {name: groupID, type: string, label: "Group ID"}
+          - {name: top, type: number, label: "Top"}
+          - {name: getAllRecords, type: boolean, label: "Get All Records"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: get_group_users
+        params:
+          groupID: "{{ vars.input.params.groupID }}"
+          top: "{{ vars.input.params.top }}"
+          getAllRecords: "{{ vars.input.params.getAllRecords }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Group Members result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Create IP Named Location"
+    description: >-
+      Runs the Create IP Named Location operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: name, isTrusted, ipv4Ranges, ipv6Ranges. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [name, isTrusted, ipv4Ranges, ipv6Ranges]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Create IP Named Location"
+        inputVariables:
+          - {name: name, type: string, label: "Name"}
+          - {name: isTrusted, type: boolean, label: "Is Trusted"}
+          - {name: ipv4Ranges, type: string, label: "IPv4 Ranges"}
+          - {name: ipv6Ranges, type: string, label: "IPv6 Ranges"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: create_ip_range_location
+        params:
+          name: "{{ vars.input.params.name }}"
+          isTrusted: "{{ vars.input.params.isTrusted }}"
+          ipv4Ranges: "{{ vars.input.params.ipv4Ranges }}"
+          ipv6Ranges: "{{ vars.input.params.ipv6Ranges }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Create IP Named Location result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Unblock IP Ranges"
+    description: >-
+      Runs the Unblock IP Ranges operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: namedLocationID, ipv4Ranges, ipv6Ranges. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [namedLocationID, ipv4Ranges, ipv6Ranges]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Unblock IP Ranges"
+        inputVariables:
+          - {name: namedLocationID, type: string, label: "Named Location ID"}
+          - {name: ipv4Ranges, type: string, label: "IPv4 Ranges"}
+          - {name: ipv6Ranges, type: string, label: "IPv6 Ranges"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: unblock_new_ips
+        params:
+          namedLocationID: "{{ vars.input.params.namedLocationID }}"
+          ipv4Ranges: "{{ vars.input.params.ipv4Ranges }}"
+          ipv6Ranges: "{{ vars.input.params.ipv6Ranges }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Unblock IP Ranges result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: List Conditional Access Policies"
+    description: >-
+      Runs the List Conditional Access Policies operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: top, filter, getAllRecords. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [top, filter, getAllRecords]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: List Conditional Access Policies"
+        inputVariables:
+          - {name: top, type: number, label: "Top"}
+          - {name: filter, type: string, label: "Filter"}
+          - {name: getAllRecords, type: boolean, label: "Get All Records"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: list_conditional_access_policies
+        params:
+          top: "{{ vars.input.params.top }}"
+          filter: "{{ vars.input.params.filter }}"
+          getAllRecords: "{{ vars.input.params.getAllRecords }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "List Conditional Access Policies result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Get Conditional Access Policy"
+    description: >-
+      Runs the Get Conditional Access Policy operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: policyID. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [policyID]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Get Conditional Access Policy"
+        inputVariables:
+          - {name: policyID, type: string, label: "Policy ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: get_conditional_access_policy
+        params:
+          policyID: "{{ vars.input.params.policyID }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Conditional Access Policy result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Entra ID v2: Execute Graph API Request"
+    description: >-
+      Runs the Execute Graph API Request operation of the Microsoft Entra ID v2 connector and returns a readable
+      summary. Inputs: endpoint, params. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs. This sample sends method = GET (fixed; the fields for that value are the inputs).
+    is_active: true
+    parameters: [endpoint, params]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Entra ID v2: Execute Graph API Request"
+        inputVariables:
+          - {name: endpoint, type: string, label: "Endpoint"}
+          - {name: params, type: string, label: "Query Parameters"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-entra-id-v2
+        operation: execute_api_request
+        params:
+          method: "GET"
+          endpoint: "{{ vars.input.params.endpoint }}"
+          params: "{{ vars.input.params.params }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Execute Graph API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end

@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.0.3
+
+Sample playbooks now cover every operation: 19 per-operation playbooks were added beside the existing use-case playbooks. Each one takes its operation's parameters as typed inputs, makes one connector call and returns a summary. Operations whose fields depend on a type are pinned to their first type in the sample. The sample collection is renamed to "Sample - Microsoft Entra ID v2 - 1.0.3".
+
+No connector code changed. Verification: offline tests and compile/validate. The generated per-operation playbooks carry no mock_result, so the mock checks skip them. The three cross-connector close-out steps keep the version they were pinned to (4.0.4); re-pin on the next box build. The new playbooks have not been run against a live box.
+
 ## 1.0.2
 
 - A 403 that names missing scopes or roles (a token obtained before a consent change) refreshes the access token once and retries once. A 403 without that reason is not retried.
