@@ -177,7 +177,14 @@
           "type": "text"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "id": "",
+        "displayName": "",
+        "userPrincipalName": "",
+        "accountEnabled": false
+      }
     },
     {
       "title": "List Users",
@@ -238,7 +245,19 @@
           "type": "checkbox"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "@odata.nextLink": "",
+        "value": [
+          {
+            "id": "",
+            "displayName": "",
+            "userPrincipalName": "",
+            "accountEnabled": false
+          }
+        ]
+      }
     },
     {
       "title": "Disable User",
@@ -260,7 +279,12 @@
           "apiOperation": "list_user_choices"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "user": "",
+        "succeeded": false,
+        "accountEnabled": false
+      }
     },
     {
       "title": "Enable User",
@@ -282,7 +306,12 @@
           "apiOperation": "list_user_choices"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "user": "",
+        "succeeded": false,
+        "accountEnabled": false
+      }
     },
     {
       "title": "Reset User Password",
@@ -314,7 +343,13 @@
           "type": "checkbox"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "user": "",
+        "succeeded": false,
+        "forceChangePasswordNextSignIn": false,
+        "sessionsRevoked": false
+      }
     },
     {
       "title": "Revoke User Sessions",
@@ -336,7 +371,11 @@
           "apiOperation": "list_user_choices"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "value": false
+      }
     },
     {
       "title": "List User Sign-ins",
@@ -378,7 +417,25 @@
           "type": "number"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "value": [
+          {
+            "id": "",
+            "createdDateTime": "",
+            "userDisplayName": "",
+            "userPrincipalName": "",
+            "userId": "",
+            "appDisplayName": "",
+            "ipAddress": "",
+            "clientAppUsed": "",
+            "conditionalAccessStatus": "",
+            "status": {},
+            "location": {}
+          }
+        ]
+      }
     },
     {
       "title": "List Directory Audit Logs",
@@ -429,7 +486,55 @@
           "type": "checkbox"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "@odata.nextLink": "",
+        "value": [
+          {
+            "id": "",
+            "category": "",
+            "correlationId": "",
+            "result": "",
+            "resultReason": "",
+            "activityDisplayName": "",
+            "activityDateTime": "",
+            "loggedByService": "",
+            "operationType": "",
+            "initiatedBy": {
+              "user": null,
+              "app": {
+                "appId": "",
+                "displayName": "",
+                "servicePrincipalId": null,
+                "servicePrincipalName": null
+              }
+            },
+            "targetResources": [
+              {
+                "id": "",
+                "displayName": "",
+                "type": "",
+                "userPrincipalName": null,
+                "groupType": null,
+                "modifiedProperties": [
+                  {
+                    "displayName": "",
+                    "oldValue": "",
+                    "newValue": null
+                  }
+                ]
+              }
+            ],
+            "additionalDetails": [
+              {
+                "key": "",
+                "value": ""
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "title": "Get Risky Users List",
@@ -470,7 +575,23 @@
           "type": "checkbox"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "value": [
+          {
+            "id": "",
+            "isDeleted": false,
+            "isProcessing": false,
+            "riskLevel": "",
+            "riskState": "",
+            "riskDetail": "",
+            "riskLastUpdatedDateTime": "",
+            "userDisplayName": "",
+            "userPrincipalName": ""
+          }
+        ]
+      }
     },
     {
       "title": "Get Risky User Details",
@@ -492,7 +613,19 @@
           "apiOperation": "list_risky_user_choices"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "id": "",
+        "isDeleted": false,
+        "isProcessing": false,
+        "riskLevel": "",
+        "riskState": "",
+        "riskDetail": "",
+        "riskLastUpdatedDateTime": "",
+        "userDisplayName": "",
+        "userPrincipalName": ""
+      }
     },
     {
       "title": "List Risk Detections",
@@ -533,7 +666,35 @@
           "type": "checkbox"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "@odata.nextLink": "",
+        "value": [
+          {
+            "id": "",
+            "requestId": "",
+            "correlationId": null,
+            "riskEventType": "",
+            "riskState": "",
+            "riskLevel": "",
+            "riskDetail": "",
+            "source": "",
+            "detectionTimingType": "",
+            "activity": "",
+            "tokenIssuerType": "",
+            "ipAddress": "",
+            "activityDateTime": "",
+            "detectedDateTime": "",
+            "lastUpdatedDateTime": "",
+            "userId": "",
+            "userDisplayName": "",
+            "userPrincipalName": "",
+            "additionalInfo": "",
+            "location": null
+          }
+        ]
+      }
     },
     {
       "title": "Confirm Risky User Compromised",
@@ -555,7 +716,14 @@
           "apiOperation": "list_risky_user_choices"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "action": "",
+        "user_ids": [
+          ""
+        ],
+        "succeeded": false
+      }
     },
     {
       "title": "Confirm Risky User Safe",
@@ -577,7 +745,14 @@
           "apiOperation": "list_risky_user_choices"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "action": "",
+        "user_ids": [
+          ""
+        ],
+        "succeeded": false
+      }
     },
     {
       "title": "Dismiss Risky User",
@@ -599,7 +774,14 @@
           "apiOperation": "list_risky_user_choices"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "action": "",
+        "user_ids": [
+          ""
+        ],
+        "succeeded": false
+      }
     },
     {
       "title": "Get Groups",
@@ -640,7 +822,58 @@
           "type": "checkbox"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "@odata.nextLink": "",
+        "value": [
+          {
+            "id": "",
+            "deletedDateTime": null,
+            "classification": null,
+            "createdDateTime": "",
+            "creationOptions": [
+              ""
+            ],
+            "description": "",
+            "displayName": "",
+            "expirationDateTime": null,
+            "groupTypes": [
+              ""
+            ],
+            "infoCatalogs": [],
+            "isAssignableToRole": null,
+            "mail": "",
+            "mailEnabled": false,
+            "mailNickname": "",
+            "membershipRule": null,
+            "membershipRuleProcessingState": null,
+            "onPremisesDomainName": null,
+            "onPremisesLastSyncDateTime": null,
+            "onPremisesNetBiosName": null,
+            "onPremisesSamAccountName": null,
+            "onPremisesSecurityIdentifier": null,
+            "onPremisesSyncEnabled": null,
+            "preferredDataLocation": null,
+            "preferredLanguage": null,
+            "proxyAddresses": [
+              ""
+            ],
+            "renewedDateTime": "",
+            "resourceBehaviorOptions": [
+              ""
+            ],
+            "resourceProvisioningOptions": [],
+            "securityEnabled": false,
+            "securityIdentifier": "",
+            "theme": null,
+            "uniqueName": null,
+            "visibility": "",
+            "onPremisesProvisioningErrors": [],
+            "serviceProvisioningErrors": []
+          }
+        ]
+      }
     },
     {
       "title": "Get Group Members",
@@ -682,7 +915,13 @@
           "type": "checkbox"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "value": [
+          {}
+        ]
+      }
     },
     {
       "title": "Get All Named Locations",
@@ -724,7 +963,28 @@
           "type": "checkbox"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "@odata.count": 0,
+        "value": [
+          {
+            "@odata.type": "",
+            "id": "",
+            "displayName": "",
+            "modifiedDateTime": "",
+            "createdDateTime": "",
+            "deletedDateTime": null,
+            "isTrusted": false,
+            "ipRanges": [
+              {
+                "@odata.type": "",
+                "cidrAddress": ""
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "title": "Create IP Named Location",
@@ -775,7 +1035,23 @@
           "type": "textarea"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "@odata.type": "",
+        "id": "",
+        "displayName": "",
+        "modifiedDateTime": "",
+        "createdDateTime": "",
+        "deletedDateTime": null,
+        "isTrusted": false,
+        "ipRanges": [
+          {
+            "@odata.type": "",
+            "cidrAddress": ""
+          }
+        ]
+      }
     },
     {
       "title": "Block New IP Ranges",
@@ -817,7 +1093,18 @@
           "type": "textarea"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "id": "",
+        "displayName": "",
+        "isTrusted": false,
+        "ipRanges": [
+          {
+            "@odata.type": "",
+            "cidrAddress": ""
+          }
+        ]
+      }
     },
     {
       "title": "Unblock IP Ranges",
@@ -859,7 +1146,18 @@
           "type": "textarea"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "id": "",
+        "displayName": "",
+        "isTrusted": false,
+        "ipRanges": [
+          {
+            "@odata.type": "",
+            "cidrAddress": ""
+          }
+        ]
+      }
     },
     {
       "title": "List Conditional Access Policies",
@@ -900,7 +1198,22 @@
           "type": "checkbox"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "value": [
+          {
+            "id": "",
+            "displayName": "",
+            "state": "",
+            "createdDateTime": "",
+            "modifiedDateTime": "",
+            "conditions": {},
+            "grantControls": {},
+            "sessionControls": {}
+          }
+        ]
+      }
     },
     {
       "title": "Get Conditional Access Policy",
@@ -922,7 +1235,63 @@
           "apiOperation": "list_conditional_access_policy_choices"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "id": "",
+        "templateId": null,
+        "displayName": "",
+        "createdDateTime": "",
+        "modifiedDateTime": null,
+        "state": "",
+        "deletedDateTime": null,
+        "sessionControls": null,
+        "conditions": {
+          "userRiskLevels": [],
+          "signInRiskLevels": [],
+          "clientAppTypes": [
+            ""
+          ],
+          "servicePrincipalRiskLevels": [],
+          "insiderRiskLevels": null,
+          "platforms": null,
+          "locations": null,
+          "devices": null,
+          "clientApplications": null,
+          "authenticationFlows": null,
+          "applications": {
+            "includeApplications": [
+              ""
+            ],
+            "excludeApplications": [],
+            "includeUserActions": [],
+            "includeAuthenticationContextClassReferences": [],
+            "applicationFilter": null
+          },
+          "users": {
+            "includeUsers": [
+              ""
+            ],
+            "excludeUsers": [],
+            "includeGroups": [],
+            "excludeGroups": [],
+            "includeRoles": [],
+            "excludeRoles": [],
+            "includeGuestsOrExternalUsers": null,
+            "excludeGuestsOrExternalUsers": null
+          }
+        },
+        "grantControls": {
+          "operator": "",
+          "builtInControls": [
+            ""
+          ],
+          "customAuthenticationFactors": [],
+          "termsOfUse": [],
+          "authenticationStrength@odata.context": "",
+          "authenticationStrength": null
+        }
+      }
     },
     {
       "title": "Execute Graph API Request",
@@ -1008,7 +1377,26 @@
           "type": "textarea"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "@odata.nextLink": "",
+        "value": [
+          {
+            "businessPhones": [],
+            "displayName": "",
+            "givenName": null,
+            "jobTitle": null,
+            "mail": "",
+            "mobilePhone": null,
+            "officeLocation": null,
+            "preferredLanguage": null,
+            "surname": null,
+            "userPrincipalName": "",
+            "id": ""
+          }
+        ]
+      }
     },
     {
       "title": "Dropdown: user principal names",
@@ -1018,7 +1406,10 @@
       "annotation": "list_user_choices",
       "visible": false,
       "parameters": [],
-      "open": false
+      "open": false,
+      "output_schema": [
+        ""
+      ]
     },
     {
       "title": "Dropdown: groups",
@@ -1028,7 +1419,10 @@
       "annotation": "list_group_choices",
       "visible": false,
       "parameters": [],
-      "open": false
+      "open": false,
+      "output_schema": [
+        ""
+      ]
     },
     {
       "title": "Dropdown: named location names",
@@ -1038,7 +1432,10 @@
       "annotation": "list_named_location_choices",
       "visible": false,
       "parameters": [],
-      "open": false
+      "open": false,
+      "output_schema": [
+        ""
+      ]
     },
     {
       "title": "Dropdown: named locations (with ids)",
@@ -1048,7 +1445,10 @@
       "annotation": "list_named_location_id_choices",
       "visible": false,
       "parameters": [],
-      "open": false
+      "open": false,
+      "output_schema": [
+        ""
+      ]
     },
     {
       "title": "Dropdown: conditional access policies",
@@ -1058,7 +1458,10 @@
       "annotation": "list_conditional_access_policy_choices",
       "visible": false,
       "parameters": [],
-      "open": false
+      "open": false,
+      "output_schema": [
+        ""
+      ]
     },
     {
       "title": "Dropdown: risky users",
@@ -1068,7 +1471,10 @@
       "annotation": "list_risky_user_choices",
       "visible": false,
       "parameters": [],
-      "open": false
+      "open": false,
+      "output_schema": [
+        ""
+      ]
     }
   ],
   "ingestion_modes": [

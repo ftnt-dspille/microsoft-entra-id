@@ -20,7 +20,7 @@ import typing
 from pathlib import Path
 from typing import Any, Literal, Union, get_args, get_origin
 
-from pydantic import BaseModel
+from pydantic import BaseModel, RootModel
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
@@ -28,6 +28,7 @@ sys.path.insert(0, str(REPO))
 from typed.microsoft_entra_id import OPERATION_MODELS  # noqa: E402
 
 INFO = REPO / "info.json"
+MOCKS = REPO / "mocks" / "microsoft_entra_id"
 VERSION = "1.0.3"
 NAME = "microsoft-entra-id-v2"
 LABEL = "Microsoft Entra ID v2"
@@ -161,6 +162,61 @@ def _operation_parameters(op: str, inp: type[BaseModel]) -> list[dict[str, Any]]
     return params
 
 
+def _schema_skeleton(value: Any) -> Any:
+    """A response sample reduced to its shape: scalars blanked by type, one sample
+    element kept per array. This is the output_schema format the field picker reads."""
+    if isinstance(value, dict):
+        return {k: _schema_skeleton(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_schema_skeleton(value[0])] if value else []
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, (int, float)):
+        return 0
+    if value is None:
+        return None
+    return ""
+
+
+def _blank(annotation: Any) -> Any:
+    """The blank value of a typed field: the shape the model declares, no sample data."""
+    annotation, _ = _unwrap_optional(annotation)
+    origin = get_origin(annotation)
+    if origin is list:
+        args = get_args(annotation)
+        return [_blank(args[0])] if args else []
+    if origin is dict or annotation is dict:
+        return {}
+    if annotation is bool:
+        return False
+    if annotation in (int, float):
+        return 0
+    if isinstance(annotation, type) and issubclass(annotation, BaseModel):
+        return {(f.alias or n): _blank(f.annotation) for n, f in annotation.model_fields.items()}
+    return ""
+
+
+def _fill_empty(schema: Any, model: type[BaseModel]) -> Any:
+    """A mock that holds an empty list has no item to read its shape from, so the item
+    comes from the typed output model instead (the declared fields only)."""
+    if issubclass(model, RootModel):
+        return _blank(model.model_fields["root"].annotation) if schema == [] else schema
+    if isinstance(schema, dict):
+        for name, field in model.model_fields.items():
+            key = field.alias or name
+            if schema.get(key) == []:
+                schema[key] = _blank(field.annotation)
+    return schema
+
+
+def _output_schema(op: str) -> Any | None:
+    mock = MOCKS / (op + ".json")
+    if not mock.exists():
+        return None
+    schema = _schema_skeleton(json.loads(mock.read_text()))
+    return _fill_empty(schema, OPERATION_MODELS[op][1])
+
+
 def build_operations() -> list[dict[str, Any]]:
     ops = []
     for op, (inp, _out) in OPERATION_MODELS.items():
@@ -177,6 +233,9 @@ def build_operations() -> list[dict[str, Any]]:
             "parameters": _operation_parameters(op, inp),
             "open": False,
         })
+        schema = _output_schema(op)
+        if schema is not None:
+            ops[-1]["output_schema"] = schema
     return ops
 
 
