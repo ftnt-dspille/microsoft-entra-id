@@ -1,0 +1,52 @@
+{
+  "name": "list_user_sign_ins ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/auditLogs/signIns",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "(userId eq '507a05db-6466-5486-bcbe-5151ab900e1a')"
+      },
+      "$top": {
+        "equalTo": "50"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "f7999528-8c38-536f-ba37-085592ebe19d",
+      "client-request-id": "f7999528-8c38-536f-ba37-085592ebe19d",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#auditLogs/signIns",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_user_sign_ins",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "(userId eq '507a05db-6466-5486-bcbe-5151ab900e1a')",
+          "$top": "50"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_user_sign_ins--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

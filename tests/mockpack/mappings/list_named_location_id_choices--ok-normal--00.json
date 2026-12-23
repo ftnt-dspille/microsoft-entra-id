@@ -1,0 +1,75 @@
+{
+  "name": "list_named_location_id_choices ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "42534392-18c6-5c58-86e4-82a17080d0ff"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_named_location_id_choices",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:14:42.472215",
+          "refresh_token": null,
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 1797614320.3728662
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "fsr-probe-a1130ba1 [1bb67571-b343-56ba-9343-9cc09329076a]",
+          "fsr-probe-b17dde77 [4a1a1dfd-20cb-5890-bcb3-8d4c43f76615]",
+          "mockpack-created-loc [7f0fe14b-3afe-5422-a946-e46e7577a9c6]",
+          "mockpack-created-loc [ab0443d7-8a96-51d5-a393-1ba7f0c7f7c7]",
+          "Lab blocked ranges [98471d14-1d49-5a30-b876-79036e156f96]",
+          "fsr-live-scratch-location [2b565589-bb3a-5590-b974-476a952916e7]",
+          "mockpack-created-loc [430dcbaa-02bb-5a43-a40a-58ec427e60c8]",
+          "mockpack-loc-b5839e [ID2c7f8489f1f219]",
+          "mockpack-created-loc [ee8c4621-3148-5d79-b30c-0dc6cbdb5103]",
+          "mockpack-created-loc [05094c6a-ce20-5e1e-803e-475fc6218db3]"
+        ],
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_named_location_id_choices--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

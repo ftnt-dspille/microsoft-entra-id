@@ -1,0 +1,52 @@
+{
+  "name": "list_conditional_access_policies ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identity/conditionalAccess/policies",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "5"
+      },
+      "$filter": {
+        "equalTo": "displayName eq 'zzz-no-such-policy-mockpack'"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "ae5b579f-1e52-571d-b8b7-3705911f2b80",
+      "client-request-id": "ae5b579f-1e52-571d-b8b7-3705911f2b80",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/policies",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_conditional_access_policies",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "5",
+          "$filter": "displayName eq 'zzz-no-such-policy-mockpack'"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_conditional_access_policies--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "confirm_risky_user_safe err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/identityProtection/riskyUsers/confirmSafe"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "996b816f-795a-5ddc-8f46-7ae8a8cbf646",
+      "client-request-id": "996b816f-795a-5ddc-8f46-7ae8a8cbf646"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "BadRequest",
+        "message": "Invalid user ids.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "996b816f-795a-5ddc-8f46-7ae8a8cbf646",
+          "client-request-id": "996b816f-795a-5ddc-8f46-7ae8a8cbf646"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "confirm_risky_user_safe",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"userIds\":[\"507a05db-6466-5486-bcbe-5151ab900e1a\"]}"
+      }
+    }
+  },
+  "scenarioName": "confirm_risky_user_safe--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

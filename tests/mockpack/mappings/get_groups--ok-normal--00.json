@@ -1,0 +1,196 @@
+{
+  "name": "get_groups ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "6fa4b8d8-863c-51c8-a03d-1eb49b14ba70"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_groups",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:14:42.472215",
+          "refresh_token": null,
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 1797614275.955182
+        },
+        "params": {
+          "top": 3
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#groups",
+          "@odata.nextLink": "https://graph.microsoft.com/v1.0/groups?$top=3&$skiptoken=RFNwdAIAAQAAACpHcm91cF8wNmQzNDBiNC1jOTA3LTQ4ZjEtYWRjMS0yNjAwYTBlYWRlNmMqR3JvdXBfMDZkMzQwYjQtYzkwNy00OGYxLWFkYzEtMjYwMGEwZWFkZTZjAAAAAAAAAAAAAAA",
+          "value": [
+            {
+              "id": "735b2e0b-2eb3-5088-97ee-0257ce57cae4",
+              "deletedDateTime": null,
+              "classification": null,
+              "createdDateTime": "1970-01-01T17:19:05Z",
+              "creationOptions": [
+                "Team",
+                "ExchangeProvisioningFlags:3552"
+              ],
+              "description": "SOC Scratch team (updated)",
+              "displayName": "person-1ae6bc56",
+              "expirationDateTime": null,
+              "groupTypes": [
+                "Unified"
+              ],
+              "infoCatalogs": [],
+              "isAssignableToRole": null,
+              "mail": "user-bbf5354a@example.com",
+              "mailEnabled": true,
+              "mailNickname": "person-99af6d67",
+              "membershipRule": null,
+              "membershipRuleProcessingState": null,
+              "onPremisesDomainName": null,
+              "onPremisesLastSyncDateTime": null,
+              "onPremisesNetBiosName": null,
+              "onPremisesSamAccountName": null,
+              "onPremisesSecurityIdentifier": null,
+              "onPremisesSyncEnabled": null,
+              "preferredDataLocation": null,
+              "preferredLanguage": null,
+              "proxyAddresses": [
+                "user-9badc63a@example.com",
+                "user-072bb5e0@example.com"
+              ],
+              "renewedDateTime": "1970-01-01T17:19:05Z",
+              "resourceBehaviorOptions": [
+                "HideGroupInOutlook",
+                "SubscribeMembersToCalendarEventsDisabled",
+                "WelcomeEmailDisabled"
+              ],
+              "resourceProvisioningOptions": [
+                "Team"
+              ],
+              "securityEnabled": false,
+              "securityIdentifier": "S-1-12-1-1096078-1085128199-2633768636-2369650790",
+              "theme": null,
+              "uniqueName": null,
+              "visibility": "Private",
+              "onPremisesProvisioningErrors": [],
+              "serviceProvisioningErrors": []
+            },
+            {
+              "id": "052797b6-cdb2-5691-9349-1820d0ad454a",
+              "deletedDateTime": null,
+              "classification": null,
+              "createdDateTime": "1970-01-01T16:07:59Z",
+              "creationOptions": [],
+              "description": null,
+              "displayName": "person-246c5758",
+              "expirationDateTime": null,
+              "groupTypes": [],
+              "infoCatalogs": [],
+              "isAssignableToRole": null,
+              "mail": null,
+              "mailEnabled": false,
+              "mailNickname": "person-b41ffe6d",
+              "membershipRule": null,
+              "membershipRuleProcessingState": null,
+              "onPremisesDomainName": null,
+              "onPremisesLastSyncDateTime": null,
+              "onPremisesNetBiosName": null,
+              "onPremisesSamAccountName": null,
+              "onPremisesSecurityIdentifier": null,
+              "onPremisesSyncEnabled": null,
+              "preferredDataLocation": null,
+              "preferredLanguage": null,
+              "proxyAddresses": [],
+              "renewedDateTime": "1970-01-01T16:07:59Z",
+              "resourceBehaviorOptions": [],
+              "resourceProvisioningOptions": [],
+              "securityEnabled": true,
+              "securityIdentifier": "S-1-12-1-100191952-1330891140-125821631-3729005944",
+              "theme": null,
+              "uniqueName": null,
+              "visibility": null,
+              "onPremisesProvisioningErrors": [],
+              "serviceProvisioningErrors": []
+            },
+            {
+              "id": "badab51f-334c-5c03-9e21-93cd9fbf1b6f",
+              "deletedDateTime": null,
+              "classification": null,
+              "createdDateTime": "1970-01-01T19:18:20Z",
+              "creationOptions": [],
+              "description": null,
+              "displayName": "person-eed8a924",
+              "expirationDateTime": null,
+              "groupTypes": [],
+              "infoCatalogs": [],
+              "isAssignableToRole": null,
+              "mail": null,
+              "mailEnabled": false,
+              "mailNickname": "person-37f8f01d",
+              "membershipRule": null,
+              "membershipRuleProcessingState": null,
+              "onPremisesDomainName": null,
+              "onPremisesLastSyncDateTime": null,
+              "onPremisesNetBiosName": null,
+              "onPremisesSamAccountName": null,
+              "onPremisesSecurityIdentifier": null,
+              "onPremisesSyncEnabled": null,
+              "preferredDataLocation": null,
+              "preferredLanguage": null,
+              "proxyAddresses": [],
+              "renewedDateTime": "1970-01-01T19:18:20Z",
+              "resourceBehaviorOptions": [],
+              "resourceProvisioningOptions": [],
+              "securityEnabled": true,
+              "securityIdentifier": "S-1-12-1-114507956-1223805191-2539949-1826548384",
+              "theme": null,
+              "uniqueName": null,
+              "visibility": null,
+              "onPremisesProvisioningErrors": [],
+              "serviceProvisioningErrors": []
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "get_groups--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "list_user_sign_ins ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/auditLogs/signIns",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "user-c96dbcd9@example.com')"
+      },
+      "$top": {
+        "equalTo": "3"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "050ba254-e044-5793-b373-2e161c7a93ba",
+      "client-request-id": "050ba254-e044-5793-b373-2e161c7a93ba",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#auditLogs/signIns",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_user_sign_ins",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "user-c96dbcd9@example.com')",
+          "$top": "3"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_user_sign_ins--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

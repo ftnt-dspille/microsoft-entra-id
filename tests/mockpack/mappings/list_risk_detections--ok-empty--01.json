@@ -1,0 +1,52 @@
+{
+  "name": "list_risk_detections ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identityProtection/riskDetections",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "3"
+      },
+      "$filter": {
+        "equalTo": "riskLevel eq 'high' and riskState eq 'remediated'"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "a6c12746-ed0c-52ef-bd2d-8c737af77da0",
+      "client-request-id": "a6c12746-ed0c-52ef-bd2d-8c737af77da0",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskDetections",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_risk_detections",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "3",
+          "$filter": "riskLevel eq 'high' and riskState eq 'remediated'"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_risk_detections--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

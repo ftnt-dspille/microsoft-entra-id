@@ -1,0 +1,2016 @@
+{
+  "name": "list_directory_audits ok-paged step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "df576398-5d2d-5ef9-a979-bbb55c072fc3"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_directory_audits",
+      "case": "ok-paged",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:14:42.472215",
+          "refresh_token": null,
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 1797614254.949352
+        },
+        "params": {
+          "top": 2,
+          "filter": "activityDisplayName eq 'Add user'",
+          "getAllRecords": true
+        },
+        "variant": "paged",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#auditLogs/directoryAudits",
+          "value": [
+            {
+              "id": "Directory_38721040-b1a4-5c6a-bf24-dec45ba10ee8_X7FAP_214752389",
+              "category": "UserManagement",
+              "correlationId": "38721040-b1a4-5c6a-bf24-dec45ba10ee8",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T16:14:48.7694451Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "ebd109d9-f8ee-5207-a298-6ee1dc6d7ece",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-12b51e0c@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"mockpack del 8c48dd\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"mockpack-del-8c48dd\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T16:14:48Z\"]"
+                    },
+                    {
+                      "displayName": "person-fce80c9b",
+                      "oldValue": "[]",
+                      "newValue": "[\"US\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-12b51e0c@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UsageLocation, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.34.2"
+                }
+              ]
+            },
+            {
+              "id": "Directory_f90ed4b7-d11b-5f6f-999f-778701ab35e9_MD0FC_99334313",
+              "category": "UserManagement",
+              "correlationId": "f90ed4b7-d11b-5f6f-999f-778701ab35e9",
+              "result": "failure",
+              "resultReason": "Microsoft.Online.Workflows.ObjectAlreadyExistsException",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T16:03:51.3227807Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "3521e944-5ae5-543c-a538-31a9c3b6fd39",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-0e3e4a94@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-da385bd5",
+                      "oldValue": null,
+                      "newValue": "\"Microsoft.Online.Workflows.ObjectAlreadyExistsException\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.34.2"
+                }
+              ]
+            },
+            {
+              "id": "Directory_9cd0dfe8-e062-5ad0-86de-19a839dab281_JYC61_95431068",
+              "category": "UserManagement",
+              "correlationId": "9cd0dfe8-e062-5ad0-86de-19a839dab281",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T16:03:49.678306Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "97da026e-c324-5dc8-80ce-8e10ef7487ed",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-219a2b84@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"mockpack created\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"mockpack-created\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T16:03:49Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-219a2b84@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.34.2"
+                }
+              ]
+            },
+            {
+              "id": "Directory_435bb0f3-9cc0-5477-8a3c-7244456c8292_UYDBR_79025290",
+              "category": "UserManagement",
+              "correlationId": "435bb0f3-9cc0-5477-8a3c-7244456c8292",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T16:01:45.8614054Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "280f7c1c-a12d-5b09-8e9d-144f5a8dbd7f",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-ec6173e4@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"mockpack del a40a25\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"mockpack-del-a40a25\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T16:01:45Z\"]"
+                    },
+                    {
+                      "displayName": "person-fce80c9b",
+                      "oldValue": "[]",
+                      "newValue": "[\"US\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-ec6173e4@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UsageLocation, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.34.2"
+                }
+              ]
+            },
+            {
+              "id": "Directory_5d138297-1aea-5629-8815-31f902579f21_VMYOU_115881797",
+              "category": "UserManagement",
+              "correlationId": "5d138297-1aea-5629-8815-31f902579f21",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T15:59:41.8346283Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "2d3bac3f-442b-50e9-8100-809763d8cdde",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-0e3e4a94@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"mockpack teams 39a44c\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"mockpack-teams-39a44c\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T15:59:41Z\"]"
+                    },
+                    {
+                      "displayName": "person-fce80c9b",
+                      "oldValue": "[]",
+                      "newValue": "[\"US\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-0e3e4a94@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UsageLocation, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.34.2"
+                }
+              ]
+            },
+            {
+              "id": "Directory_b84c4fea-d81d-51ed-b5cd-5dcb39b5c389_JYC61_94285637",
+              "category": "UserManagement",
+              "correlationId": "b84c4fea-d81d-51ed-b5cd-5dcb39b5c389",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T15:46:26.5094805Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "IDbd1caf6afdf040",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-78bf5504@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"mockpack scratch b5839e\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"mockpack-scratch-b5839e\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T15:46:26Z\"]"
+                    },
+                    {
+                      "displayName": "person-fce80c9b",
+                      "oldValue": "[]",
+                      "newValue": "[\"US\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-78bf5504@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UsageLocation, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.34.2"
+                }
+              ]
+            },
+            {
+              "id": "Directory_54a35560-3b7e-5ce9-a660-71ccdf24546d_EEU5X_298890388",
+              "category": "UserManagement",
+              "correlationId": "54a35560-3b7e-5ce9-a660-71ccdf24546d",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T00:08:35.4404533Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "e1c3047c-b715-5440-a01b-b683bef557db",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-82014175@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"soarshelf risk test 9c21d4\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"soarshelf-risk-9c21d4\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T00:08:35Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-82014175@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_5bd9ef45-2d05-55be-ab9c-a4790845d5a1_FWRM2_451745469",
+              "category": "UserManagement",
+              "correlationId": "5bd9ef45-2d05-55be-ab9c-a4790845d5a1",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T00:06:07.8993113Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "ccb49a7d-b50d-5097-aa19-16e838d5bab6",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-d24bbd51@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"soarshelf risk test f3b0fc\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"soarshelf-risk-f3b0fc\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T00:06:07Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-d24bbd51@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_66b34426-3869-57d2-b3de-8399443fdd0c_CVQHL_190227092",
+              "category": "UserManagement",
+              "correlationId": "66b34426-3869-57d2-b3de-8399443fdd0c",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T16:47:45.6820522Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "e04f4b09-0d16-5616-83ed-abb9664732b5",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-6fb29781@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"SOC Scratch No Manager\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"soc-scratch-nomgr\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T16:47:45Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-6fb29781@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_89ccd0b8-7a9f-51b0-b5ab-8b93501ace7a_10CUH_469292621",
+              "category": "UserManagement",
+              "correlationId": "89ccd0b8-7a9f-51b0-b5ab-8b93501ace7a",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T16:45:18.389227Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "73338f3f-68a7-55e9-9996-2b3ce721dfdb",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-56ef3347@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"SOC Scratch No Manager\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"soc-scratch-nomgr\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T16:45:18Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-56ef3347@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_66b8ffe3-a156-5a3d-bba4-525df9f4bac4_1AN4J_253640542",
+              "category": "UserManagement",
+              "correlationId": "66b8ffe3-a156-5a3d-bba4-525df9f4bac4",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T16:42:20.694644Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "f62d4542-9f9d-5919-aa02-0b34d28009c3",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-8bd34954@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"SOC Scratch No Manager\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"soc-scratch-nomgr\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T16:42:20Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-8bd34954@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_1127933b-e45e-5293-b7e4-db8f05990b5c_7O1LS_394361891",
+              "category": "UserManagement",
+              "correlationId": "1127933b-e45e-5293-b7e4-db8f05990b5c",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T16:39:58.7238256Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "ab37902e-6efd-5015-8424-843f623dbb6d",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-557ff189@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"SOC Scratch No Manager\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"soc-scratch-nomgr\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T16:39:58Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-557ff189@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_35fee091-9a8b-5d70-a1b9-1a12376b4f02_Q3RIZ_282631741",
+              "category": "UserManagement",
+              "correlationId": "35fee091-9a8b-5d70-a1b9-1a12376b4f02",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T22:44:35.1774388Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "91ce279c-2eb9-54d3-8c8e-d594550ba812",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-c409ddf3@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"Scratch Risk 60f721\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"scratchrisk60f721\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T22:44:35Z\"]"
+                    },
+                    {
+                      "displayName": "person-fce80c9b",
+                      "oldValue": "[]",
+                      "newValue": "[\"US\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-c409ddf3@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UsageLocation, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_71902d58-8449-5141-b6c9-baf08f080936_OXRHV_401616754",
+              "category": "UserManagement",
+              "correlationId": "71902d58-8449-5141-b6c9-baf08f080936",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T22:43:35.0191918Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "dbfc19b9-ef9e-5e39-a417-4865e550f414",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-2a665bd0@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"Scratch No Manager 1bb8dc\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"scratchnomgr1bb8dc\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T22:43:34Z\"]"
+                    },
+                    {
+                      "displayName": "person-fce80c9b",
+                      "oldValue": "[]",
+                      "newValue": "[\"US\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-2a665bd0@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UsageLocation, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_1d3250cd-3561-51ae-985c-976e8ffc1607_UTUW9_72062423",
+              "category": "UserManagement",
+              "correlationId": "1d3250cd-3561-51ae-985c-976e8ffc1607",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T19:30:31.2550593Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "32f0f1fd-5c01-5643-bd55-29c017569748",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-ed6b8cd0@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"SOC Scratch Teams b02321\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"soc-scratch-teams-b02321\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T19:30:31Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-ed6b8cd0@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_dab76b37-a351-5afb-a680-19fe2dea2448_10CUH_394806137",
+              "category": "UserManagement",
+              "correlationId": "dab76b37-a351-5afb-a680-19fe2dea2448",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T19:26:28.5355917Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "27bcb861-7800-5d74-8e1b-3b42f39b63f2",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-2c07064e@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"SOC Scratch Teams 02d046\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"soc-scratch-teams-02d046\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T19:26:28Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-2c07064e@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_2c0f473b-6fb5-50a0-bea5-d364fcb8acf2_HF9E1_203744891",
+              "category": "UserManagement",
+              "correlationId": "2c0f473b-6fb5-50a0-bea5-d364fcb8acf2",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T19:26:07.4096236Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "0bf6725e-89b9-5d33-9278-62b42bf6ca0c",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-44624fb9@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"fsr-probe-ea558ecc\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"fsr-probe-ea558ecc\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T19:26:07Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-44624fb9@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_2b93561c-39b8-5498-bde0-29144f748f23_J47O8_192348880",
+              "category": "UserManagement",
+              "correlationId": "2b93561c-39b8-5498-bde0-29144f748f23",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T19:23:59.2290296Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "2d472ef6-41ae-5289-b367-2696b814fe04",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-c372715a@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"fsr-probe-b186398a\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"fsr-probe-b186398a\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T19:23:59Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-c372715a@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_a1d1d486-cc11-567a-9a08-a351fd96a6a4_5K0HV_166653590",
+              "category": "UserManagement",
+              "correlationId": "a1d1d486-cc11-567a-9a08-a351fd96a6a4",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T19:20:32.819558Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "c3317e85-4399-5c4e-8ad6-ac2b38e308a8",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-3afed3de@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"mailbox-example-5\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"mailbox-example-5\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T19:20:32Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-3afed3de@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_75b5ef36-207d-5fcd-9aed-0803bcba3cc6_VCJR1_210240486",
+              "category": "UserManagement",
+              "correlationId": "75b5ef36-207d-5fcd-9aed-0803bcba3cc6",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T19:19:29.9092721Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "ea48135c-f35c-566e-b43a-e0a30bc90ed8",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-32c30502@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"fsr-probe-c0db14f7\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"fsr-probe-c0db14f7\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T19:19:29Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-32c30502@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_96e605fb-5f71-507f-ba58-f10c304b738d_Q3RIZ_276618987",
+              "category": "UserManagement",
+              "correlationId": "96e605fb-5f71-507f-ba58-f10c304b738d",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T19:18:12.1800522Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "fc0c5c28-6085-5553-8f95-1078fd6e3613",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-ea9d6fc5@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"SOC Scratch Teams a1b66e\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"soc-scratch-teams-a1b66e\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T19:18:12Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-ea9d6fc5@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_77952987-5393-5731-b823-05909f940617_JOC8K_136371789",
+              "category": "UserManagement",
+              "correlationId": "77952987-5393-5731-b823-05909f940617",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T19:17:19.4924322Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "61a46ee5-bda6-5a01-a7b1-0f8d71e17d31",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-d9a04a1f@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"mailbox-example-4\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"mailbox-example-4\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T19:17:19Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-d9a04a1f@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_3a81d399-427a-5a95-a21e-c129a8d11dac_5K0HV_166563500",
+              "category": "UserManagement",
+              "correlationId": "3a81d399-427a-5a95-a21e-c129a8d11dac",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T19:17:08.0911194Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "665242f2-819b-53c7-99d9-8b15082399d2",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-67f829ef@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"person-example-1\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"mailbox-example-1\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T19:17:07Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-67f829ef@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_e2c06492-34ac-552a-ad6b-435889b8126c_UTUW9_71613778",
+              "category": "UserManagement",
+              "correlationId": "e2c06492-34ac-552a-ad6b-435889b8126c",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T19:15:22.8968906Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "aea0ecc2-1277-5246-8cac-fd606f205043",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-cedd4633@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"fsr-probe-897d5609\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"fsr-probe-897d5609\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T19:15:22Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-cedd4633@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_bbab8856-c565-556f-82ae-65d06a21eb36_VOFE7_195465107",
+              "category": "UserManagement",
+              "correlationId": "bbab8856-c565-556f-82ae-65d06a21eb36",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T17:15:05.2513423Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "2c7b5133-f1a7-5c1b-b920-59b0fd3f048b",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-6f32ba51@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"SOC Scratch User f918\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"soc-scratch-user-f918\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T17:15:05Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-6f32ba51@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_944ad19b-4b2f-50d8-92b5-2e2552378be1_AV0ZU_274880915",
+              "category": "UserManagement",
+              "correlationId": "944ad19b-4b2f-50d8-92b5-2e2552378be1",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T17:13:25.1421513Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "117eeed7-dc82-5711-bb5f-545012087d4f",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-ef8eb419@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"person-example-2\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"mailbox-example-2\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T17:13:25Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-ef8eb419@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            },
+            {
+              "id": "Directory_48e9097c-809a-5dcb-9842-c9be33cf4191_AV0ZU_274854936",
+              "category": "UserManagement",
+              "correlationId": "48e9097c-809a-5dcb-9842-c9be33cf4191",
+              "result": "success",
+              "resultReason": "",
+              "activityDisplayName": "person-47437729",
+              "activityDateTime": "1970-01-01T17:12:34.0783447Z",
+              "loggedByService": "Core Directory",
+              "operationType": "Add",
+              "initiatedBy": {
+                "user": null,
+                "app": {
+                  "appId": null,
+                  "displayName": "person-47768dee",
+                  "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+                  "servicePrincipalName": null
+                }
+              },
+              "targetResources": [
+                {
+                  "id": "c8980346-58bb-51a1-b2b7-b7ada53bc8c6",
+                  "displayName": null,
+                  "type": "User",
+                  "userPrincipalName": "user-20777805@example.com",
+                  "groupType": null,
+                  "modifiedProperties": [
+                    {
+                      "displayName": "person-e44506d8",
+                      "oldValue": "[]",
+                      "newValue": "[true]"
+                    },
+                    {
+                      "displayName": "person-cbc4e410",
+                      "oldValue": "[]",
+                      "newValue": "[\"person-example-3\"]"
+                    },
+                    {
+                      "displayName": "person-8dee4684",
+                      "oldValue": "[]",
+                      "newValue": "[\"mailbox-example-3\"]"
+                    },
+                    {
+                      "displayName": "person-8bbda1d5",
+                      "oldValue": "[]",
+                      "newValue": "[\"1970-01-01T17:12:33Z\"]"
+                    },
+                    {
+                      "displayName": "person-c98ceafc",
+                      "oldValue": "[]",
+                      "newValue": "[\"user-20777805@example.com\"]"
+                    },
+                    {
+                      "displayName": "person-930dc1d0",
+                      "oldValue": "[]",
+                      "newValue": "[\"Member\"]"
+                    },
+                    {
+                      "displayName": "person-75802535",
+                      "oldValue": null,
+                      "newValue": "\"AccountEnabled, DisplayName, MailNickname, StsRefreshTokensValidFrom, UserPrincipalName, UserType\""
+                    }
+                  ]
+                }
+              ],
+              "additionalDetails": [
+                {
+                  "key": "User-Agent",
+                  "value": "python-requests/2.33.1"
+                }
+              ]
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_directory_audits--ok-paged",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

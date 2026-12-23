@@ -1,0 +1,53 @@
+{
+  "name": "block_new_ips ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identity/conditionalAccess/namedLocations/ID2c7f8489f1f219"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "5edf7990-7183-58d1-bcd4-2d1b9d46f12c",
+      "client-request-id": "5edf7990-7183-58d1-bcd4-2d1b9d46f12c",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/namedLocations/$entity",
+      "@odata.type": "#microsoft.graph.ipNamedLocation",
+      "id": "ID2c7f8489f1f219",
+      "displayName": "person-73db81a4",
+      "modifiedDateTime": "1970-01-01T16:11:25.9282711Z",
+      "createdDateTime": "1970-01-01T15:46:27.5196155Z",
+      "deletedDateTime": null,
+      "isTrusted": false,
+      "ipRanges": [
+        {
+          "@odata.type": "#microsoft.graph.iPv4CidrRange",
+          "cidrAddress": "198.51.100.192/24"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "block_new_ips",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "block_new_ips--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

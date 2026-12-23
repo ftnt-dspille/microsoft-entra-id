@@ -1,0 +1,36 @@
+{
+  "name": "confirm_risky_user_safe ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/identityProtection/riskyUsers/confirmSafe"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "fbe8cf7e-9da1-5dc4-a5b7-d9c13674e826",
+      "client-request-id": "fbe8cf7e-9da1-5dc4-a5b7-d9c13674e826"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "confirm_risky_user_safe",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"userIds\":[\"IDbd1caf6afdf040\"]}"
+      }
+    }
+  },
+  "scenarioName": "confirm_risky_user_safe--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

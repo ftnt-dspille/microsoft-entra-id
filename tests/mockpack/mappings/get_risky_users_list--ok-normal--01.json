@@ -1,0 +1,126 @@
+{
+  "name": "get_risky_users_list ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identityProtection/riskyUsers",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "10"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "ee34293c-f355-5f39-8067-d614af3b7442",
+      "client-request-id": "ee34293c-f355-5f39-8067-d614af3b7442",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskyUsers",
+      "value": [
+        {
+          "id": "IDd0a648f4d169aa",
+          "isDeleted": false,
+          "isProcessing": false,
+          "riskLevel": "none",
+          "riskState": "confirmedSafe",
+          "riskDetail": "adminConfirmedAccountSafe",
+          "riskLastUpdatedDateTime": "1970-01-01T02:29:34.9870202Z",
+          "userDisplayName": "person-4f5d6e0a",
+          "userPrincipalName": "user-5c23d7ce@example.com"
+        },
+        {
+          "id": "c2e38e04-a2ff-574a-a66e-5e562c002d27",
+          "isDeleted": false,
+          "isProcessing": false,
+          "riskLevel": "none",
+          "riskState": "confirmedSafe",
+          "riskDetail": "adminConfirmedAccountSafe",
+          "riskLastUpdatedDateTime": "1970-01-01T21:38:02.7913977Z",
+          "userDisplayName": "person-b960d667",
+          "userPrincipalName": "user-b67fd928@example.com"
+        },
+        {
+          "id": "dfbfe69d-f957-5d1e-8f33-93bfa4bb8dd1",
+          "isDeleted": false,
+          "isProcessing": false,
+          "riskLevel": "low",
+          "riskState": "atRisk",
+          "riskDetail": "none",
+          "riskLastUpdatedDateTime": "1970-01-01T09:31:29.1124288Z",
+          "userDisplayName": "person-fd94b17b",
+          "userPrincipalName": "user-555fe1b4@example.com"
+        },
+        {
+          "id": "IDbd1caf6afdf040",
+          "isDeleted": false,
+          "isProcessing": false,
+          "riskLevel": "none",
+          "riskState": "confirmedSafe",
+          "riskDetail": "adminConfirmedAccountSafe",
+          "riskLastUpdatedDateTime": "1970-01-01T16:10:59.2058681Z",
+          "userDisplayName": "person-85c7f16b",
+          "userPrincipalName": "user-78bf5504@example.com"
+        },
+        {
+          "id": "84e970fd-a27c-5e0c-a765-5ae9e960e585",
+          "isDeleted": false,
+          "isProcessing": false,
+          "riskLevel": "none",
+          "riskState": "confirmedSafe",
+          "riskDetail": "adminConfirmedAccountSafe",
+          "riskLastUpdatedDateTime": "1970-01-01T19:51:16.6807007Z",
+          "userDisplayName": "person-3edb00f2",
+          "userPrincipalName": "user-7f25c60d@example.com"
+        },
+        {
+          "id": "ccb49a7d-b50d-5097-aa19-16e838d5bab6",
+          "isDeleted": true,
+          "isProcessing": false,
+          "riskLevel": "high",
+          "riskState": "confirmedCompromised",
+          "riskDetail": "adminConfirmedUserCompromised",
+          "riskLastUpdatedDateTime": "1970-01-01T00:08:53.8627192Z",
+          "userDisplayName": null,
+          "userPrincipalName": null
+        },
+        {
+          "id": "e1c3047c-b715-5440-a01b-b683bef557db",
+          "isDeleted": false,
+          "isProcessing": false,
+          "riskLevel": "high",
+          "riskState": "confirmedCompromised",
+          "riskDetail": "adminConfirmedUserCompromised",
+          "riskLastUpdatedDateTime": "1970-01-01T00:13:38.0570146Z",
+          "userDisplayName": null,
+          "userPrincipalName": null
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_risky_users_list",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "10"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_risky_users_list--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

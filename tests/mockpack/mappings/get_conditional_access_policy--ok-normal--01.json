@@ -1,0 +1,93 @@
+{
+ "name": "get_conditional_access_policy ok-normal step 1",
+ "priority": 5,
+ "request": {
+  "method": "GET",
+  "urlPath": "/v1.0/identity/conditionalAccess/policies/ID064b01623611be"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+   "request-id": "339850f2-a570-5d7f-87e8-09ee86851d9f",
+   "client-request-id": "339850f2-a570-5d7f-87e8-09ee86851d9f",
+   "odata-version": "4.0"
+  },
+  "jsonBody": {
+   "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/policies/$entity",
+   "id": "ID064b01623611be",
+   "templateId": null,
+   "displayName": "person-8321cf11",
+   "createdDateTime": "1970-01-01T15:46:29.4045127Z",
+   "modifiedDateTime": null,
+   "state": "enabledForReportingButNotEnforced",
+   "deletedDateTime": null,
+   "sessionControls": null,
+   "conditions": {
+    "userRiskLevels": [],
+    "signInRiskLevels": [],
+    "clientAppTypes": [
+     "all"
+    ],
+    "servicePrincipalRiskLevels": [],
+    "insiderRiskLevels": null,
+    "platforms": null,
+    "locations": null,
+    "devices": null,
+    "clientApplications": null,
+    "authenticationFlows": null,
+    "applications": {
+     "includeApplications": [
+      "All"
+     ],
+     "excludeApplications": [],
+     "includeUserActions": [],
+     "includeAuthenticationContextClassReferences": [],
+     "applicationFilter": null
+    },
+    "users": {
+     "includeUsers": [
+      "IDbd1caf6afdf040"
+     ],
+     "excludeUsers": [],
+     "includeGroups": [],
+     "excludeGroups": [],
+     "includeRoles": [],
+     "excludeRoles": [],
+     "includeGuestsOrExternalUsers": null,
+     "excludeGuestsOrExternalUsers": null
+    }
+   },
+   "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
+     "mfa"
+    ],
+    "customAuthenticationFactors": [],
+    "termsOfUse": [],
+    "authenticationStrength": null,
+    "authenticationStrength@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/policies('ID064b01623611be')/grantControls/authenticationStrength/$entity"
+   }
+  }
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "get_conditional_access_policy",
+   "case": "ok-normal",
+   "step": 1,
+   "kind": "success",
+   "provenance": "recorded",
+   "auth": true,
+   "exchange": {
+    "query": {},
+    "request_headers": {
+     "accept": "application/json"
+    },
+    "request_body": null
+   }
+  }
+ },
+ "scenarioName": "get_conditional_access_policy--ok-normal",
+ "requiredScenarioState": "step-1",
+ "newScenarioState": "step-2"
+}

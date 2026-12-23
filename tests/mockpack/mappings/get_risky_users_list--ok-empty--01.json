@@ -1,0 +1,75 @@
+{
+  "name": "get_risky_users_list ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identityProtection/riskyUsers",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "10"
+      },
+      "$filter": {
+        "equalTo": "riskLevel eq 'high'"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "2fdc5a20-0bec-5b03-a559-9add90e146f2",
+      "client-request-id": "2fdc5a20-0bec-5b03-a559-9add90e146f2",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskyUsers",
+      "value": [
+        {
+          "id": "ccb49a7d-b50d-5097-aa19-16e838d5bab6",
+          "isDeleted": true,
+          "isProcessing": false,
+          "riskLevel": "high",
+          "riskState": "confirmedCompromised",
+          "riskDetail": "adminConfirmedUserCompromised",
+          "riskLastUpdatedDateTime": "1970-01-01T00:08:53.8627192Z",
+          "userDisplayName": null,
+          "userPrincipalName": null
+        },
+        {
+          "id": "e1c3047c-b715-5440-a01b-b683bef557db",
+          "isDeleted": false,
+          "isProcessing": false,
+          "riskLevel": "high",
+          "riskState": "confirmedCompromised",
+          "riskDetail": "adminConfirmedUserCompromised",
+          "riskLastUpdatedDateTime": "1970-01-01T00:13:38.0570146Z",
+          "userDisplayName": null,
+          "userPrincipalName": null
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_risky_users_list",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "10",
+          "$filter": "riskLevel eq 'high'"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_risky_users_list--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

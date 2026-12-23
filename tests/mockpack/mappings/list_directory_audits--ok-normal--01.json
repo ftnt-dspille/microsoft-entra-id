@@ -1,0 +1,231 @@
+{
+  "name": "list_directory_audits ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/auditLogs/directoryAudits",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "3"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "1db7e931-8dc5-5ab6-bb1a-7e6948b4dba2",
+      "client-request-id": "1db7e931-8dc5-5ab6-bb1a-7e6948b4dba2",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#auditLogs/directoryAudits",
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/auditLogs/directoryAudits?$top=3&$skiptoken=6c19ff78531996c2c23d70ac42001e10a3792cd10696aa402a411a896139deff_3",
+      "value": [
+        {
+          "id": "Directory_cb65106c-f233-543d-82e7-c08701ac56d2_MD0FC_100180226",
+          "category": "GroupManagement",
+          "correlationId": "cb65106c-f233-543d-82e7-c08701ac56d2",
+          "result": "success",
+          "resultReason": "",
+          "activityDisplayName": "person-b6fc4d50",
+          "activityDateTime": "1970-01-01T16:16:06.6751626Z",
+          "loggedByService": "Core Directory",
+          "operationType": "Update",
+          "initiatedBy": {
+            "user": null,
+            "app": {
+              "appId": null,
+              "displayName": "person-970b2470",
+              "servicePrincipalId": "51e5e061-1f4c-5a1f-9664-03c27807fc82",
+              "servicePrincipalName": null
+            }
+          },
+          "targetResources": [
+            {
+              "id": "4f1b4ac4-8821-562c-942c-6adbe1b868f5",
+              "displayName": "person-78efdafc",
+              "type": "Group",
+              "userPrincipalName": null,
+              "groupType": "unifiedGroups",
+              "modifiedProperties": [
+                {
+                  "displayName": "person-75802535",
+                  "oldValue": null,
+                  "newValue": "\"\""
+                },
+                {
+                  "displayName": "person-9eabb2d3",
+                  "oldValue": null,
+                  "newValue": "\"Unified\""
+                }
+              ]
+            }
+          ],
+          "additionalDetails": [
+            {
+              "key": "GroupType",
+              "value": "Unified"
+            }
+          ]
+        },
+        {
+          "id": "Directory_8cb69ff3-1438-525e-9905-70e126b5c546_WPXR2_156858971",
+          "category": "GroupManagement",
+          "correlationId": "8cb69ff3-1438-525e-9905-70e126b5c546",
+          "result": "success",
+          "resultReason": "",
+          "activityDisplayName": "person-5f79a203",
+          "activityDateTime": "1970-01-01T16:14:49.7441366Z",
+          "loggedByService": "Core Directory",
+          "operationType": "Add",
+          "initiatedBy": {
+            "user": null,
+            "app": {
+              "appId": null,
+              "displayName": "person-47768dee",
+              "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+              "servicePrincipalName": null
+            }
+          },
+          "targetResources": [
+            {
+              "id": "f92309f6-ad7a-5073-9921-dd790bdd0d87",
+              "displayName": "person-ad3fbda7",
+              "type": "Group",
+              "userPrincipalName": null,
+              "groupType": "unknownFutureValue",
+              "modifiedProperties": [
+                {
+                  "displayName": "person-cbc4e410",
+                  "oldValue": "[]",
+                  "newValue": "[\"mockpack grp-ops 8c48dd\"]"
+                },
+                {
+                  "displayName": "person-d7b1869e",
+                  "oldValue": "[]",
+                  "newValue": "[false]"
+                },
+                {
+                  "displayName": "person-8dee4684",
+                  "oldValue": "[]",
+                  "newValue": "[\"mockpack-grp-ops-8c48dd\"]"
+                },
+                {
+                  "displayName": "person-4112c065",
+                  "oldValue": "[]",
+                  "newValue": "[\"1970-01-01T16:14:49Z\"]"
+                },
+                {
+                  "displayName": "person-dd4fb69f",
+                  "oldValue": "[]",
+                  "newValue": "[true]"
+                },
+                {
+                  "displayName": "person-75802535",
+                  "oldValue": null,
+                  "newValue": "\"DisplayName, MailEnabled, MailNickname, RenewedDateTime, SecurityEnabled\""
+                }
+              ]
+            }
+          ],
+          "additionalDetails": [
+            {
+              "key": "User-Agent",
+              "value": "python-requests/2.34.2"
+            }
+          ]
+        },
+        {
+          "id": "Directory_18bde8db-e909-5afc-bd65-30e8e59f2415_WPXR2_156858571",
+          "category": "GroupManagement",
+          "correlationId": "18bde8db-e909-5afc-bd65-30e8e59f2415",
+          "result": "success",
+          "resultReason": "",
+          "activityDisplayName": "person-5f79a203",
+          "activityDateTime": "1970-01-01T16:14:49.2835371Z",
+          "loggedByService": "Core Directory",
+          "operationType": "Add",
+          "initiatedBy": {
+            "user": null,
+            "app": {
+              "appId": null,
+              "displayName": "person-47768dee",
+              "servicePrincipalId": "69385232-e214-511d-8b61-f8aaf18d10dc",
+              "servicePrincipalName": null
+            }
+          },
+          "targetResources": [
+            {
+              "id": "d18b42c7-f934-5128-8a57-d62099178e72",
+              "displayName": "person-c65df052",
+              "type": "Group",
+              "userPrincipalName": null,
+              "groupType": "unknownFutureValue",
+              "modifiedProperties": [
+                {
+                  "displayName": "person-cbc4e410",
+                  "oldValue": "[]",
+                  "newValue": "[\"mockpack grp-del 8c48dd\"]"
+                },
+                {
+                  "displayName": "person-d7b1869e",
+                  "oldValue": "[]",
+                  "newValue": "[false]"
+                },
+                {
+                  "displayName": "person-8dee4684",
+                  "oldValue": "[]",
+                  "newValue": "[\"mockpack-grp-del-8c48dd\"]"
+                },
+                {
+                  "displayName": "person-4112c065",
+                  "oldValue": "[]",
+                  "newValue": "[\"1970-01-01T16:14:49Z\"]"
+                },
+                {
+                  "displayName": "person-dd4fb69f",
+                  "oldValue": "[]",
+                  "newValue": "[true]"
+                },
+                {
+                  "displayName": "person-75802535",
+                  "oldValue": null,
+                  "newValue": "\"DisplayName, MailEnabled, MailNickname, RenewedDateTime, SecurityEnabled\""
+                }
+              ]
+            }
+          ],
+          "additionalDetails": [
+            {
+              "key": "User-Agent",
+              "value": "python-requests/2.34.2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_directory_audits",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "3"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_directory_audits--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

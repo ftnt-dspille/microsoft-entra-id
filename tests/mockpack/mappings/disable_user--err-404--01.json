@@ -1,0 +1,48 @@
+{
+  "name": "disable_user err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/users/507a05db-6466-5486-bcbe-5151ab900e1a"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "6eb39a51-0306-58f2-a4e4-5b4d19fbdb70",
+      "client-request-id": "6eb39a51-0306-58f2-a4e4-5b4d19fbdb70"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Request_ResourceNotFound",
+        "message": "Resource '507a05db-6466-5486-bcbe-5151ab900e1a' does not exist or one of its queried reference-property objects are not present.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "6eb39a51-0306-58f2-a4e4-5b4d19fbdb70",
+          "client-request-id": "6eb39a51-0306-58f2-a4e4-5b4d19fbdb70"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "disable_user",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"accountEnabled\":false}"
+      }
+    }
+  },
+  "scenarioName": "disable_user--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

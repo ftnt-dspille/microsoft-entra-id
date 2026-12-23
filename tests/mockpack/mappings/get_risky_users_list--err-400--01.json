@@ -1,0 +1,58 @@
+{
+  "name": "get_risky_users_list err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identityProtection/riskyUsers",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "10"
+      },
+      "$filter": {
+        "equalTo": "notAProperty eq 'x'"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "101cf028-d0aa-5f0f-955b-f08ff0c01f31",
+      "client-request-id": "101cf028-d0aa-5f0f-955b-f08ff0c01f31"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "BadRequest",
+        "message": "Invalid filter clause: Could not find a property named 'notAProperty' on type 'microsoft.graph.riskyUser'.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "101cf028-d0aa-5f0f-955b-f08ff0c01f31",
+          "client-request-id": "101cf028-d0aa-5f0f-955b-f08ff0c01f31"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_risky_users_list",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "10",
+          "$filter": "notAProperty eq 'x'"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_risky_users_list--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

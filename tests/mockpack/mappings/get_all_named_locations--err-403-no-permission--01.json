@@ -1,0 +1,59 @@
+{
+  "name": "get_all_named_locations err-403-no-permission step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identity/conditionalAccess/namedLocations",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "5"
+      },
+      "$count": {
+        "equalTo": "true"
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "5cc103ee-f7b3-5617-82b1-aa839a72a0fc",
+      "client-request-id": "5cc103ee-f7b3-5617-82b1-aa839a72a0fc"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "AccessDenied",
+        "message": "You cannot perform the requested operation, required scopes are missing in the token.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "5cc103ee-f7b3-5617-82b1-aa839a72a0fc",
+          "client-request-id": "5cc103ee-f7b3-5617-82b1-aa839a72a0fc"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_all_named_locations",
+      "case": "err-403-no-permission",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "5",
+          "$count": "true"
+        },
+        "request_headers": {
+          "accept": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_all_named_locations--err-403-no-permission",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

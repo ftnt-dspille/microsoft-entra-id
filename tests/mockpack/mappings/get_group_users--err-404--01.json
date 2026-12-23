@@ -1,0 +1,54 @@
+{
+  "name": "get_group_users err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups/507a05db-6466-5486-bcbe-5151ab900e1a/members",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "5"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "510e4357-15bb-5895-86aa-fb2a61284057",
+      "client-request-id": "510e4357-15bb-5895-86aa-fb2a61284057"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Request_ResourceNotFound",
+        "message": "Resource '507a05db-6466-5486-bcbe-5151ab900e1a' does not exist or one of its queried reference-property objects are not present.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "510e4357-15bb-5895-86aa-fb2a61284057",
+          "client-request-id": "510e4357-15bb-5895-86aa-fb2a61284057"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_group_users",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "5"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_group_users--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,201 @@
+{
+  "name": "list_group_choices ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,displayName"
+      },
+      "$top": {
+        "equalTo": "100"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "0b034a97-4b00-525f-b2f8-886d5e1d77ee",
+      "client-request-id": "0b034a97-4b00-525f-b2f8-886d5e1d77ee",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#groups(id,displayName)",
+      "value": [
+        {
+          "id": "735b2e0b-2eb3-5088-97ee-0257ce57cae4",
+          "displayName": "person-1ae6bc56"
+        },
+        {
+          "id": "052797b6-cdb2-5691-9349-1820d0ad454a",
+          "displayName": "person-246c5758"
+        },
+        {
+          "id": "badab51f-334c-5c03-9e21-93cd9fbf1b6f",
+          "displayName": "person-eed8a924"
+        },
+        {
+          "id": "d18b42c7-f934-5128-8a57-d62099178e72",
+          "displayName": "person-c65df052"
+        },
+        {
+          "id": "IDeb251b7175198e",
+          "displayName": "person-2b6d9cef"
+        },
+        {
+          "id": "6492b747-42a0-5ae6-9369-c5504d8c7f93",
+          "displayName": "person-42582d1a"
+        },
+        {
+          "id": "7d7c236f-f32f-55fa-968e-1cacc8675088",
+          "displayName": "person-46210f93"
+        },
+        {
+          "id": "12e37fc2-59e3-5c1d-bf7a-fff96cce2be6",
+          "displayName": "person-93b9dbeb"
+        },
+        {
+          "id": "42e8eeed-cdb9-5c51-92ca-2514c06dc94e",
+          "displayName": "person-7b9b9289"
+        },
+        {
+          "id": "faa7b913-618f-5924-b96f-2941e5d36e3b",
+          "displayName": "person-b08d1764"
+        },
+        {
+          "id": "e406425a-3ab7-566e-9ddb-8292c50be458",
+          "displayName": "person-eb5747bc"
+        },
+        {
+          "id": "38b62b3c-48b2-5405-bcad-5b3700efbaab",
+          "displayName": "person-a732729f"
+        },
+        {
+          "id": "194e8b6c-31d5-54fe-b7d8-ae1a137cd7fd",
+          "displayName": "person-436daf2a"
+        },
+        {
+          "id": "5922bde3-d2c7-5dd7-b917-d45ee11640e8",
+          "displayName": "person-df03d7b9"
+        },
+        {
+          "id": "cb1b749e-8c27-58bb-890e-96d7ef9f5b3a",
+          "displayName": "person-f5b11941"
+        },
+        {
+          "id": "9757ce4d-bd32-53c9-8fb9-3f3dce82afd7",
+          "displayName": "person-44e286af"
+        },
+        {
+          "id": "390e9dba-81a8-5062-a078-8a040d113aa7",
+          "displayName": "person-015aa5a3"
+        },
+        {
+          "id": "58da0a7c-25da-57fe-b02b-7dfb3c5f42f9",
+          "displayName": "person-47998ba8"
+        },
+        {
+          "id": "4705e0be-38cb-528d-aa16-11aed5f14eb5",
+          "displayName": "person-68633248"
+        },
+        {
+          "id": "707636e6-e1c5-538a-b49d-fc70505f194e",
+          "displayName": "person-1cb19dd5"
+        },
+        {
+          "id": "4f1b4ac4-8821-562c-942c-6adbe1b868f5",
+          "displayName": "person-78efdafc"
+        },
+        {
+          "id": "7e2eaeba-cc7d-5dbe-a5e6-3759c5641690",
+          "displayName": "person-c7c1e470"
+        },
+        {
+          "id": "456b7b87-a8c9-5d38-a97f-305d4ec05d44",
+          "displayName": "person-922f504b"
+        },
+        {
+          "id": "43c627b7-a63e-5d39-b7e2-e782ee5a02de",
+          "displayName": "person-ecf0b3c9"
+        },
+        {
+          "id": "6773cca9-86b4-530f-b54f-9ac3c9b8ae19",
+          "displayName": "person-bfe5e406"
+        },
+        {
+          "id": "f92309f6-ad7a-5073-9921-dd790bdd0d87",
+          "displayName": "person-ad3fbda7"
+        },
+        {
+          "id": "e139d867-c1fe-5ede-bc3a-55d398fc2821",
+          "displayName": "person-2a35cb54"
+        },
+        {
+          "id": "0f4f5397-75dd-53ed-98b3-8755423162d1",
+          "displayName": "person-d66364ad"
+        },
+        {
+          "id": "59c5b912-7ada-53e8-987d-5770b214c2b0",
+          "displayName": "person-5e10ca05"
+        },
+        {
+          "id": "7d3601fb-6a0b-5dc2-a2da-1c75bd89e46c",
+          "displayName": "person-631cfefd"
+        },
+        {
+          "id": "e61c3f41-d21e-57f2-acb1-b0648e2d6833",
+          "displayName": "person-6e8e46d0"
+        },
+        {
+          "id": "5f34fdd3-e7fa-55ed-9536-a8b1a3532ec5",
+          "displayName": "person-99b63faf"
+        },
+        {
+          "id": "abffbb49-082d-59ed-acc2-217de4c19802",
+          "displayName": "person-ac08baba"
+        },
+        {
+          "id": "d5a7b191-d3c5-5257-b357-9d996f2a073c",
+          "displayName": "person-cd3f5943"
+        },
+        {
+          "id": "3d0c0116-6884-570a-bfc0-384d7658a4ee",
+          "displayName": "person-ead73244"
+        },
+        {
+          "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40",
+          "displayName": "person-c035a43c"
+        },
+        {
+          "id": "af699fa0-ef1c-5a59-8f8f-216ad37f43c1",
+          "displayName": "person-d6ac97c3"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_group_choices",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,displayName",
+          "$top": "100"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_group_choices--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,57 @@
+{
+ "name": "list_conditional_access_policy_choices ok-normal step 1",
+ "priority": 5,
+ "request": {
+  "method": "GET",
+  "urlPath": "/v1.0/identity/conditionalAccess/policies",
+  "queryParameters": {
+   "$select": {
+    "equalTo": "id,displayName"
+   },
+   "$top": {
+    "equalTo": "100"
+   }
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+   "request-id": "122e32dd-a55c-514e-9caf-d9d381ca32ab",
+   "client-request-id": "122e32dd-a55c-514e-9caf-d9d381ca32ab",
+   "odata-version": "4.0"
+  },
+  "jsonBody": {
+   "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/policies(id,displayName)",
+   "value": [
+    {
+     "id": "ID064b01623611be",
+     "displayName": "person-8321cf11"
+    }
+   ]
+  }
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "list_conditional_access_policy_choices",
+   "case": "ok-normal",
+   "step": 1,
+   "kind": "success",
+   "provenance": "recorded",
+   "auth": true,
+   "exchange": {
+    "query": {
+     "$select": "id,displayName",
+     "$top": "100"
+    },
+    "request_headers": {
+     "accept": "application/json"
+    },
+    "request_body": null
+   }
+  }
+ },
+ "scenarioName": "list_conditional_access_policy_choices--ok-normal",
+ "requiredScenarioState": "step-1",
+ "newScenarioState": "step-2"
+}

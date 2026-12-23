@@ -1,0 +1,36 @@
+{
+  "name": "disable_user ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/users/IDbd1caf6afdf040"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "5089c282-8b8c-551e-8df7-b875cb64dba7",
+      "client-request-id": "5089c282-8b8c-551e-8df7-b875cb64dba7"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "disable_user",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"accountEnabled\":false}"
+      }
+    }
+  },
+  "scenarioName": "disable_user--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

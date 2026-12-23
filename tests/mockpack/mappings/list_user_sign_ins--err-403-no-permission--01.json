@@ -1,0 +1,58 @@
+{
+  "name": "list_user_sign_ins err-403-no-permission step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/auditLogs/signIns",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "user-0fb22b6c@example.com')"
+      },
+      "$top": {
+        "equalTo": "3"
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "253e1ae8-2c2b-5dc8-a2e4-158f9883557b",
+      "client-request-id": "253e1ae8-2c2b-5dc8-a2e4-158f9883557b"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Authentication_MSGraphPermissionMissing",
+        "message": "The principal does not have any one of the required Microsoft Graph permissions: AuditLog.Read.All to call this API. For more information about Microsoft Graph permissions, please visit https://learn.microsoft.com/graph/permissions-overview.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "253e1ae8-2c2b-5dc8-a2e4-158f9883557b",
+          "client-request-id": "253e1ae8-2c2b-5dc8-a2e4-158f9883557b"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_user_sign_ins",
+      "case": "err-403-no-permission",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "user-0fb22b6c@example.com')",
+          "$top": "3"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_user_sign_ins--err-403-no-permission",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

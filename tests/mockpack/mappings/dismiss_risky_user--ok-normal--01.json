@@ -1,0 +1,36 @@
+{
+  "name": "dismiss_risky_user ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/identityProtection/riskyUsers/dismiss"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "e5c22126-ddae-5878-be02-a96e5804f55d",
+      "client-request-id": "e5c22126-ddae-5878-be02-a96e5804f55d"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "dismiss_risky_user",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"userIds\":[\"IDbd1caf6afdf040\"]}"
+      }
+    }
+  },
+  "scenarioName": "dismiss_risky_user--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

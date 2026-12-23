@@ -1,0 +1,36 @@
+{
+  "name": "unblock_new_ips ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/identity/conditionalAccess/namedLocations/ID2c7f8489f1f219"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "25b556fe-bd9f-5f58-b3ad-a7299cd65f31",
+      "client-request-id": "25b556fe-bd9f-5f58-b3ad-a7299cd65f31"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "unblock_new_ips",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.type\":\"#microsoft.graph.ipNamedLocation\",\"ipRanges\":[{\"@odata.type\":\"#microsoft.graph.iPv4CidrRange\",\"cidrAddress\":\"198.51.100.192/24\"}]}"
+      }
+    }
+  },
+  "scenarioName": "unblock_new_ips--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "revoke_user_sessions ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/users/IDbd1caf6afdf040/revokeSignInSessions"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://graph.microsoft.com",
+      "request-id": "9cea2e91-05bd-507d-804f-17d7c6e25793",
+      "client-request-id": "9cea2e91-05bd-507d-804f-17d7c6e25793",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#Edm.Boolean",
+      "value": true
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "revoke_user_sessions",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "revoke_user_sessions--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

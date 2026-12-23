@@ -1,0 +1,52 @@
+{
+  "name": "get_groups ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "3"
+      },
+      "$filter": {
+        "equalTo": "displayName eq 'zzz-no-such-group-mockpack'"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "b87da2a3-3962-5d64-ad05-72289ba8be64",
+      "client-request-id": "b87da2a3-3962-5d64-ad05-72289ba8be64",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#groups",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_groups",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "3",
+          "$filter": "displayName eq 'zzz-no-such-group-mockpack'"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_groups--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

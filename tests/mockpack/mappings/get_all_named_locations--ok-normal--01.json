@@ -1,0 +1,134 @@
+{
+  "name": "get_all_named_locations ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identity/conditionalAccess/namedLocations",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "5"
+      },
+      "$count": {
+        "equalTo": "true"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "18c58c03-296b-503a-a6da-db0661255e30",
+      "client-request-id": "18c58c03-296b-503a-a6da-db0661255e30",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/namedLocations",
+      "@odata.count": 9,
+      "value": [
+        {
+          "@odata.type": "#microsoft.graph.ipNamedLocation",
+          "id": "1bb67571-b343-56ba-9343-9cc09329076a",
+          "displayName": "person-6220dd90",
+          "modifiedDateTime": "1970-01-01T19:30:52.0136527Z",
+          "createdDateTime": "1970-01-01T19:30:52.0136527Z",
+          "deletedDateTime": null,
+          "isTrusted": false,
+          "ipRanges": [
+            {
+              "@odata.type": "#microsoft.graph.iPv4CidrRange",
+              "cidrAddress": "198.51.100.165/24"
+            }
+          ]
+        },
+        {
+          "@odata.type": "#microsoft.graph.ipNamedLocation",
+          "id": "4a1a1dfd-20cb-5890-bcb3-8d4c43f76615",
+          "displayName": "person-de833526",
+          "modifiedDateTime": "1970-01-01T19:31:31.2111627Z",
+          "createdDateTime": "1970-01-01T19:31:31.2111627Z",
+          "deletedDateTime": null,
+          "isTrusted": false,
+          "ipRanges": [
+            {
+              "@odata.type": "#microsoft.graph.iPv4CidrRange",
+              "cidrAddress": "198.51.100.165/24"
+            }
+          ]
+        },
+        {
+          "@odata.type": "#microsoft.graph.ipNamedLocation",
+          "id": "7f0fe14b-3afe-5422-a946-e46e7577a9c6",
+          "displayName": "person-43b89e18",
+          "modifiedDateTime": "1970-01-01T15:54:56.7685727Z",
+          "createdDateTime": "1970-01-01T15:54:56.7685727Z",
+          "deletedDateTime": null,
+          "isTrusted": false,
+          "ipRanges": [
+            {
+              "@odata.type": "#microsoft.graph.iPv4CidrRange",
+              "cidrAddress": "198.51.100.192/24"
+            }
+          ]
+        },
+        {
+          "@odata.type": "#microsoft.graph.ipNamedLocation",
+          "id": "ab0443d7-8a96-51d5-a393-1ba7f0c7f7c7",
+          "displayName": "person-43b89e18",
+          "modifiedDateTime": "1970-01-01T15:55:26.0001326Z",
+          "createdDateTime": "1970-01-01T15:55:26.0001326Z",
+          "deletedDateTime": null,
+          "isTrusted": false,
+          "ipRanges": [
+            {
+              "@odata.type": "#microsoft.graph.iPv4CidrRange",
+              "cidrAddress": "198.51.100.192/24"
+            }
+          ]
+        },
+        {
+          "@odata.type": "#microsoft.graph.ipNamedLocation",
+          "id": "98471d14-1d49-5a30-b876-79036e156f96",
+          "displayName": "person-b1e5fe84",
+          "modifiedDateTime": "1970-01-01T00:04:19.1430591Z",
+          "createdDateTime": "1970-01-01T22:42:00.7256399Z",
+          "deletedDateTime": null,
+          "isTrusted": false,
+          "ipRanges": [
+            {
+              "@odata.type": "#microsoft.graph.iPv4CidrRange",
+              "cidrAddress": "198.51.100.235/24"
+            },
+            {
+              "@odata.type": "#microsoft.graph.iPv4CidrRange",
+              "cidrAddress": "198.51.100.219/32"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_all_named_locations",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "5",
+          "$count": "true"
+        },
+        "request_headers": {
+          "accept": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_all_named_locations--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

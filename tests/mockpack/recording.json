@@ -1,0 +1,1286 @@
+{
+  "_about": "Recording plan for mockpack record. Values written as $env:NAME come from a local env file at run time and are never stored. Every case is read-only unless it says writes.",
+  "connector_config": {
+    "auth_type": "Without a User - Application Permission",
+    "resource": "https://graph.microsoft.com",
+    "tenant_id": "$env:M365_TENANT_ID",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "access_token": "$env:M365_ACCESS_TOKEN",
+    "expires_in": "$env:M365_TOKEN_EXPIRES",
+    "refresh_token": "",
+    "verify_ssl": true,
+    "config_id": "mockpack-config"
+  },
+  "data_class": "tenant",
+  "source": {
+    "vendor": "Microsoft Graph (Entra ID, identity protection, conditional access)",
+    "api_version": "v1.0"
+  },
+  "cases": [
+    {
+      "operation": "get_user",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user": "$env:EN_USER_ID",
+        "select": "id,displayName,userPrincipalName,accountEnabled"
+      }
+    },
+    {
+      "operation": "get_user",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "user": "$env:EN_USER_ID",
+        "select": "id,displayName,userPrincipalName,accountEnabled"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "get_user",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user": "507a05db-6466-5486-bcbe-5151ab900e1a"
+      }
+    },
+    {
+      "operation": "list_users",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "top": 3,
+        "select": "id,displayName,userPrincipalName,accountEnabled"
+      }
+    },
+    {
+      "operation": "list_users",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "top": 3,
+        "select": "id,displayName,userPrincipalName,accountEnabled"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "list_users",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "top": 3,
+        "filter": "displayName eq 'zzz-no-such-user-mockpack'"
+      }
+    },
+    {
+      "operation": "list_users",
+      "case": "ok-paged",
+      "kind": "success",
+      "variant": "paged",
+      "params": {
+        "top": 2,
+        "select": "id,displayName",
+        "getAllRecords": true
+      }
+    },
+    {
+      "operation": "list_users",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "top": 1,
+        "filter": "notAProperty eq 'x'"
+      },
+      "note": "A filter on a property that does not exist."
+    },
+    {
+      "operation": "disable_user",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID"
+      ]
+    },
+    {
+      "operation": "disable_user",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "user": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "$env:EN_USER_UPN",
+        "$env:EN_LOC_ID",
+        "namedLocations",
+        "riskyUsers"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "disable_user",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user": "507a05db-6466-5486-bcbe-5151ab900e1a"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "507a05db-6466-5486-bcbe-5151ab900e1a"
+      ]
+    },
+    {
+      "operation": "enable_user",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID"
+      ]
+    },
+    {
+      "operation": "enable_user",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "user": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "$env:EN_USER_UPN",
+        "$env:EN_LOC_ID",
+        "namedLocations",
+        "riskyUsers"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "enable_user",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user": "507a05db-6466-5486-bcbe-5151ab900e1a"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "507a05db-6466-5486-bcbe-5151ab900e1a"
+      ]
+    },
+    {
+      "operation": "reset_user_password",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user": "$env:EN_USER_ID",
+        "revokeSessions": true
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID"
+      ]
+    },
+    {
+      "operation": "reset_user_password",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "user": "$env:EN_USER_ID",
+        "revokeSessions": true
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "$env:EN_USER_UPN",
+        "$env:EN_LOC_ID",
+        "namedLocations",
+        "riskyUsers"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "reset_user_password",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user": "507a05db-6466-5486-bcbe-5151ab900e1a",
+        "revokeSessions": true
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "507a05db-6466-5486-bcbe-5151ab900e1a"
+      ]
+    },
+    {
+      "operation": "revoke_user_sessions",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID"
+      ]
+    },
+    {
+      "operation": "revoke_user_sessions",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "user": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "$env:EN_USER_UPN",
+        "$env:EN_LOC_ID",
+        "namedLocations",
+        "riskyUsers"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "revoke_user_sessions",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user": "507a05db-6466-5486-bcbe-5151ab900e1a"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "507a05db-6466-5486-bcbe-5151ab900e1a"
+      ]
+    },
+    {
+      "operation": "list_user_sign_ins",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "user": "$env:EN_USER_UPN",
+        "top": 3
+      }
+    },
+    {
+      "operation": "list_user_sign_ins",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "user": "$env:EN_USER_UPN",
+        "top": 3
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "list_directory_audits",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "top": 3
+      }
+    },
+    {
+      "operation": "list_directory_audits",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "top": 3
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "list_directory_audits",
+      "case": "ok-paged",
+      "kind": "success",
+      "variant": "paged",
+      "params": {
+        "top": 2,
+        "filter": "activityDisplayName eq 'Add user'",
+        "getAllRecords": true
+      }
+    },
+    {
+      "operation": "list_directory_audits",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "top": 2,
+        "filter": "notAProperty eq 'x'"
+      }
+    },
+    {
+      "operation": "get_risky_users_list",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "top": 10
+      }
+    },
+    {
+      "operation": "get_risky_users_list",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "top": 10
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "get_risky_users_list",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "top": 10,
+        "filter": "riskLevel eq 'high'"
+      }
+    },
+    {
+      "operation": "get_risky_users_list",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "top": 10,
+        "filter": "notAProperty eq 'x'"
+      }
+    },
+    {
+      "operation": "get_risky_user_details",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "riskyUserID": "$env:EN_RISKY_ID"
+      }
+    },
+    {
+      "operation": "get_risky_user_details",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "riskyUserID": "$env:EN_RISKY_ID"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "get_risky_user_details",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "riskyUserID": "507a05db-6466-5486-bcbe-5151ab900e1a"
+      }
+    },
+    {
+      "operation": "list_risk_detections",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "top": 3
+      }
+    },
+    {
+      "operation": "list_risk_detections",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "top": 3
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "list_risk_detections",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "top": 3,
+        "filter": "riskLevel eq 'high' and riskState eq 'remediated'"
+      }
+    },
+    {
+      "operation": "list_risk_detections",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "top": 3,
+        "filter": "notAProperty eq 'x'"
+      }
+    },
+    {
+      "operation": "confirm_risky_user_compromised",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "userIds": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "riskyUsers"
+      ]
+    },
+    {
+      "operation": "confirm_risky_user_compromised",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "userIds": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "$env:EN_USER_UPN",
+        "$env:EN_LOC_ID",
+        "namedLocations",
+        "riskyUsers"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "confirm_risky_user_safe",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "userIds": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "riskyUsers"
+      ]
+    },
+    {
+      "operation": "confirm_risky_user_safe",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "userIds": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "$env:EN_USER_UPN",
+        "$env:EN_LOC_ID",
+        "namedLocations",
+        "riskyUsers"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "dismiss_risky_user",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "userIds": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "riskyUsers"
+      ]
+    },
+    {
+      "operation": "dismiss_risky_user",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "userIds": "$env:EN_USER_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "$env:EN_USER_UPN",
+        "$env:EN_LOC_ID",
+        "namedLocations",
+        "riskyUsers"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "confirm_risky_user_safe",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "userIds": "507a05db-6466-5486-bcbe-5151ab900e1a"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "507a05db-6466-5486-bcbe-5151ab900e1a",
+        "riskyUsers"
+      ]
+    },
+    {
+      "operation": "get_groups",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "top": 3
+      }
+    },
+    {
+      "operation": "get_groups",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "top": 3
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "get_groups",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "top": 3,
+        "filter": "displayName eq 'zzz-no-such-group-mockpack'"
+      }
+    },
+    {
+      "operation": "get_groups",
+      "case": "ok-paged",
+      "kind": "success",
+      "variant": "paged",
+      "params": {
+        "top": 2,
+        "getAllRecords": true
+      }
+    },
+    {
+      "operation": "get_groups",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "top": 3,
+        "filter": "notAProperty eq 'x'"
+      }
+    },
+    {
+      "operation": "get_group_users",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "groupID": "$env:EN_GROUP_ID",
+        "top": 5
+      }
+    },
+    {
+      "operation": "get_group_users",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "groupID": "$env:EN_GROUP_ID",
+        "top": 5
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "get_group_users",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "groupID": "507a05db-6466-5486-bcbe-5151ab900e1a",
+        "top": 5
+      }
+    },
+    {
+      "operation": "get_all_named_locations",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "top": 5,
+        "includeCount": true
+      }
+    },
+    {
+      "operation": "get_all_named_locations",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "top": 5,
+        "includeCount": true
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "get_all_named_locations",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "name": "zzz-no-such-location-mockpack"
+      }
+    },
+    {
+      "operation": "create_ip_range_location",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "name": "mockpack-created-loc",
+        "isTrusted": false,
+        "ipv4Ranges": "203.0.113.0/24"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "namedLocations"
+      ]
+    },
+    {
+      "operation": "create_ip_range_location",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "name": "mockpack-created-loc",
+        "isTrusted": false,
+        "ipv4Ranges": "203.0.113.0/24"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "$env:EN_USER_UPN",
+        "$env:EN_LOC_ID",
+        "namedLocations",
+        "riskyUsers"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "create_ip_range_location",
+      "case": "err-invalid-cidr",
+      "kind": "error",
+      "variant": "invalid-cidr",
+      "params": {
+        "name": "mockpack-bad-loc",
+        "isTrusted": false,
+        "ipv4Ranges": "not-a-cidr"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "namedLocations"
+      ],
+      "note": "An invalid CIDR range: the connector refuses it before any request is sent."
+    },
+    {
+      "operation": "block_new_ips",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "namedLocationID": "$env:EN_LOC_ID",
+        "ipv4Ranges": "198.51.100.0/24"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_LOC_ID"
+      ]
+    },
+    {
+      "operation": "block_new_ips",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "namedLocationID": "$env:EN_LOC_ID",
+        "ipv4Ranges": "198.51.100.0/24"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "$env:EN_USER_UPN",
+        "$env:EN_LOC_ID",
+        "namedLocations",
+        "riskyUsers"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "block_new_ips",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "namedLocationID": "507a05db-6466-5486-bcbe-5151ab900e1a",
+        "ipv4Ranges": "198.51.100.0/24"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "507a05db-6466-5486-bcbe-5151ab900e1a"
+      ]
+    },
+    {
+      "operation": "unblock_new_ips",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "namedLocationID": "$env:EN_LOC_ID",
+        "ipv4Ranges": "198.51.100.0/24"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_LOC_ID"
+      ]
+    },
+    {
+      "operation": "unblock_new_ips",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "namedLocationID": "$env:EN_LOC_ID",
+        "ipv4Ranges": "198.51.100.0/24"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "$env:EN_USER_UPN",
+        "$env:EN_LOC_ID",
+        "namedLocations",
+        "riskyUsers"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "unblock_new_ips",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "namedLocationID": "507a05db-6466-5486-bcbe-5151ab900e1a",
+        "ipv4Ranges": "198.51.100.0/24"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "507a05db-6466-5486-bcbe-5151ab900e1a"
+      ]
+    },
+    {
+      "operation": "list_conditional_access_policies",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "top": 5
+      }
+    },
+    {
+      "operation": "list_conditional_access_policies",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "top": 5
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "list_conditional_access_policies",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "top": 5,
+        "filter": "displayName eq 'zzz-no-such-policy-mockpack'"
+      }
+    },
+    {
+      "operation": "list_conditional_access_policies",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "top": 5,
+        "filter": "notAProperty eq 'x'"
+      }
+    },
+    {
+      "operation": "get_conditional_access_policy",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "policyID": "$env:EN_POL_ID"
+      }
+    },
+    {
+      "operation": "get_conditional_access_policy",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "policyID": "$env:EN_POL_ID"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "get_conditional_access_policy",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "policyID": "507a05db-6466-5486-bcbe-5151ab900e1a"
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "method": "GET",
+        "endpoint": "/v1.0/users",
+        "params": {
+          "$top": "1",
+          "$select": "id,displayName"
+        }
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "method": "GET",
+        "endpoint": "/v1.0/users",
+        "params": {
+          "$top": "1",
+          "$select": "id,displayName"
+        }
+      },
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "method": "GET",
+        "endpoint": "/v1.0/users",
+        "params": {
+          "$filter": "displayName eq 'zzz-no-such-user-mockpack'"
+        }
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-paged",
+      "kind": "success",
+      "variant": "paged",
+      "params": {
+        "method": "GET",
+        "endpoint": "/v1.0/users",
+        "params": {
+          "$top": "2",
+          "$select": "id,displayName"
+        }
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "method": "GET",
+        "endpoint": "/v1.0/security/secureScores"
+      },
+      "note": "Needs SecurityEvents.Read.All, which the test app does not have."
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "method": "GET",
+        "endpoint": "/v1.0/users/507a05db-6466-5486-bcbe-5151ab900e1a"
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "method": "GET",
+        "endpoint": "/v1.0/users",
+        "params": {
+          "$filter": "notAProperty eq 'x'"
+        }
+      }
+    },
+    {
+      "operation": "list_user_choices",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "list_user_choices",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "list_group_choices",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "list_group_choices",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "list_named_location_choices",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "list_named_location_choices",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "list_named_location_id_choices",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "list_named_location_id_choices",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "list_conditional_access_policy_choices",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "list_conditional_access_policy_choices",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "list_risky_user_choices",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "list_risky_user_choices",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose: the token endpoint answers 401 (invalid_client)."
+    },
+    {
+      "operation": "list_user_sign_ins",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "user": "507a05db-6466-5486-bcbe-5151ab900e1a"
+      },
+      "note": "A user id that does not exist: the log is simply empty.",
+      "writes": false
+    },
+    {
+      "operation": "list_user_sign_ins",
+      "case": "err-403-no-permission",
+      "kind": "error",
+      "variant": "403",
+      "config": {
+        "client_id": "$env:RH_CLIENT_ID",
+        "client_secret": "$env:RH_CLIENT_SECRET"
+      },
+      "params": {
+        "user": "$env:EN_USER_UPN",
+        "top": 3
+      },
+      "note": "A second app registration without this permission: the API refuses it."
+    },
+    {
+      "operation": "confirm_risky_user_compromised",
+      "case": "err-403-no-permission",
+      "kind": "error",
+      "variant": "403",
+      "config": {
+        "client_id": "$env:RH_CLIENT_ID",
+        "client_secret": "$env:RH_CLIENT_SECRET"
+      },
+      "params": {
+        "userIds": "$env:EN_USER_ID"
+      },
+      "note": "A second app registration without this permission: the API refuses it.",
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "riskyUsers"
+      ]
+    },
+    {
+      "operation": "dismiss_risky_user",
+      "case": "err-403-no-permission",
+      "kind": "error",
+      "variant": "403",
+      "config": {
+        "client_id": "$env:RH_CLIENT_ID",
+        "client_secret": "$env:RH_CLIENT_SECRET"
+      },
+      "params": {
+        "userIds": "$env:EN_USER_ID"
+      },
+      "note": "A second app registration without this permission: the API refuses it.",
+      "writes": true,
+      "throwaway_ids": [
+        "$env:EN_USER_ID",
+        "riskyUsers"
+      ]
+    },
+    {
+      "operation": "get_all_named_locations",
+      "case": "err-403-no-permission",
+      "kind": "error",
+      "variant": "403",
+      "config": {
+        "client_id": "$env:RH_CLIENT_ID",
+        "client_secret": "$env:RH_CLIENT_SECRET"
+      },
+      "params": {
+        "top": 5,
+        "includeCount": true
+      },
+      "note": "A second app registration without this permission: the API refuses it."
+    },
+    {
+      "operation": "list_named_location_choices",
+      "case": "err-403-no-permission",
+      "kind": "error",
+      "variant": "403",
+      "config": {
+        "client_id": "$env:RH_CLIENT_ID",
+        "client_secret": "$env:RH_CLIENT_SECRET"
+      },
+      "params": {},
+      "note": "A second app registration without this permission: the API refuses it."
+    },
+    {
+      "operation": "list_named_location_id_choices",
+      "case": "err-403-no-permission",
+      "kind": "error",
+      "variant": "403",
+      "config": {
+        "client_id": "$env:RH_CLIENT_ID",
+        "client_secret": "$env:RH_CLIENT_SECRET"
+      },
+      "params": {},
+      "note": "A second app registration without this permission: the API refuses it."
+    },
+    {
+      "operation": "list_conditional_access_policy_choices",
+      "case": "err-403-no-permission",
+      "kind": "error",
+      "variant": "403",
+      "config": {
+        "client_id": "$env:RH_CLIENT_ID",
+        "client_secret": "$env:RH_CLIENT_SECRET"
+      },
+      "params": {},
+      "note": "A second app registration without this permission: the API refuses it."
+    },
+    {
+      "operation": "list_risky_user_choices",
+      "case": "err-403-no-permission",
+      "kind": "error",
+      "variant": "403",
+      "config": {
+        "client_id": "$env:RH_CLIENT_ID",
+        "client_secret": "$env:RH_CLIENT_SECRET"
+      },
+      "params": {},
+      "note": "A second app registration without this permission: the API refuses it."
+    },
+    {
+      "operation": "list_users",
+      "case": "ok-health",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "top": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "get_risky_user_details ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identityProtection/riskyUsers/IDd0a648f4d169aa"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "4deb0fe0-e727-564f-9425-6e76da8f394e",
+      "client-request-id": "4deb0fe0-e727-564f-9425-6e76da8f394e",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskyUsers/$entity",
+      "id": "IDd0a648f4d169aa",
+      "isDeleted": false,
+      "isProcessing": false,
+      "riskLevel": "none",
+      "riskState": "confirmedSafe",
+      "riskDetail": "adminConfirmedAccountSafe",
+      "riskLastUpdatedDateTime": "1970-01-01T02:29:34.9870202Z",
+      "userDisplayName": "person-4f5d6e0a",
+      "userPrincipalName": "user-5c23d7ce@example.com"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_risky_user_details",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_risky_user_details--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "list_directory_audits err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/auditLogs/directoryAudits",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "(notAProperty eq 'x')"
+      },
+      "$top": {
+        "equalTo": "2"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "8dffe85b-aeb5-5b4b-b207-ee3d17bdada8",
+      "client-request-id": "8dffe85b-aeb5-5b4b-b207-ee3d17bdada8"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "BadRequest",
+        "message": "Invalid filter clause: Could not find a property named 'notAProperty' on type 'microsoft.graph.directoryAudit'.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "8dffe85b-aeb5-5b4b-b207-ee3d17bdada8",
+          "client-request-id": "8dffe85b-aeb5-5b4b-b207-ee3d17bdada8"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_directory_audits",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "(notAProperty eq 'x')",
+          "$top": "2"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_directory_audits--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,151 @@
+{
+  "name": "get_all_named_locations ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "5bcfc53e-c724-5396-9865-d4cc44571526"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_all_named_locations",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:14:42.472215",
+          "refresh_token": null,
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 1797614284.7495391
+        },
+        "params": {
+          "top": 5,
+          "includeCount": true
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/namedLocations",
+          "@odata.count": 9,
+          "value": [
+            {
+              "@odata.type": "#microsoft.graph.ipNamedLocation",
+              "id": "1bb67571-b343-56ba-9343-9cc09329076a",
+              "displayName": "person-6220dd90",
+              "modifiedDateTime": "1970-01-01T19:30:52.0136527Z",
+              "createdDateTime": "1970-01-01T19:30:52.0136527Z",
+              "deletedDateTime": null,
+              "isTrusted": false,
+              "ipRanges": [
+                {
+                  "@odata.type": "#microsoft.graph.iPv4CidrRange",
+                  "cidrAddress": "198.51.100.165/24"
+                }
+              ]
+            },
+            {
+              "@odata.type": "#microsoft.graph.ipNamedLocation",
+              "id": "4a1a1dfd-20cb-5890-bcb3-8d4c43f76615",
+              "displayName": "person-de833526",
+              "modifiedDateTime": "1970-01-01T19:31:31.2111627Z",
+              "createdDateTime": "1970-01-01T19:31:31.2111627Z",
+              "deletedDateTime": null,
+              "isTrusted": false,
+              "ipRanges": [
+                {
+                  "@odata.type": "#microsoft.graph.iPv4CidrRange",
+                  "cidrAddress": "198.51.100.165/24"
+                }
+              ]
+            },
+            {
+              "@odata.type": "#microsoft.graph.ipNamedLocation",
+              "id": "7f0fe14b-3afe-5422-a946-e46e7577a9c6",
+              "displayName": "person-43b89e18",
+              "modifiedDateTime": "1970-01-01T15:54:56.7685727Z",
+              "createdDateTime": "1970-01-01T15:54:56.7685727Z",
+              "deletedDateTime": null,
+              "isTrusted": false,
+              "ipRanges": [
+                {
+                  "@odata.type": "#microsoft.graph.iPv4CidrRange",
+                  "cidrAddress": "198.51.100.192/24"
+                }
+              ]
+            },
+            {
+              "@odata.type": "#microsoft.graph.ipNamedLocation",
+              "id": "ab0443d7-8a96-51d5-a393-1ba7f0c7f7c7",
+              "displayName": "person-43b89e18",
+              "modifiedDateTime": "1970-01-01T15:55:26.0001326Z",
+              "createdDateTime": "1970-01-01T15:55:26.0001326Z",
+              "deletedDateTime": null,
+              "isTrusted": false,
+              "ipRanges": [
+                {
+                  "@odata.type": "#microsoft.graph.iPv4CidrRange",
+                  "cidrAddress": "198.51.100.192/24"
+                }
+              ]
+            },
+            {
+              "@odata.type": "#microsoft.graph.ipNamedLocation",
+              "id": "98471d14-1d49-5a30-b876-79036e156f96",
+              "displayName": "person-b1e5fe84",
+              "modifiedDateTime": "1970-01-01T00:04:19.1430591Z",
+              "createdDateTime": "1970-01-01T22:42:00.7256399Z",
+              "deletedDateTime": null,
+              "isTrusted": false,
+              "ipRanges": [
+                {
+                  "@odata.type": "#microsoft.graph.iPv4CidrRange",
+                  "cidrAddress": "198.51.100.235/24"
+                },
+                {
+                  "@odata.type": "#microsoft.graph.iPv4CidrRange",
+                  "cidrAddress": "198.51.100.219/32"
+                }
+              ]
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "get_all_named_locations--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

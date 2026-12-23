@@ -13,7 +13,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Entra ID v2 - 1.0.3",
+      "name": "Sample - Microsoft Entra ID v2 - 1.0.4",
       "description": "Sample playbook for the \"Microsoft Entra ID v2\" connector. Clone it and move the clone to your own collection before you change it, since the sample collection is replaced on connector upgrade and delete.",
       "visible": true,
       "image": null,
@@ -92,8 +92,8 @@
                 "config": "",
                 "params": {},
                 "ignore_errors": true,
-                "mock_result": "{\n  \"operation\": \"get_risky_users_list\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskyUsers\",\n    \"value\": [\n      {\n        \"id\": \"d3cd8055-c157-47c6-a66e-25440d8eba48\",\n        \"isDeleted\": false,\n        \"isProcessing\": false,\n        \"riskLevel\": \"none\",\n        \"riskState\": \"confirmedSafe\",\n        \"riskDetail\": \"adminConfirmedAccountSafe\",\n        \"riskLastUpdatedDateTime\": \"2026-01-15T13:34:17.7850372Z\",\n        \"userDisplayName\": \"Sample value\",\n        \"userPrincipalName\": \"user@contoso.example\"\n      },\n      {\n        \"id\": \"a1a39302-412f-4e89-a7a5-afb3063298e2\",\n        \"isDeleted\": false,\n        \"isProcessing\": false,\n        \"riskLevel\": \"none\",\n        \"riskState\": \"confirmedSafe\",\n        \"riskDetail\": \"adminConfirmedAccountSafe\",\n        \"riskLastUpdatedDateTime\": \"2026-01-15T21:38:02.7913977Z\",\n        \"userDisplayName\": \"Sample value\",\n        \"userPrincipalName\": \"user@contoso.example\"\n      }\n    ]\n  }\n}",
-                "version": "1.0.3",
+                "mock_result": "{\n  \"operation\": \"get_risky_users_list\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskyUsers\",\n    \"value\": [\n      {\n        \"id\": \"00000000-0000-4000-8000-0000000000a1\",\n        \"isDeleted\": false,\n        \"isProcessing\": false,\n        \"riskLevel\": \"none\",\n        \"riskState\": \"confirmedSafe\",\n        \"riskDetail\": \"adminConfirmedAccountSafe\",\n        \"riskLastUpdatedDateTime\": \"2026-01-15T13:34:17.7850372Z\",\n        \"userDisplayName\": \"Sample value\",\n        \"userPrincipalName\": \"user@contoso.example\"\n      },\n      {\n        \"id\": \"a1a39302-412f-4e89-a7a5-afb3063298e2\",\n        \"isDeleted\": false,\n        \"isProcessing\": false,\n        \"riskLevel\": \"none\",\n        \"riskState\": \"confirmedSafe\",\n        \"riskDetail\": \"adminConfirmedAccountSafe\",\n        \"riskLastUpdatedDateTime\": \"2026-01-15T21:38:02.7913977Z\",\n        \"userDisplayName\": \"Sample value\",\n        \"userPrincipalName\": \"user@contoso.example\"\n      }\n    ]\n  }\n}",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Get Risky Users List",
                 "step_variables": [],
@@ -215,7 +215,7 @@
                   "user": "{{ vars.risk_user }}"
                 },
                 "mock_result": "{\n  \"operation\": \"revoke_user_sessions\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#Edm.Boolean\",\n    \"value\": true\n  }\n}",
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Revoke User Sessions",
                 "step_variables": [],
@@ -240,7 +240,7 @@
                   "name": "{{ vars.named_location_name }}"
                 },
                 "mock_result": "{\n  \"operation\": \"get_all_named_locations\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/namedLocations\",\n    \"@odata.count\": 1,\n    \"value\": [\n      {\n        \"@odata.type\": \"#microsoft.graph.ipNamedLocation\",\n        \"id\": \"0628db86-a32e-461e-9f4b-4be9523bf8c7\",\n        \"displayName\": \"Sample value\",\n        \"modifiedDateTime\": \"2026-01-15T13:34:11.0115035Z\",\n        \"createdDateTime\": \"2026-01-15T22:42:00.7256399Z\",\n        \"deletedDateTime\": null,\n        \"isTrusted\": false,\n        \"ipRanges\": [\n          {\n            \"@odata.type\": \"#microsoft.graph.iPv4CidrRange\",\n            \"cidrAddress\": \"192.0.2.10/24\"\n          },\n          {\n            \"@odata.type\": \"#microsoft.graph.iPv4CidrRange\",\n            \"cidrAddress\": \"192.0.2.10/32\"\n          }\n        ]\n      }\n    ]\n  }\n}",
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Get All Named Locations",
                 "step_variables": [],
@@ -294,7 +294,7 @@
                   "ipv6Ranges": ""
                 },
                 "mock_result": "{\n  \"operation\": \"block_new_ips\",\n  \"data\": {\n    \"id\": \"0ee2f2d3-a2ae-4358-a0f6-d8ddae17ecf4\",\n    \"displayName\": \"Sample value\",\n    \"isTrusted\": false,\n    \"ipRanges\": [\n      {\n        \"@odata.type\": \"#microsoft.graph.iPv4CidrRange\",\n        \"cidrAddress\": \"192.0.2.10/24\"\n      },\n      {\n        \"@odata.type\": \"#microsoft.graph.iPv4CidrRange\",\n        \"cidrAddress\": \"192.0.2.10/32\"\n      }\n    ]\n  }\n}",
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Block New IP Ranges",
                 "step_variables": [],
@@ -839,7 +839,7 @@
                   "user": "{{ vars.input.params.user }}",
                   "select": "{{ vars.input.params.select }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Get User",
                 "step_variables": [],
@@ -1053,7 +1053,7 @@
                   "getAllRecords": "{{ vars.input.params.getAllRecords }}",
                   "includeCount": "{{ vars.input.params.includeCount }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "List Users",
                 "step_variables": [],
@@ -1227,7 +1227,7 @@
                 "params": {
                   "user": "{{ vars.input.params.user }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Disable User",
                 "step_variables": [],
@@ -1401,7 +1401,7 @@
                 "params": {
                   "user": "{{ vars.input.params.user }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Enable User",
                 "step_variables": [],
@@ -1585,7 +1585,7 @@
                   "user": "{{ vars.input.params.user }}",
                   "revokeSessions": "{{ vars.input.params.revokeSessions }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Reset User Password",
                 "step_variables": [],
@@ -1779,7 +1779,7 @@
                   "since": "{{ vars.input.params.since }}",
                   "top": "{{ vars.input.params.top }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "List User Sign-ins",
                 "step_variables": [],
@@ -1983,7 +1983,7 @@
                   "top": "{{ vars.input.params.top }}",
                   "getAllRecords": "{{ vars.input.params.getAllRecords }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "List Directory Audit Logs",
                 "step_variables": [],
@@ -2157,7 +2157,7 @@
                 "params": {
                   "riskyUserID": "{{ vars.input.params.riskyUserID }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Get Risky User Details",
                 "step_variables": [],
@@ -2351,7 +2351,7 @@
                   "filter": "{{ vars.input.params.filter }}",
                   "getAllRecords": "{{ vars.input.params.getAllRecords }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "List Risk Detections",
                 "step_variables": [],
@@ -2525,7 +2525,7 @@
                 "params": {
                   "userIds": "{{ vars.input.params.userIds }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Confirm Risky User Compromised",
                 "step_variables": [],
@@ -2699,7 +2699,7 @@
                 "params": {
                   "userIds": "{{ vars.input.params.userIds }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Confirm Risky User Safe",
                 "step_variables": [],
@@ -2873,7 +2873,7 @@
                 "params": {
                   "userIds": "{{ vars.input.params.userIds }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Dismiss Risky User",
                 "step_variables": [],
@@ -3067,7 +3067,7 @@
                   "filter": "{{ vars.input.params.filter }}",
                   "getAllRecords": "{{ vars.input.params.getAllRecords }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Get Groups",
                 "step_variables": [],
@@ -3261,7 +3261,7 @@
                   "top": "{{ vars.input.params.top }}",
                   "getAllRecords": "{{ vars.input.params.getAllRecords }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Get Group Members",
                 "step_variables": [],
@@ -3465,7 +3465,7 @@
                   "ipv4Ranges": "{{ vars.input.params.ipv4Ranges }}",
                   "ipv6Ranges": "{{ vars.input.params.ipv6Ranges }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Create IP Named Location",
                 "step_variables": [],
@@ -3659,7 +3659,7 @@
                   "ipv4Ranges": "{{ vars.input.params.ipv4Ranges }}",
                   "ipv6Ranges": "{{ vars.input.params.ipv6Ranges }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Unblock IP Ranges",
                 "step_variables": [],
@@ -3853,7 +3853,7 @@
                   "filter": "{{ vars.input.params.filter }}",
                   "getAllRecords": "{{ vars.input.params.getAllRecords }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "List Conditional Access Policies",
                 "step_variables": [],
@@ -4027,7 +4027,7 @@
                 "params": {
                   "policyID": "{{ vars.input.params.policyID }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Get Conditional Access Policy",
                 "step_variables": [],
@@ -4212,7 +4212,7 @@
                   "endpoint": "{{ vars.input.params.endpoint }}",
                   "params": "{{ vars.input.params.params }}"
                 },
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "Execute Graph API Request",
                 "step_variables": [],
@@ -4307,7 +4307,7 @@
     },
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Entra ID v2 Ingestion - 1.0.3",
+      "name": "Sample - Microsoft Entra ID v2 Ingestion - 1.0.4",
       "description": "Data ingestion playbooks for Microsoft Entra ID v2. Generated by fsr_playbooks.ingestion_template; clone before customising.",
       "visible": true,
       "image": null,
@@ -4677,7 +4677,7 @@
                   "getAllRecords": false
                 },
                 "mock_result": "{\n  \"data\": {\n    \"value\": [\n      {\n        \"id\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n        \"requestId\": \"\",\n        \"correlationId\": \"\",\n        \"riskEventType\": \"unfamiliarFeatures\",\n        \"riskState\": \"atRisk\",\n        \"riskLevel\": \"medium\",\n        \"riskDetail\": \"none\",\n        \"source\": \"IdentityProtection\",\n        \"detectionTimingType\": \"realtime\",\n        \"activity\": \"signin\",\n        \"tokenIssuerType\": \"AzureAD\",\n        \"ipAddress\": \"203.0.113.10\",\n        \"activityDateTime\": \"2026-01-01T00:00:00.0000000Z\",\n        \"detectedDateTime\": \"2026-01-01T00:00:00.0000000Z\",\n        \"lastUpdatedDateTime\": \"2026-01-01T00:00:00.0000000Z\",\n        \"userId\": \"00000000-0000-0000-0000-000000000000\",\n        \"userDisplayName\": \"Sample User (preview)\",\n        \"userPrincipalName\": \"sample@example.invalid\",\n        \"additionalInfo\": \"[{\\\"Key\\\":\\\"mitreTechniques\\\",\\\"Value\\\":\\\"T1078\\\"}]\"\n      }\n    ]\n  }\n}\n",
-                "version": "1.0.3",
+                "version": "1.0.4",
                 "name": "Microsoft Entra ID v2",
                 "operationTitle": "List Risk Detections",
                 "step_variables": [],

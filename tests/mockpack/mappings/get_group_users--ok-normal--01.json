@@ -1,0 +1,63 @@
+{
+  "name": "get_group_users ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups/IDeb251b7175198e/members",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "5"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "dcea63ad-9333-5f7b-bd5b-f0c0526fa46b",
+      "client-request-id": "dcea63ad-9333-5f7b-bd5b-f0c0526fa46b",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#directoryObjects",
+      "value": [
+        {
+          "@odata.type": "#microsoft.graph.user",
+          "id": "IDd0a648f4d169aa",
+          "businessPhones": [],
+          "displayName": "person-4f5d6e0a",
+          "givenName": null,
+          "jobTitle": null,
+          "mail": "user-5c23d7ce@example.com",
+          "mobilePhone": null,
+          "officeLocation": null,
+          "preferredLanguage": null,
+          "surname": null,
+          "userPrincipalName": "user-5c23d7ce@example.com"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_group_users",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "5"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_group_users--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

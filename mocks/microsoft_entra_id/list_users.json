@@ -3,7 +3,7 @@
   "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=3&$select=id%2cdisplayName%2cuserPrincipalName%2caccountEnabled&$skiptoken=RFNwdAIAAQAAACU6Y2FyYUBDU0VGb3J0aVNPQVIxODcub25taWNyb3NvZnQuY29tKVVzZXJfZmFiNzk3MzctMzdhYS00MTUwLWFkNjctMDlhODI4NzFkOTU2uQAAAAAAAAAAAAA",
   "value": [
     {
-      "id": "d3cd8055-c157-47c6-a66e-25440d8eba48",
+      "id": "00000000-0000-4000-8000-0000000000a1",
       "displayName": "Sample value",
       "userPrincipalName": "user@contoso.example",
       "accountEnabled": true

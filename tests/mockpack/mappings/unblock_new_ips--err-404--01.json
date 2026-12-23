@@ -1,0 +1,47 @@
+{
+  "name": "unblock_new_ips err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identity/conditionalAccess/namedLocations/507a05db-6466-5486-bcbe-5151ab900e1a"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "bb098327-9406-5c9c-bac6-40ba7b7b3fe3",
+      "client-request-id": "bb098327-9406-5c9c-bac6-40ba7b7b3fe3"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ResourceNotFound",
+        "message": "NamedLocation with id 507a05db-6466-5486-bcbe-5151ab900e1a does not exist in the directory.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "bb098327-9406-5c9c-bac6-40ba7b7b3fe3",
+          "client-request-id": "bb098327-9406-5c9c-bac6-40ba7b7b3fe3"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "unblock_new_ips",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "unblock_new_ips--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

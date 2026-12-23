@@ -1,0 +1,36 @@
+{
+  "name": "block_new_ips ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/identity/conditionalAccess/namedLocations/ID2c7f8489f1f219"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "8c1a7c1b-b614-504d-ba1c-10637ed61f5e",
+      "client-request-id": "8c1a7c1b-b614-504d-ba1c-10637ed61f5e"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "block_new_ips",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.type\":\"#microsoft.graph.ipNamedLocation\",\"ipRanges\":[{\"@odata.type\":\"#microsoft.graph.iPv4CidrRange\",\"cidrAddress\":\"198.51.100.192/24\"},{\"@odata.type\":\"#microsoft.graph.iPv4CidrRange\",\"cidrAddress\":\"198.51.100.165/24\"}]}"
+      }
+    }
+  },
+  "scenarioName": "block_new_ips--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

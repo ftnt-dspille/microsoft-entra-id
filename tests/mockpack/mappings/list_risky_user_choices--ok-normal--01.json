@@ -1,0 +1,81 @@
+{
+  "name": "list_risky_user_choices ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identityProtection/riskyUsers",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,userPrincipalName"
+      },
+      "$top": {
+        "equalTo": "100"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "8f0a9881-8a55-51da-813a-fda65704e962",
+      "client-request-id": "8f0a9881-8a55-51da-813a-fda65704e962",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskyUsers(id,userPrincipalName)",
+      "value": [
+        {
+          "id": "IDd0a648f4d169aa",
+          "userPrincipalName": "user-5c23d7ce@example.com"
+        },
+        {
+          "id": "c2e38e04-a2ff-574a-a66e-5e562c002d27",
+          "userPrincipalName": "user-b67fd928@example.com"
+        },
+        {
+          "id": "dfbfe69d-f957-5d1e-8f33-93bfa4bb8dd1",
+          "userPrincipalName": "user-555fe1b4@example.com"
+        },
+        {
+          "id": "IDbd1caf6afdf040",
+          "userPrincipalName": "user-78bf5504@example.com"
+        },
+        {
+          "id": "84e970fd-a27c-5e0c-a765-5ae9e960e585",
+          "userPrincipalName": "user-7f25c60d@example.com"
+        },
+        {
+          "id": "ccb49a7d-b50d-5097-aa19-16e838d5bab6",
+          "userPrincipalName": null
+        },
+        {
+          "id": "e1c3047c-b715-5440-a01b-b683bef557db",
+          "userPrincipalName": null
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_risky_user_choices",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,userPrincipalName",
+          "$top": "100"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_risky_user_choices--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

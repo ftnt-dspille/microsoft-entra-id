@@ -1,6 +1,6 @@
 {
   "name": "microsoft-entra-id-v2",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "label": "Microsoft Entra ID v2",
   "description": "Microsoft Graph API security connector for managing MS XDR security incidents and alerts via MS Graph API.",
   "publisher": "Nikitha Nagwan",
@@ -134,6 +134,28 @@
             }
           ]
         }
+      },
+      {
+        "title": "Authority Base URL (override)",
+        "name": "auth_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests."
+      },
+      {
+        "title": "API Base URL (override)",
+        "name": "api_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Graph URL used instead of the Server URL, for example https://graph.microsoft.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Graph URL used instead of the Server URL, for example https://graph.microsoft.com. Leave empty for the real service; set to a mock server for demos and tests."
       },
       {
         "title": "Verify SSL",

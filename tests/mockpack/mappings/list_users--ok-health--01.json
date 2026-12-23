@@ -1,0 +1,63 @@
+{
+  "name": "list_users ok-health step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "1"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "30c33291-bc07-5096-9779-aae92dd10c17",
+      "client-request-id": "30c33291-bc07-5096-9779-aae92dd10c17",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users",
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$skiptoken=RFNwdAIAAQAAACc6YWxpY2lhQENTRUZvcnRpU09BUjE4Ny5vbm1pY3Jvc29mdC5jb20pVXNlcl9kM2NkODA1NS1jMTU3LTQ3YzYtYTY2ZS0yNTQ0MGQ4ZWJhNDi5AAAAAAAAAAAAAA",
+      "value": [
+        {
+          "businessPhones": [],
+          "displayName": "person-4f5d6e0a",
+          "givenName": null,
+          "jobTitle": null,
+          "mail": "user-5c23d7ce@example.com",
+          "mobilePhone": null,
+          "officeLocation": null,
+          "preferredLanguage": null,
+          "surname": null,
+          "userPrincipalName": "user-5c23d7ce@example.com",
+          "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_users",
+      "case": "ok-health",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "1"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_users--ok-health",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

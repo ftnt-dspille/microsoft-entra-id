@@ -1,0 +1,116 @@
+{
+  "name": "list_risk_detections ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identityProtection/riskDetections",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "3"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "b6e23a10-fca6-5c4a-ba22-5109dd61c076",
+      "client-request-id": "b6e23a10-fca6-5c4a-ba22-5109dd61c076",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskDetections",
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/identityProtection/riskDetections?$top=3&$skiptoken=3f1ab6b1ddf71b55c39329b29081f2557521cbb958b85f7d5e1cb5b3a7343161_3",
+      "value": [
+        {
+          "id": "567be2fc7e6a7eb426bd6870391cce6d440209553183741b3ffb1482ff864876",
+          "requestId": "",
+          "correlationId": null,
+          "riskEventType": "adminConfirmedUserCompromised",
+          "riskState": "confirmedSafe",
+          "riskLevel": "high",
+          "riskDetail": "adminConfirmedAccountSafe",
+          "source": "IdentityProtection",
+          "detectionTimingType": "offline",
+          "activity": "user",
+          "tokenIssuerType": "UnknownFutureValue",
+          "ipAddress": "",
+          "activityDateTime": "1970-01-01T17:14:31.5093895Z",
+          "detectedDateTime": "1970-01-01T17:14:31.5093895Z",
+          "lastUpdatedDateTime": "1970-01-01T21:13:57.4721017Z",
+          "userId": "c2e38e04-a2ff-574a-a66e-5e562c002d27",
+          "userDisplayName": "person-b960d667",
+          "userPrincipalName": "user-b67fd928@example.com",
+          "additionalInfo": "[{\"Key\":\"mitreTechniques\",\"Value\":\"T1078\"}]",
+          "location": null
+        },
+        {
+          "id": "0c4b2452f995592f1d1db4e47daa4a59b54700393600d12d579fd88a9ed74f94",
+          "requestId": "",
+          "correlationId": null,
+          "riskEventType": "adminConfirmedUserCompromised",
+          "riskState": "confirmedSafe",
+          "riskLevel": "high",
+          "riskDetail": "adminConfirmedAccountSafe",
+          "source": "IdentityProtection",
+          "detectionTimingType": "offline",
+          "activity": "user",
+          "tokenIssuerType": "UnknownFutureValue",
+          "ipAddress": "",
+          "activityDateTime": "1970-01-01T13:31:35.3177479Z",
+          "detectedDateTime": "1970-01-01T13:31:35.3177479Z",
+          "lastUpdatedDateTime": "1970-01-01T13:35:58.7015354Z",
+          "userId": "IDd0a648f4d169aa",
+          "userDisplayName": "person-4f5d6e0a",
+          "userPrincipalName": "user-5c23d7ce@example.com",
+          "additionalInfo": "[{\"Key\":\"mitreTechniques\",\"Value\":\"T1078\"}]",
+          "location": null
+        },
+        {
+          "id": "d9a41350fe06cc013aad596ef867dcec911fdfb711a613eceef29f7bdcdf2286",
+          "requestId": "",
+          "correlationId": null,
+          "riskEventType": "adminConfirmedUserCompromised",
+          "riskState": "confirmedSafe",
+          "riskLevel": "high",
+          "riskDetail": "adminConfirmedAccountSafe",
+          "source": "IdentityProtection",
+          "detectionTimingType": "offline",
+          "activity": "user",
+          "tokenIssuerType": "UnknownFutureValue",
+          "ipAddress": "",
+          "activityDateTime": "1970-01-01T17:24:08.5395792Z",
+          "detectedDateTime": "1970-01-01T17:24:08.5395792Z",
+          "lastUpdatedDateTime": "1970-01-01T17:30:04.1198011Z",
+          "userId": "84e970fd-a27c-5e0c-a765-5ae9e960e585",
+          "userDisplayName": "person-3edb00f2",
+          "userPrincipalName": "user-7f25c60d@example.com",
+          "additionalInfo": "[{\"Key\":\"mitreTechniques\",\"Value\":\"T1078\"}]",
+          "location": null
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_risk_detections",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "3"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_risk_detections--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

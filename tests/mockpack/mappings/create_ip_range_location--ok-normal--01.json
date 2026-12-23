@@ -1,0 +1,55 @@
+{
+  "name": "create_ip_range_location ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/identity/conditionalAccess/namedLocations"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://na.prod.graph.ipc.msidentity.com/conditionalAccess/namedLocations('ee8c4621-3148-5d79-b30c-0dc6cbdb5103')",
+      "request-id": "5ada3a12-2168-5512-b02f-567cda57b920",
+      "client-request-id": "5ada3a12-2168-5512-b02f-567cda57b920",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identity/conditionalAccess/namedLocations/$entity",
+      "@odata.type": "#microsoft.graph.ipNamedLocation",
+      "id": "ee8c4621-3148-5d79-b30c-0dc6cbdb5103",
+      "displayName": "person-43b89e18",
+      "modifiedDateTime": "1970-01-01T16:18:08.9425559Z",
+      "createdDateTime": "1970-01-01T16:18:08.9425559Z",
+      "deletedDateTime": null,
+      "isTrusted": false,
+      "ipRanges": [
+        {
+          "@odata.type": "#microsoft.graph.iPv4CidrRange",
+          "cidrAddress": "198.51.100.192/24"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_ip_range_location",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.type\":\"#microsoft.graph.ipNamedLocation\",\"displayName\":\"person-43b89e18\",\"isTrusted\":false,\"ipRanges\":[{\"@odata.type\":\"#microsoft.graph.iPv4CidrRange\",\"cidrAddress\":\"198.51.100.192/24\"}]}"
+      }
+    }
+  },
+  "scenarioName": "create_ip_range_location--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

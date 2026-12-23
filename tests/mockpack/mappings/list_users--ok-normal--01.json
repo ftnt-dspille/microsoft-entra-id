@@ -1,0 +1,72 @@
+{
+  "name": "list_users ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "3"
+      },
+      "$select": {
+        "equalTo": "id,displayName,userPrincipalName,accountEnabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "1fd271ee-5cee-5260-9d3a-b32928374fb7",
+      "client-request-id": "1fd271ee-5cee-5260-9d3a-b32928374fb7",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName,userPrincipalName,accountEnabled)",
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=3&$select=id%2cdisplayName%2cuserPrincipalName%2caccountEnabled&$skiptoken=m~AQAnOzRhMmY2N2VhYTBjNzQ0ZmY4NTQxYTdmZmI3MjVlMDRiOzswOzA7",
+      "value": [
+        {
+          "id": "97da026e-c324-5dc8-80ce-8e10ef7487ed",
+          "displayName": "person-8d7e91a4",
+          "userPrincipalName": "user-219a2b84@example.com",
+          "accountEnabled": true
+        },
+        {
+          "id": "c8980346-58bb-51a1-b2b7-b7ada53bc8c6",
+          "displayName": "person-80fc3ed3",
+          "userPrincipalName": "user-20777805@example.com",
+          "accountEnabled": true
+        },
+        {
+          "id": "IDbd1caf6afdf040",
+          "displayName": "person-85c7f16b",
+          "userPrincipalName": "user-78bf5504@example.com",
+          "accountEnabled": true
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_users",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "3",
+          "$select": "id,displayName,userPrincipalName,accountEnabled"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_users--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

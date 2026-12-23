@@ -1,0 +1,49 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/__local/create_ip_range_location/err-invalid-cidr"
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_ip_range_location",
+      "case": "err-invalid-cidr",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "local": {
+        "reason": "the case ends inside the connector"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "access_token": "REDACTED",
+          "expires_in": "1970-01-01 11:14:42.472215",
+          "refresh_token": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config"
+        },
+        "params": {
+          "name": "mockpack-bad-loc",
+          "isTrusted": false,
+          "ipv4Ranges": "not-a-cidr"
+        },
+        "variant": "invalid-cidr",
+        "data_class": "tenant",
+        "note": "An invalid CIDR range: the connector refuses it before any request is sent.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Invalid input: ipv4Ranges: Value error, each IPv4 range must be CIDR, for example 198.51.100.235/24"
+        }
+      }
+    }
+  }
+}

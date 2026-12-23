@@ -1,0 +1,58 @@
+{
+  "name": "list_conditional_access_policies err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/identity/conditionalAccess/policies",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "5"
+      },
+      "$filter": {
+        "equalTo": "notAProperty eq 'x'"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "ac2512fd-c4d3-5d9a-b45d-88765a98cc92",
+      "client-request-id": "ac2512fd-c4d3-5d9a-b45d-88765a98cc92"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "BadRequest",
+        "message": "Invalid filter clause: Could not find a property named 'notAProperty' on type 'microsoft.graph.conditionalAccessPolicy'.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "ac2512fd-c4d3-5d9a-b45d-88765a98cc92",
+          "client-request-id": "ac2512fd-c4d3-5d9a-b45d-88765a98cc92"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_conditional_access_policies",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "5",
+          "$filter": "notAProperty eq 'x'"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_conditional_access_policies--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

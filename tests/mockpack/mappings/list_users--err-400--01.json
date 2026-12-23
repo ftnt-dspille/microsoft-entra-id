@@ -1,0 +1,58 @@
+{
+  "name": "list_users err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "1"
+      },
+      "$filter": {
+        "equalTo": "notAProperty eq 'x'"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "d1aae9a7-c67a-5fcb-82bc-a3a5bed93870",
+      "client-request-id": "d1aae9a7-c67a-5fcb-82bc-a3a5bed93870"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Request_UnsupportedQuery",
+        "message": "Property 'notAProperty' does not exist as a declared property or extension property.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "d1aae9a7-c67a-5fcb-82bc-a3a5bed93870",
+          "client-request-id": "d1aae9a7-c67a-5fcb-82bc-a3a5bed93870"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_users",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "1",
+          "$filter": "notAProperty eq 'x'"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_users--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}
