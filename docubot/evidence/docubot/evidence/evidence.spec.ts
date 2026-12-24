@@ -7,7 +7,6 @@ import * as h from './helpers';
 
 const C = {
   label: 'Microsoft Entra ID v2',
-  version: '1.0.2',
   config: 'M365 Lab',
   alertUuid: '81732015-c1f2-4ef7-a752-b5a97bdda3ba',
   alertProof: 'ebd0f7d4',
