@@ -9,9 +9,9 @@ const C = {
   label: 'Microsoft Entra ID v2',
   config: 'M365 Lab',
   alertUuid: '81732015-c1f2-4ef7-a752-b5a97bdda3ba',
-  alertProof: 'ebd0f7d4',
+  alertProof: 'Identity risk',
   runName: 'Respond to Compromised User Report',
-  runPk: '537819',
+  runPk: '720360',
   runExpect: 'Compromised User Report',
   outputSteps: ['List Risky Users', 'Pick Risky User'],
 };
